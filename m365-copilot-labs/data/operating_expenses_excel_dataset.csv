@@ -1,0 +1,52 @@
+Date,Department,Expense_Category,Vendor,Budget,Actual,Payment_Status
+2026-08-01,Finance,Software,NetSuite Oracle,6000,6000,Paid
+2026-08-02,Finance,Office Supplies,Apex Office Supplies,1200,1150,Paid
+2026-08-03,Finance,Professional Services,Ernst & Young Advisory,12000,11800,Paid
+2026-08-05,HR,Training,LinkedIn Learning,5000,5000,Paid
+2026-08-06,HR,Office Supplies,Staples Advantage,1400,1380,Paid
+2026-08-07,HR,Consulting,Korn Ferry International,7000,7200,Paid
+2026-08-08,IT,Software,Datacore Systems Inc,15000,14900,Paid
+2026-08-09,IT,Hardware,Harbor IT Hardware,8000,7850,Paid
+2026-08-11,IT,Consulting,Accenture Tech Advisory,10000,10500,Paid
+2026-08-12,Operations,Facilities,Crestview Facilities Mgmt,4500,4400,Paid
+2026-08-13,Operations,Consulting,Silverline Management Consulting,6500,16500,Paid
+2026-08-14,Sales,Travel,Delta Air Lines,2800,2800,Paid
+2026-08-14,Sales,Travel,Delta Air Lines,2800,2800,Paid
+2026-08-15,Sales,Software,Salesforce.com,4000,4000,Paid
+2026-08-16,Sales,Meals,Bistro Moderne NYC,1200,2450,Paid
+2026-08-18,Finance,Travel,United Airlines,2200,2100,Paid
+2026-08-19,Finance,Professional Services,Pinnacle Legal Partners,8500,8500,Paid
+2026-08-20,HR,Travel,American Airlines,2400,2350,Paid
+2026-08-22,IT,Software,Amazon Web Services,12000,28500,Under Review
+2026-08-23,IT,Telecommunications,Skyline Telecom Network,3200,3100,Paid
+2026-08-25,Operations,Freight,Summit Logistics LLC,4200,4100,Paid
+2026-08-26,Operations,Consulting,Silverline Management Consulting,7000,18000,Under Review
+2026-08-27,Sales,Travel,Marriott Marquis NY,3100,3050,Paid
+2026-08-28,Sales,Advertising,Google Ads Global,9000,8900,Paid
+2026-08-30,Finance,Software,Bloomberg Finance L.P.,4500,4500,Paid
+2026-09-01,Finance,Software,NetSuite Oracle,6000,6000,Paid
+2026-09-02,IT,Software,CloudMatrix Solutions,5000,34500,Pending Approval
+2026-09-03,Finance,Office Supplies,Apex Office Supplies,1100,1080,Paid
+2026-09-04,HR,Training,ExecDevelopment Corp,6000,1200,Paid
+2026-09-05,HR,Office Supplies,Amazon Business,1200,6400,Paid
+2026-09-06,IT,Hardware,Harbor IT Hardware,7500,7400,Paid
+2026-09-08,IT,Consulting,Accenture Tech Advisory,10000,10200,Paid
+2026-09-09,Operations,Facilities,Crestview Facilities Mgmt,8500,16200,Disputed
+2026-09-10,Operations,Maintenance,Vanguard Industrial Gases,3200,3100,Paid
+2026-09-12,Operations,Consulting,Silverline Management Consulting,6500,17200,Paid
+2026-09-14,Sales,Travel,Delta Air Lines,3200,3150,Paid
+2026-09-15,Sales,Software,Salesforce.com,4000,4000,Paid
+2026-09-16,Sales,Client Entertainment,Le Bernardin NYC,1500,4800,Pending Approval
+2026-09-18,Operations,Consulting,Apex Strategy Group,12000,24500,Pending Approval
+2026-09-19,Operations,Consulting,Apex Strategy Group,12000,24500,Pending Approval
+2026-09-20,Finance,Travel,United Airlines,2100,2050,Paid
+2026-09-21,Finance,Professional Services,Ernst & Young Advisory,11500,11500,Paid
+2026-09-22,HR,Recruitment,Spencer Stuart Executive,8000,8000,Paid
+2026-09-23,HR,Office Supplies,Amazon Business,1000,5800,Paid
+2026-09-24,IT,Software,Microsoft 365 Copilot,14000,14000,Paid
+2026-09-25,IT,Security Services,CyberShield Security LLC,9000,21500,Paid
+2026-09-26,Operations,Freight,Summit Logistics LLC,4500,4400,Paid
+2026-09-27,Operations,Waste Disposal,EcoClean Solutions,2100,2050,Paid
+2026-09-28,Sales,Travel,American Airlines,2900,2900,Paid
+2026-09-29,Sales,Conferences,Global Tech Summit Vegas,6000,5800,Paid
+2026-09-30,Finance,Audit Fees,PwC External Audit,15000,15000,Paid

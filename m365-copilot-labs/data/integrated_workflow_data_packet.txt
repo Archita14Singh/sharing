@@ -1,0 +1,13 @@
+DAY 2 CAPSTONE MINI-EXERCISE: END-TO-END COPILOT WORKFLOW
+Scenario: Critical Cloud Software Variance & Procurement Policy Breach
+Case Overview: During the Q3 close review, the finance and audit teams uncovered a severe budget variance in IT Cloud Services.
+- Budget: $45,000 | Actual Spend: $98,400 (Variance: +$53,400 or +118.7% over budget).
+- Primary Vendor: Datacore Systems Inc (Invoice #INV-2026-8819 for $34,500 dated Sept 2, 2026).
+- Audit Finding: The invoice was paid without a valid PO, without VP approval, and without a competitive bidding waiver.
+
+CAPSTONE WORKFLOW PHASES:
+Phase 1: Excel / Analyst Agent -> Extract and quantify the variance, calculate percentage deviation, and isolate the vendor transactions.
+Phase 2: Word Copilot -> Draft an executive 1-page "Internal Audit Alert Memo" to the CFO and CIO detailing the finding (Condition, Criteria, Cause, Effect, Recommendation).
+Phase 3: PowerPoint Copilot -> Generate a 3-slide executive briefing deck ("Q3 IT Cloud Variance & Control Remediation") for the upcoming Executive Committee meeting.
+Phase 4: Outlook Copilot -> Draft a professional, collaborative email from Corporate Controller Maria Santos to CIO Dr. Arthur Vance requesting an immediate explanation and remediation meeting.
+Phase 5: Teams Copilot -> Prepare concise speaking notes and 4 structured discussion questions for the Audit Director to lead the resolution session.

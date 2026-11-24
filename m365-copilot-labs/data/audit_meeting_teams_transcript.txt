@@ -1,0 +1,64 @@
+TEAMS MEETING TRANSCRIPT: AUDIT CLEARANCE & REMEDIATION DISCUSSION
+Meeting Subject: Q3 Audit Findings Clearance - Procure-to-Pay & Expense Governance
+Date & Time: Friday, October 16, 2026 | 02:00 PM - 02:45 PM EST
+Meeting Organizer: Robert Sterling (Chief Audit Executive)
+Participants:
+- Robert Sterling (Audit Director / CAE)
+- Sarah Jenkins (Senior Audit Manager - Lead Auditor)
+- Maria Santos (Corporate Controller)
+- David Chen (VP of Operations)
+- Kevin Patel (Accounts Payable Operations Lead)
+
+[00:00:02] Robert Sterling:
+Good afternoon everyone. Thank you for joining this working clearance session. The objective today is to review the four draft audit findings from Sarah's P2P review, agree on root causes, and finalize our management action plans, owners, and target completion dates before we submit our formal report to the Audit Committee next Wednesday. Sarah, please summarize where we stand.
+
+[00:01:15] Sarah Jenkins:
+Thanks Robert. In summary, we audited $48.2 million in P2P disbursements. Our four primary findings are: First, 14 after-the-fact purchase orders totaling $742k. Second, 8 high-dollar disbursements lacking warehouse receiving slips or proof of service completion. Third, system workflow failures where three consulting disbursements over $50k bypassed the Corporate Controller's required second approval. And fourth, four duplicate vendor master accounts sharing identical Tax IDs and bank accounts.
+
+[00:03:00] David Chen:
+Thanks Sarah. Look, on behalf of Operations, I want to emphasize that in late August we faced severe operational downtime at the Dallas distribution hub. We had to bring in specialized conveyor automation engineers from Apex Strategy Group immediately. Raising a requisition, getting three bids, and waiting for SAP workflow approvals would have cost us $200k a day in idle freight. That's why the POs were raised after the work started.
+
+[00:04:30] Maria Santos:
+I understand the operational urgency David, but from a SOX control and financial reporting perspective, after-the-fact POs completely defeat our spending authority controls. Furthermore, structuring two $24,500 POs on consecutive days to stay below the $25,000 threshold is a significant control deficiency. If the CFO and Audit Committee see repeated after-the-fact POs, it will be classified as a material control weakness.
+
+[00:06:10] Robert Sterling:
+Maria is correct. Emergency procurement provisions exist in Policy FIN-POL-104 Section 5, but they require a verbal notification to the Controller within 24 hours, followed by a formal retroactive exemption memo within 5 business days. Neither occurred in this case.
+
+[00:07:05] David Chen:
+Fair point, Robert. We accept the finding. We need a faster emergency procurement channel that remains compliant. What are we proposing for remediation?
+
+[00:08:00] Sarah Jenkins:
+We propose three concrete actions: First, configure a system hard-stop in SAP that prevents Accounts Payable from posting any invoice where the invoice date precedes the PO creation date without an attached Emergency Procurement Authorization. Second, conduct a 100% retrospective audit of all consulting contracts over $50k issued in the past 12 months to verify dual-signature compliance. Third, clean up the duplicate vendor records. Kevin, how did those duplicate vendors get created?
+
+[00:09:40] Kevin Patel:
+On the duplicate vendors, our AP team analyzed the four vendor profiles Sarah flagged, including Meridian Office Supply. The issue is that regional buyers in procurement currently have access to create vendor master records directly in SAP using transaction code XK01. When a buyer needs an urgent order, instead of checking if the vendor already exists under a slightly different legal name, they just create a new vendor ID. There was no automated Tax ID deduplication check active in SAP.
+
+[00:11:15] Maria Santos:
+That is a serious Segregation of Duties issue. Buyers should NEVER have system rights to create vendor master files. That is how fraudulent shell company invoices happen.
+
+[00:12:00] Kevin Patel:
+Agreed, Maria. We have already drafted a security change request. We will revoke vendor creation access from all 24 procurement buyers and restrict vendor creation exclusively to the centralized Master Data Governance team.
+
+[00:13:30] Robert Sterling:
+Excellent. Let's record decisions and specific action items. Maria, what is the deadline for revoking buyer vendor-creation access?
+
+[00:14:10] Maria Santos:
+Kevin Patel will work with IT Security to implement the SAP role revocation by next Friday, October 23. Kevin is the owner.
+
+[00:15:00] Robert Sterling:
+Got it. Action Item 1: Revoke SAP vendor creation permissions from procurement buyers and establish centralized vendor onboarding with automated Tax ID matching. Owner: Kevin Patel. Deadline: October 23, 2026. What about the SAP workflow routing fix for consulting invoices over $50k?
+
+[00:16:15] Maria Santos:
+IT has already patched the workflow table. We need to run end-to-end regression testing. I will take ownership of the workflow validation. We will complete testing by November 6, 2026. Owner: Maria Santos.
+
+[00:17:30] Robert Sterling:
+And David, regarding the retroactive documentation for Apex Strategy Group and establishing an emergency procurement SOP for Operations?
+
+[00:18:10] David Chen:
+I will deliver the completed retroactive Sole-Source Exemption memo with the CFO's signature, along with the project deliverables, to Sarah by Monday, October 19 at 5:00 PM. In addition, I will partner with Procurement to roll out a mandatory training refresher on emergency purchasing procedures for all Operations managers by November 15, 2026. Owner: David Chen.
+
+[00:19:45] Sarah Jenkins:
+That works for Audit. Once we receive David's documentation on Monday, we will downgrade Finding 1 from High Risk to Medium Risk in our final report to the Audit Committee.
+
+[00:20:30] Robert Sterling:
+Perfect. Thank you all for the collaborative spirit. Sarah will publish the finalized audit workpapers and the remediation matrix on Tuesday morning. Meeting adjourned.

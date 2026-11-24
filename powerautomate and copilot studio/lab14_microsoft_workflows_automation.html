@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab: Microsoft Workflows Lab Guide - Automate Your Work</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 20px; color: #333; }
+        h1, h2, h3, h4, h5 { color: #005A9E; }
+        h1 { border-bottom: 2px solid #005A9E; padding-bottom: 10px; margin-top: 40px; }
+        h2 { margin-top: 35px; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+        h3 { margin-top: 25px; }
+        pre { background: #f4f4f4; padding: 15px; border-radius: 5px; overflow-x: auto; border: 1px solid #ddd; }
+        code { background: #f4f4f4; padding: 2px 5px; border-radius: 3px; font-family: Consolas, monospace; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #005A9E; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .note { background-color: #e7f3fe; border-left: 6px solid #2196F3; margin-bottom: 15px; padding: 15px; border-radius: 4px; }
+        .tip { background-color: #ddffdd; border-left: 6px solid #4CAF50; margin-bottom: 15px; padding: 15px; border-radius: 4px; }
+        .important { background-color: #fff3cd; border-left: 6px solid #ffc107; margin-bottom: 15px; padding: 15px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+    <h1>Lab: Microsoft Workflows Lab Guide - Automate Your Work</h1>
+
+    <p><strong>Masterclass By Shervin Shaffie, Copilot Principal Engineer at Microsoft</strong></p>
+    <p>Welcome to this beginner-friendly lab guide! In this tutorial, you will learn how to build an automated, AI-driven email workflow using the new <strong>Workflows</strong> feature inside <strong>Microsoft Copilot Studio</strong>.</p>
+    
+    <p>By the end of this lab, you will have a solution that automates reading incoming emails, analyzes and summarizes customer intents using generative AI prompts, conditionally routes high-urgency tasks, and automatically drafts and sends appropriate response emails.</p>
+
+    <h2>Prerequisites</h2>
+    <p>Before you begin, ensure you have the following:</p>
+    <ol>
+        <li>Access to <strong>Microsoft Copilot Studio</strong> (<code>copilotstudio.microsoft.com</code>).</li>
+        <li>An active <strong>Microsoft 365</strong> subscription with Office 365 Outlook and Power Automate / Copilot Studio permissions.</li>
+    </ol>
+
+    <h2>Step 1: Access the Workflows Workspace in Copilot Studio</h2>
+    <p>First, let's navigate to the correct workspace to start building our automation.</p>
+    <ol>
+        <li>Open your web browser and log into <strong>Microsoft Copilot Studio</strong>.</li>
+        <li>Look at the left navigation menu and click on <strong>Workflows</strong> (this may also be labeled as <em>Automations</em>).</li>
+        <li>Click the <strong>+ New workflow</strong> button to create a new automation flow from scratch.</li>
+    </ol>
+    <div class="tip">
+        <p><strong>Tip:</strong> Starting from scratch allows you to fully customize the workflow to your specific needs.</p>
+    </div>
+
+    <h2>Step 2: Set Up the Email Trigger</h2>
+    <p>We need our workflow to start automatically whenever a new email arrives. We will set this up using a trigger.</p>
+    <ol>
+        <li>In the workflow designer, add the trigger event: select <strong>Office 365 Outlook</strong>.</li>
+        <li>From the options, choose <strong>When a new email arrives (V3)</strong>.</li>
+        <li>Configure the trigger parameters:
+            <ul>
+                <li><strong>Folder</strong>: Select <code>Inbox</code> (Alternatively, you can choose a dedicated subfolder like <code>Support</code> or <code>Customer Service</code>).</li>
+                <li><strong>Include Attachments</strong>: Set this to <code>No</code> (or <code>Yes</code> depending on your specific needs).</li>
+            </ul>
+        </li>
+        <li><em>(Optional)</em> Add filters such as a <strong>Subject Filter</strong> or <strong>Specific Sender</strong> if you only want the workflow to process particular messages.</li>
+    </ol>
+
+    <h2>Step 3: Analyze & Classify Email Content using AI Prompts</h2>
+    <p>Now, we will use Generative AI to read the email and understand what the customer wants.</p>
+    <ol>
+        <li>Click <strong>+ Add an action</strong> beneath the trigger block you just created.</li>
+        <li>Search for and select <strong>AI Builder / Copilot Prompt</strong> -> <strong>Create a prompt</strong> (this might also appear as <em>Create text with GPT / AI prompt</em>).</li>
+        <li>Write a natural language prompt to instruct the AI on how to analyze the email body. You can use the following template:</li>
+    </ol>
+    <pre><code>Analyze the following customer email and extract the following details:
+1. Category (e.g., Billing, Support, Sales, Feedback)
+2. Key Summary (2-3 sentences)
+3. Urgency Level (High, Medium, Low)
+4. Suggested Response / Action
+
+Email Body:
+{Insert Dynamic Content: Body}</code></pre>
+    <ol start="4">
+        <li>Test the prompt within the prompt builder to ensure the output returns structured, clean response data.</li>
+    </ol>
+
+    <h2>Step 4: Add Conditional Logic (Routing & Escalation)</h2>
+    <p>Next, we want the workflow to take different actions based on the urgency of the email.</p>
+    <ol>
+        <li>Click <strong>+ Add an action</strong> below the AI Prompt step.</li>
+        <li>Choose <strong>Control</strong> -> <strong>Condition (If / Else)</strong>.</li>
+        <li>Set the condition expression to check the urgency:
+            <ul>
+                <li>Choose the dynamic value <code>Urgency Level</code> (from the AI step output).</li>
+                <li>Set the condition to <strong>is equal to</strong>.</li>
+                <li>Type <code>High</code> in the value field.</li>
+            </ul>
+        </li>
+    </ol>
+
+    <h3>If TRUE (High Urgency):</h3>
+    <p>We want to notify the team immediately if the email is urgent.</p>
+    <ol>
+        <li>In the <strong>If yes</strong> branch, add an action: <strong>Microsoft Teams</strong> -> <strong>Post message in a chat or channel</strong>.</li>
+        <li>Select the target Channel (e.g., <code>#support-escalations</code>).</li>
+        <li>Format the message to include the email sender, subject, AI summary, and an urgent alert so your team has all the context.</li>
+    </ol>
+
+    <h3>If FALSE (Standard / Low Urgency):</h3>
+    <p>If the email is not urgent, we will proceed to standard automated response handling in the next step.</p>
+
+    <h2>Step 5: Generate & Send Automated Email Response</h2>
+    <p>For standard emails, we can have the AI draft and send a response automatically.</p>
+    <ol>
+        <li>In the <strong>If no</strong> branch (or after the human notification step, depending on your desired flow), add an action: <strong>AI Builder / Copilot Prompt</strong>.</li>
+        <li>Instruct the AI to draft a polite, professional response email based on the "Suggested Action" it generated earlier.</li>
+        <li>Add a new action: <strong>Office 365 Outlook</strong> -> <strong>Send an email (V2)</strong> (or choose <em>Create draft email (V2)</em> if you prefer a human to review it before sending).</li>
+        <li>Map the fields using dynamic content:
+            <ul>
+                <li><strong>To</strong>: <code>From</code> (This is the Sender email address from the Step 2 trigger).</li>
+                <li><strong>Subject</strong>: Type <code>Re: </code> and then select the dynamic <code>{Subject}</code>.</li>
+                <li><strong>Body</strong>: Select the dynamic output from the AI response draft step.</li>
+            </ul>
+        </li>
+    </ol>
+    <div class="important">
+        <p><strong>Caution:</strong> If you choose "Send an email (V2)", the email will be sent automatically without human review. Make sure you have thoroughly tested your AI prompts!</p>
+    </div>
+
+    <h2>Step 6: Save, Test, and Monitor the Workflow</h2>
+    <p>Finally, let's save and test our creation!</p>
+    <ol>
+        <li>Click <strong>Save</strong> in the top action bar of the designer.</li>
+        <li>Click <strong>Test</strong> -> Select <strong>Manual</strong>.</li>
+        <li>Send a sample test email to your connected inbox (e.g., simulate a customer asking a billing question).</li>
+        <li>Watch the flow execution history in real-time to verify:
+            <ul>
+                <li>The trigger fired properly.</li>
+                <li>Generative AI successfully parsed and categorized the text.</li>
+                <li>The condition correctly routed the message based on urgency.</li>
+                <li>The email response or Teams notification was successfully sent.</li>
+            </ul>
+        </li>
+        <li>Once you are happy with the results and verified everything works, ensure the workflow is switched <strong>ON</strong> for live production use.</li>
+    </ol>
+
+    <p><strong>Congratulations! You have successfully built an automated AI-driven email workflow.</strong></p>
+
+</body>
+</html>

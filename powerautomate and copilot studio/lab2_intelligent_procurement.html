@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise AI Automation & Copilot Studio Masterclass - Lab 2</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            mermaid.initialize({ startOnLoad: true, theme: 'default' });
+
+            // Pre blocks copy button
+            document.querySelectorAll('pre.copyable-block').forEach(pre => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'copy-wrapper';
+                pre.parentNode.insertBefore(wrapper, pre);
+                wrapper.appendChild(pre);
+
+                const btn = document.createElement('button');
+                btn.className = 'copy-btn';
+                btn.innerText = 'Copy';
+                btn.onclick = () => {
+                    navigator.clipboard.writeText(pre.innerText).then(() => {
+                        btn.innerText = 'Copied!';
+                        setTimeout(() => btn.innerText = 'Copy', 2000);
+                    });
+                };
+                wrapper.appendChild(btn);
+            });
+
+            // Inline code copy
+            document.querySelectorAll('code.copyable').forEach(code => {
+                code.title = "Click to copy";
+                code.onclick = () => {
+                    navigator.clipboard.writeText(code.innerText).then(() => {
+                        const originalBg = code.style.background;
+                        code.style.background = '#DFF6DD';
+                        setTimeout(() => code.style.background = originalBg, 1000);
+                    });
+                };
+            });
+        });
+    </script>
+    <style>
+        :root {
+            --ms-blue: #0078D4;
+            --ms-dark-blue: #005A9E;
+            --ms-light-blue: #EFF6FC;
+            --text-primary: #242424;
+            --text-secondary: #5E5E5E;
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #FAFAFA;
+            --border-color: #E0E0E0;
+            --success-color: #107C10;
+            --success-bg: #DFF6DD;
+            --warning-color: #D83B01;
+            --warning-bg: #FDF3F0;
+            --note-bg: #F3F2F1;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            color: var(--text-primary);
+            line-height: 1.6;
+            background: var(--bg-primary);
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2rem 4rem;
+            counter-reset: h2;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--ms-dark-blue);
+            border-bottom: 3px solid var(--ms-blue);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            counter-reset: h3;
+            color: var(--ms-dark-blue);
+            margin-top: 3.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        h2:not(.no-number)::before {
+            counter-increment: h2;
+            content: counter(h2) ". ";
+        }
+
+        h3 {
+            counter-reset: h4;
+            color: var(--ms-blue);
+            margin-top: 2.5rem;
+        }
+        h3:not(.no-number)::before {
+            counter-increment: h3;
+            content: counter(h2) "." counter(h3) " ";
+        }
+
+        h4 {
+            margin-top: 2rem;
+            color: var(--text-primary);
+        }
+        h4:not(.no-number)::before {
+            counter-increment: h4;
+            content: counter(h2) "." counter(h3) "." counter(h4) " ";
+        }
+
+        .meta-info {
+            background-color: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 6px;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--ms-blue);
+        }
+
+        .meta-info p {
+            margin: 0.5rem 0;
+            font-weight: 500;
+        }
+
+        /* Lists */
+        ul, ol {
+            margin-bottom: 1.5rem;
+            padding-left: 2rem;
+        }
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Table of Contents */
+        .toc {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            border: 1px solid var(--border-color);
+        }
+        .toc ul { list-style: none; padding-left: 1.5rem; }
+        .toc > ul { padding-left: 0; }
+        .toc a { color: var(--ms-blue); text-decoration: none; font-weight: 500; }
+        .toc a:hover { text-decoration: underline; }
+        .toc li { margin-bottom: 0.5rem; }
+
+        /* Callout Boxes */
+        .callout {
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-left: 4px solid;
+            border-radius: 4px;
+            background-color: var(--note-bg);
+            page-break-inside: avoid;
+        }
+        .callout-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .callout p:last-child { margin-bottom: 0; }
+        .callout.tip { border-color: var(--ms-blue); background-color: var(--ms-light-blue); }
+        .callout.tip .callout-title { color: var(--ms-dark-blue); }
+        .callout.note { border-color: var(--text-secondary); }
+        .callout.important { border-color: var(--warning-color); background-color: var(--warning-bg); }
+        .callout.important .callout-title { color: #A4262C; }
+        .callout.success { border-color: var(--success-color); background-color: var(--success-bg); }
+        .callout.success .callout-title { color: var(--success-color); }
+
+        /* Business Scenario Card */
+        .business-scenario {
+            background: linear-gradient(135deg, #0078D4, #005A9E);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 8px;
+            margin: 3rem 0;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        .business-scenario h2, .business-scenario h3 { color: white; border-bottom: none; }
+        .business-scenario h2 { border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 1rem; }
+        .business-scenario p, .business-scenario li { color: #F3F2F1; }
+        
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: var(--bg-primary);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            page-break-inside: avoid;
+        }
+        th, td {
+            padding: 1rem 1.5rem;
+            border: 1px solid var(--border-color);
+            text-align: left;
+        }
+        th {
+            background-color: var(--bg-secondary);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Copyable elements */
+        .copy-wrapper {
+            position: relative;
+            margin: 1.5rem 0;
+            page-break-inside: avoid;
+        }
+        pre.copyable-block {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+        code.copyable {
+            background: #EAEAEA;
+            padding: 0.3rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #C83B50;
+        }
+        code.copyable:hover { background: #D4D4D4; }
+
+        .copy-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: white;
+            border: 1px solid var(--border-color);
+            padding: 0.4rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--ms-blue);
+            transition: all 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .copy-btn:hover { background: var(--ms-light-blue); }
+
+        /* Accordions */
+        details {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            transition: all 0.3s;
+        }
+        details[open] {
+            background: var(--bg-primary);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        summary {
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+            color: var(--ms-dark-blue);
+            font-size: 1.1rem;
+        }
+        details > p, details > table { margin-top: 1rem; }
+
+        /* Print Styles */
+        @media print {
+            @page { size: A4; margin: 20mm; }
+            body { padding: 0; max-width: 100%; background: white; font-size: 10pt; }
+            .business-scenario {
+                background: white;
+                color: black;
+                border: 2px solid var(--ms-blue);
+                box-shadow: none;
+            }
+            .business-scenario h2, .business-scenario h3 { color: var(--ms-blue); }
+            .business-scenario p, .business-scenario li { color: black; }
+            .copy-btn { display: none; }
+            a { text-decoration: none; color: black; }
+            h2, h3, h4 { page-break-after: avoid; }
+            table, pre, .callout, img { page-break-inside: avoid; }
+            .mermaid { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1 class="no-number">Enterprise AI Automation & Copilot Studio Masterclass</h1>
+
+    <div class="meta-info">
+        <p><strong>Module:</strong> Day 1</p>
+        <p><strong>Lab:</strong> Lab 2</p>
+        <p><strong>Lab Name:</strong> Intelligent Procurement Request Registration Workflow</p>
+    </div>
+
+    <div class="toc">
+        <h2 class="no-number">Table of Contents</h2>
+        <ul>
+            <li><a href="#lab-overview">Lab Overview</a></li>
+            <li><a href="#business-scenario">Business Scenario</a></li>
+            <li><a href="#solution-architecture">Solution Architecture</a></li>
+            <li><a href="#lab-files">Lab Files (Setup)</a></li>
+            <li><a href="#sample-test-email">Sample Test Email</a></li>
+            <li><a href="#exercise-1">Exercise 1: Create an Automated Cloud Flow</a></li>
+            <li><a href="#exercise-2">Exercise 2: Configure the Trigger</a></li>
+            <li><a href="#exercise-3">Exercise 3: Register the Procurement Request</a></li>
+            <li><a href="#exercise-4">Exercise 4: Send an Acknowledgement Email</a></li>
+            <li><a href="#exercise-5">Exercise 5: Test the Flow</a></li>
+            <li><a href="#troubleshooting">🛠 Troubleshooting</a></li>
+            <li><a href="#references">Microsoft Learn References</a></li>
+        </ul>
+    </div>
+
+    <h2 id="lab-overview">Lab Overview</h2>
+
+    <h3 class="no-number">Business Value</h3>
+    <p>This automation helps organizations:</p>
+    <ul>
+        <li>Eliminate manual data entry.</li>
+        <li>Maintain a centralized procurement register.</li>
+        <li>Improve request tracking and reporting.</li>
+        <li>Create a foundation for future approval workflows.</li>
+        <li>Prepare structured business data for AI-powered processing in later modules.</li>
+    </ul>
+
+    <h3 class="no-number">Learning Objectives</h3>
+    <p>After completing this lab, you will be able to:</p>
+    <ul>
+        <li>Create an Automated Cloud Flow.</li>
+        <li>Use the <strong>When a new email arrives (V3)</strong> trigger.</li>
+        <li>Use the <strong>Excel Online (Business)</strong> connector.</li>
+        <li>Create an Excel table suitable for Power Automate.</li>
+        <li>Add a new row into an Excel table.</li>
+        <li>Use <strong>Dynamic Content</strong>.</li>
+        <li>Send automated acknowledgement emails.</li>
+        <li>Test and validate business automation.</li>
+    </ul>
+
+    <h3 class="no-number">Lab Details</h3>
+    <ul>
+        <li><strong>Estimated Duration:</strong> 45 - 60 minutes</li>
+        <li><strong>Flow Type:</strong> Automated Cloud Flow</li>
+    </ul>
+
+    <div class="business-scenario" id="business-scenario">
+        <h2 class="no-number">Business Scenario</h2>
+        <p>After implementing the email automation in Lab 1, Contoso Electronics has successfully automated the receipt of procurement requests. Employees now receive acknowledgements, and procurement documents are automatically stored in OneDrive.</p>
+        <p>However, the Procurement Team still faces another challenge. Every procurement request must be manually recorded in a tracking register before it can be reviewed. Team members spend significant time copying information from Outlook into an Excel sheet, increasing the risk of delays, duplicate entries, and manual errors.</p>
+        <p>To solve this problem, the organization wants to automatically register every procurement request in a centralized Excel register. This creates a live procurement log that can later be used for approvals, dashboards, reporting, and AI-powered document processing.</p>
+        <p>By the end of this lab, every procurement request email will automatically create a new record in the Procurement Register and send an acknowledgement email to the requester.</p>
+    </div>
+
+    <h2 id="solution-architecture">Solution Architecture</h2>
+    <p><em>High-level flow representing the new Procurement Register Automation.</em></p>
+    <div class="mermaid">
+    graph TD
+        A[Employee sends Procurement Request] --> B[When a new email arrives V3]
+        B --> C[Add a row into Excel Table]
+        C --> D[Send Acknowledgement Email]
+    </div>
+
+    <h2 id="lab-files">Lab Files (Setup)</h2>
+    <p>Before creating the flow, you need to create the centralized tracking register in Excel.</p>
+    <ol>
+        <li>Create a new Excel workbook.</li>
+    </ol>
+    
+    <table>
+        <thead>
+            <tr><th>Field</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Workbook Name</td><td><code class="copyable">Procurement_Register.xlsx</code></td></tr>
+            <tr><td>Save Location</td><td><code class="copyable">OneDrive for Business</code></td></tr>
+            <tr><td>Worksheet Name</td><td><code class="copyable">Procurement Register</code></td></tr>
+        </tbody>
+    </table>
+
+    <ol start="2">
+        <li>Create the following columns in the first row:</li>
+    </ol>
+    <ul>
+        <li><code class="copyable">Request ID</code></li>
+        <li><code class="copyable">Requester Email</code></li>
+        <li><code class="copyable">Subject</code></li>
+        <li><code class="copyable">Received Date</code></li>
+        <li><code class="copyable">Status</code></li>
+    </ul>
+
+    <ol start="3">
+        <li>Select the complete data range (including headers).</li>
+        <li>Go to <strong>Insert</strong> &rarr; <strong>Table</strong>.</li>
+        <li>Ensure <strong>My table has headers</strong> is enabled.</li>
+        <li>Rename the table to <code class="copyable">tblProcurementRequests</code>.</li>
+        <li>Save the workbook.</li>
+    </ol>
+
+    <div class="callout note">
+        <div class="callout-title">📝 Note</div>
+        <p>Power Automate can only add data to an <strong>Excel Table</strong>. It cannot write directly to a normal worksheet.</p>
+    </div>
+
+    <h2 id="sample-test-email">Sample Test Email</h2>
+    <p>Use the following test data when verifying your flow later.</p>
+
+    <table>
+        <thead>
+            <tr><th>Field</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Subject</td><td><code class="copyable">Purchase Request - Dell Latitude Laptop</code></td></tr>
+            <tr><td>Attachment</td><td><code class="copyable">Dell_Laptop_Quotation_Sample.pdf</code> (Use the sample quotation created in Lab 1)</td></tr>
+            <tr><td>Email Body</td><td>Use the text below</td></tr>
+        </tbody>
+    </table>
+
+<pre class="copyable-block">Hello Procurement Team,
+
+Department: IT
+
+Priority: High
+
+Item:
+Dell Latitude 5450 Laptop
+
+Please arrange one laptop for a newly onboarded software engineer.
+
+Regards,
+
+Rahul Sharma</pre>
+
+
+    <h2 id="exercise-1">Exercise 1: Create an Automated Cloud Flow</h2>
+    <ol>
+        <li>Open <a href="https://make.powerautomate.com" target="_blank">https://make.powerautomate.com</a></li>
+        <li>Select <strong>Create</strong> &rarr; <strong>Automated cloud flow</strong></li>
+        <li>Configure the flow details:</li>
+    </ol>
+
+    <table>
+        <thead>
+            <tr><th>Field</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Flow Name</td><td><code class="copyable">Procurement Register Automation</code></td></tr>
+            <tr><td>Trigger</td><td><code class="copyable">When a new email arrives (V3)</code></td></tr>
+            <tr><td>Connector</td><td><code class="copyable">Office 365 Outlook</code></td></tr>
+        </tbody>
+    </table>
+
+    <ol start="4">
+        <li>Click <strong>Create</strong>.</li>
+    </ol>
+
+    <h2 id="exercise-2">Exercise 2: Configure the Trigger</h2>
+    <p>Configure the trigger as follows:</p>
+
+    <table>
+        <thead>
+            <tr><th>Field</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Folder</td><td><code class="copyable">Inbox</code></td></tr>
+            <tr><td>Include Attachments</td><td><code class="copyable">Yes</code></td></tr>
+            <tr><td>Only with Attachments</td><td><code class="copyable">No</code></td></tr>
+            <tr><td>Subject Filter</td><td><code class="copyable">Purchase Request</code></td></tr>
+        </tbody>
+    </table>
+
+    <div class="callout tip">
+        <div class="callout-title">💡 Tip: Why use Subject Filter?</div>
+        <p>Instead of processing every email in the mailbox, the flow only runs when the subject contains <strong>Purchase Request</strong>. This is a recommended Power Automate practice because it reduces unnecessary flow executions.</p>
+    </div>
+
+    <h2 id="exercise-3">Exercise 3: Register the Procurement Request</h2>
+    <ol>
+        <li>Click <strong>+ New Step</strong>.</li>
+        <li>Search for <code class="copyable">Add a row into a table</code>.</li>
+        <li>Select the <strong>Add a row into a table</strong> action under the <strong>Excel Online (Business)</strong> connector.</li>
+        <li>Configure the Excel Action settings:</li>
+    </ol>
+
+    <table>
+        <thead>
+            <tr><th>Field</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Location</td><td><code class="copyable">OneDrive for Business</code></td></tr>
+            <tr><td>Document Library</td><td><code class="copyable">OneDrive</code></td></tr>
+            <tr><td>File</td><td><code class="copyable">Procurement_Register.xlsx</code></td></tr>
+            <tr><td>Table</td><td><code class="copyable">tblProcurementRequests</code></td></tr>
+        </tbody>
+    </table>
+
+    <p>After selecting the table, Power Automate will display the columns you created in your Excel Table. Configure them as follows:</p>
+
+    <table>
+        <thead>
+            <tr><th>Excel Column</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Request ID</td><td><em>Leave Blank</em></td></tr>
+            <tr><td>Requester Email</td><td><code class="copyable">From (Address)</code> (Dynamic Content)</td></tr>
+            <tr><td>Subject</td><td><code class="copyable">Subject</code> (Dynamic Content)</td></tr>
+            <tr><td>Received Date</td><td><code class="copyable">Date Time Received</code> (Dynamic Content)</td></tr>
+            <tr><td>Status</td><td><code class="copyable">New</code></td></tr>
+        </tbody>
+    </table>
+
+    <div class="callout important">
+        <div class="callout-title">⚠️ Important</div>
+        <p>For the Status field, type <strong>New</strong> manually. Do not select Dynamic Content. This represents the initial lifecycle stage of every procurement request.</p>
+    </div>
+
+    <h2 id="exercise-4">Exercise 4: Send an Acknowledgement Email</h2>
+    <ol>
+        <li>Click <strong>+ New Step</strong>.</li>
+        <li>Search for <code class="copyable">Send an email (V2)</code>.</li>
+        <li>Select the action under the <strong>Office 365 Outlook</strong> connector.</li>
+        <li>Configure the action:</li>
+    </ol>
+
+    <table>
+        <thead>
+            <tr><th>Field</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>To</td><td><code class="copyable">From (Address)</code> (Select Dynamic Content)</td></tr>
+            <tr><td>Subject</td><td><code class="copyable">Procurement Request Received</code></td></tr>
+            <tr><td>Body</td><td>Enter the email content below</td></tr>
+        </tbody>
+    </table>
+
+<pre class="copyable-block">Hello,
+
+Thank you for submitting your procurement request.
+
+Your request has been successfully registered in our Procurement System.
+
+Current Status: New
+
+Our Procurement Team will review your request shortly.
+
+Request Details
+
+Subject:
+@{triggerOutputs()?['body/subject']}
+
+Received On:
+@{triggerOutputs()?['body/dateTimeReceived']}
+
+Thank you.
+
+Regards,
+
+Enterprise Procurement Automation</pre>
+
+    <h2 id="exercise-5">Exercise 5: Test the Flow</h2>
+    <ol>
+        <li>Click <strong>Save</strong>.</li>
+        <li>Then select <strong>Test</strong> &rarr; <strong>Manually</strong> &rarr; <strong>Test</strong>.</li>
+        <li>Now send the sample procurement email to the monitored mailbox.</li>
+    </ol>
+
+    <div class="callout success">
+        <div class="callout-title">✅ Expected Results to Validate</div>
+        <p>Verify the following:</p>
+        <ol>
+            <li>The flow is triggered.</li>
+            <li>A new row is added to <code class="copyable">tblProcurementRequests</code>.</li>
+            <li>The requester email is recorded.</li>
+            <li>The subject is captured correctly.</li>
+            <li>The received date is populated.</li>
+            <li>The status is <strong>New</strong>.</li>
+            <li>The acknowledgement email is received.</li>
+        </ol>
+    </div>
+
+    <h2 id="troubleshooting">🛠 Troubleshooting</h2>
+    
+    <details>
+        <summary>Flow did not trigger</summary>
+        <p>Ensure the email subject contains: <code class="copyable">Purchase Request</code></p>
+    </details>
+    
+    <details>
+        <summary>Excel file is not available</summary>
+        <p>Confirm that:</p>
+        <ul>
+            <li>The workbook is stored in OneDrive for Business.</li>
+            <li>The workbook is not open in exclusive editing mode.</li>
+        </ul>
+    </details>
+    
+    <details>
+        <summary>Table is not displayed</summary>
+        <p>Verify that the worksheet is formatted as an Excel Table and the table name is <code class="copyable">tblProcurementRequests</code>.</p>
+    </details>
+    
+    <details>
+        <summary>Dynamic Content is missing</summary>
+        <p>Make sure the Excel action is added after the Outlook trigger. Dynamic Content from Outlook is only available to subsequent actions.</p>
+    </details>
+
+    <h2 id="references">Microsoft Learn References</h2>
+    <ul>
+        <li><a href="https://make.powerautomate.com" target="_blank">Power Automate Portal</a></li>
+        <li><a href="https://learn.microsoft.com/training/modules/get-started-flows/" target="_blank">Get Started with Power Automate</a></li>
+        <li><a href="https://learn.microsoft.com/power-automate/create-email-flows" target="_blank">Create Flows to Manage Email</a></li>
+    </ul>
+
+</body>
+</html>

@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 8 - AI-Powered Resume Screening Automation</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 20px; color: #333; }
+        h1, h2, h3, h4 { color: #005A9E; }
+        h1 { border-bottom: 2px solid #005A9E; padding-bottom: 10px; margin-top: 40px; }
+        h2 { margin-top: 35px; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+        h3 { margin-top: 25px; }
+        pre { background: #f4f4f4; padding: 15px; border-radius: 5px; overflow-x: auto; border: 1px solid #ddd; }
+        code { background: #f4f4f4; padding: 2px 5px; border-radius: 3px; font-family: Consolas, monospace; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #005A9E; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .note { background-color: #e7f3fe; border-left: 6px solid #2196F3; margin-bottom: 15px; padding: 15px; border-radius: 4px; }
+        .tip { background-color: #ddffdd; border-left: 6px solid #4CAF50; margin-bottom: 15px; padding: 15px; border-radius: 4px; }
+        .important { background-color: #fff3cd; border-left: 6px solid #ffc107; margin-bottom: 15px; padding: 15px; border-radius: 4px; }
+        blockquote { margin: 0; }
+        .code-container { position: relative; }
+        .copy-btn { position: absolute; top: 5px; right: 5px; background-color: #005A9E; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 3px; font-size: 12px; }
+        .copy-btn:hover { background-color: #004578; }
+    </style>
+</head>
+<body>
+    <h1>Lab 8 – AI-Powered Resume Screening Automation</h1>
+
+    <h2>Lab Overview</h2>
+
+    <h3>Business Value</h3>
+    <p>Recruitment is one of the most time-consuming business processes in every organization.</p>
+    <p>Recruiters receive hundreds of resumes for multiple job openings every day. Traditionally, HR teams manually review each resume, compare it with job descriptions, shortlist candidates, and schedule interviews.</p>
+    <p>This manual process leads to:</p>
+    <ul>
+        <li>Delayed hiring</li>
+        <li>Human errors</li>
+        <li>Inconsistent candidate evaluation</li>
+        <li>High operational cost</li>
+        <li>Poor candidate experience</li>
+    </ul>
+    <p>Using Microsoft Power Automate and AI Builder, organizations can automate resume screening, identify the most suitable job role for every candidate, and automatically initiate the interview process.</p>
+    <p>Instead of simply checking whether a candidate matches one predefined job, the AI analyzes the resume against multiple available positions and recommends the best fit.</p>
+
+    <h3>Learning Objectives</h3>
+    <p>After completing this lab, you will be able to:</p>
+    <ul>
+        <li>Create an Automated Cloud Flow</li>
+        <li>Monitor a OneDrive folder for new resumes</li>
+        <li>Read PDF resumes</li>
+        <li>Extract text from PDF documents</li>
+        <li>Create reusable AI Builder Prompts</li>
+        <li>Pass multiple prompt inputs</li>
+        <li>Compare resumes against multiple job roles</li>
+        <li>Generate structured JSON using Generative AI</li>
+        <li>Use Dynamic Content</li>
+        <li>Parse AI responses</li>
+        <li>Build enterprise recruitment automation</li>
+    </ul>
+
+    <h3>Lab Details</h3>
+    <table>
+        <tr><th>Property</th><th>Value</th></tr>
+        <tr><td>Lab</td><td>Resume Screening Automation</td></tr>
+        <tr><td>Difficulty</td><td>Intermediate</td></tr>
+        <tr><td>Estimated Duration</td><td>60–75 Minutes</td></tr>
+        <tr><td>Flow Type</td><td>Automated Cloud Flow</td></tr>
+        <tr><td>AI Service</td><td>AI Builder Prompt</td></tr>
+        <tr><td>Trigger</td><td>OneDrive for Business</td></tr>
+        <tr><td>Output</td><td>Teams Interview Invitation</td></tr>
+    </table>
+
+    <hr>
+
+    <h2>Business Scenario</h2>
+
+    <h3>Contoso Technologies Recruitment Department</h3>
+    <p>Contoso Technologies is expanding rapidly and recruiting for multiple technical positions across different business units.</p>
+    <p>Current openings include:</p>
+    <ul>
+        <li>AI Engineer</li>
+        <li>Power Platform Developer</li>
+        <li>Cybersecurity Analyst</li>
+        <li>Data Analyst</li>
+    </ul>
+    <p>Every day, recruiters receive hundreds of resumes via email and OneDrive.</p>
+    <p>Currently, recruiters manually:</p>
+    <ul>
+        <li>Download resumes</li>
+        <li>Read every resume</li>
+        <li>Compare candidate skills</li>
+        <li>Decide which department should interview the candidate</li>
+        <li>Schedule Teams interviews</li>
+        <li>Send interview invitations</li>
+    </ul>
+    <p>The HR department wants to automate this process using Microsoft Power Platform.</p>
+    <p>Instead of manually reviewing every resume, they want AI to:</p>
+    <ul>
+        <li>Read resumes</li>
+        <li>Extract candidate information</li>
+        <li>Compare against every available position</li>
+        <li>Recommend the best matching role</li>
+        <li>Generate a structured hiring recommendation</li>
+        <li>Automatically start the interview workflow</li>
+    </ul>
+
+    <h3>Business Requirements</h3>
+    <p>The HR department has defined the following requirements.</p>
+    <p>When a candidate uploads a resume:</p>
+    <p>The solution should:</p>
+    <ul>
+        <li>✅ Read the resume</li>
+        <li>✅ Extract: Candidate Name, Email, Phone Number, Education, Experience, Skills, Certifications</li>
+        <li>Compare the candidate against ALL available job roles.</li>
+        <li>Calculate a suitability score.</li>
+        <li>Recommend the best role.</li>
+        <li>Return a structured JSON response.</li>
+    </ul>
+    <p>If shortlisted:</p>
+    <ul>
+        <li>Schedule Teams Interview</li>
+        <li>Send Interview Email</li>
+    </ul>
+    <p>Otherwise:</p>
+    <ul>
+        <li>Send Rejection Email.</li>
+    </ul>
+
+    <h3>Solution Architecture</h3>
+    <pre><code>Candidate Uploads Resume (PDF)
+                │
+                ▼
+OneDrive Folder
+                │
+                ▼
+Power Automate Trigger
+                │
+                ▼
+Get File Content
+                │
+                ▼
+Extract Resume Text
+                │
+                ▼
+AI Builder Prompt
+                │
+                ▼
+JSON Response
+                │
+                ▼
+Parse JSON
+                │
+                ▼
+Condition
+        ┌─────────────┐
+        │             │
+ Shortlisted      Rejected
+        │             │
+        ▼             ▼
+Teams Meeting    Rejection Email</code></pre>
+
+    <h3>Learning Outcome</h3>
+    <p>At the end of this lab, participants will build a production-style AI recruitment workflow capable of automatically evaluating resumes and initiating the interview process.</p>
+
+    <h3>Prerequisites</h3>
+    <p>Before starting the lab, ensure the following resources are available.</p>
+    <table>
+        <tr><th>Resource</th><th>Required</th></tr>
+        <tr><td>Power Automate</td><td>Yes</td></tr>
+        <tr><td>OneDrive for Business</td><td>Yes</td></tr>
+        <tr><td>AI Builder</td><td>Yes</td></tr>
+        <tr><td>Microsoft Teams</td><td>Yes</td></tr>
+        <tr><td>Outlook</td><td>Yes</td></tr>
+        <tr><td>PDF Resume</td><td>Yes</td></tr>
+    </table>
+
+    <h3>Lab Files</h3>
+    <p>Create the following folder inside OneDrive.</p>
+    <pre><code>HR Automation
+      │
+      └── Incoming Resumes</code></pre>
+    <p>Every uploaded resume will be stored inside this folder.</p>
+
+    <h3>Sample Resume</h3>
+    <p>Use any technical resume in PDF format.</p>
+    <p>During testing we used <strong>Sample_Resume_PowerPlatform_Developer.pdf</strong></p>
+    <p>Later you may replace it with any candidate resume.</p>
+
+    <hr>
+
+    <h2>Exercise 1: Create AI Builder Prompt</h2>
+
+    <h3>Objective</h3>
+    <p>Create a reusable enterprise AI prompt that compares a candidate against multiple job roles.</p>
+
+    <h3>Step 1</h3>
+    <ol>
+        <li>Open <a href="https://make.powerautomate.com">https://make.powerautomate.com</a></li>
+        <li>Select <strong>AI Hub</strong> &#8594; <strong>Prompts</strong></li>
+        <li>Click <strong>New Prompt</strong></li>
+        <li>Select <strong>Create Prompt</strong></li>
+    </ol>
+    <p><strong>Prompt Name:</strong> Resume Screening Assistant</p>
+    <p><strong>Prompt Description:</strong> Enterprise Resume Screening using AI Builder</p>
+
+    <h3>Prompt Inputs</h3>
+    <p>Earlier in this lab we initially designed the prompt with four inputs: Candidate Name, Skills, Experience, Role.</p>
+    <p>During testing, we realized this was not a scalable enterprise design.</p>
+    <p>Why? The recruiter should not manually provide information that already exists in the resume. The AI should extract candidate details automatically.</p>
+    <p>Therefore, we redesigned the prompt.</p>
+
+    <h3>Final Prompt Inputs</h3>
+    <p>The final prompt contains only two inputs.</p>
+
+    <h4>Input 1</h4>
+    <table>
+        <tr><th>Property</th><th>Value</th></tr>
+        <tr><td>Name</td><td>Roles</td></tr>
+        <tr><td>Type</td><td>Text</td></tr>
+    </table>
+    <p><strong>Sample Data:</strong> Copy and paste the following.</p>
+    <pre><code>The company currently has the following open positions.
+
+--------------------------------------------------
+
+Role: Power Platform Developer
+
+Department: Digital Transformation
+
+Minimum Experience: 3 Years
+
+Required Skills:
+
+Power Apps
+
+Power Automate
+
+Dataverse
+
+Copilot Studio
+
+AI Builder
+
+Power BI
+
+Microsoft 365
+
+--------------------------------------------------
+
+Role: AI Engineer
+
+Department: Artificial Intelligence
+
+Minimum Experience: 2 Years
+
+Required Skills:
+
+Python
+
+Azure AI
+
+Azure OpenAI
+
+Prompt Engineering
+
+Machine Learning
+
+Deep Learning
+
+LangChain
+
+Vector Databases
+
+--------------------------------------------------
+
+Role: Cybersecurity Analyst
+
+Department: Security Operations Center
+
+Minimum Experience: 2 Years
+
+Required Skills:
+
+Microsoft Sentinel
+
+Microsoft Defender XDR
+
+SIEM
+
+SOAR
+
+MITRE ATT&CK
+
+KQL
+
+--------------------------------------------------
+
+Role: Data Analyst
+
+Department: Business Intelligence
+
+Minimum Experience: 1 Year
+
+Required Skills:
+
+SQL
+
+Power BI
+
+Excel
+
+Python
+
+Microsoft Fabric</code></pre>
+
+    <h4>Input 2</h4>
+    <table>
+        <tr><th>Property</th><th>Value</th></tr>
+        <tr><td>Name</td><td>Resume text</td></tr>
+        <tr><td>Type</td><td>Text</td></tr>
+    </table>
+    <p><strong>Sample Data:</strong></p>
+    <pre><code>Shruti Iyer
+
+Email:
+shruti.iyer@email.com
+
+Phone:
++91-9812345606
+
+Education:
+M.Tech in Artificial Intelligence
+
+Experience:
+2 Years
+
+Technical Skills
+
+Python
+
+Azure AI
+
+Azure OpenAI
+
+Machine Learning
+
+Deep Learning
+
+Prompt Engineering
+
+NLP
+
+Transformers
+
+Soft Skills
+
+Communication
+
+Leadership
+
+Problem Solving
+
+Certifications
+
+Azure AI Engineer Associate
+
+Projects
+
+Built Azure OpenAI chatbot.
+
+Developed enterprise RAG application.</code></pre>
+
+    <div class="note">
+        <strong>Why did we choose Resume Text instead of Resume PDF?</strong><br>
+        During implementation, we initially attempted to pass the PDF directly into the prompt using an Image or document input. In our environment, the action returned an invalid image format error for the PDF. To make the solution reliable, we changed the design to:<br><br>
+        <code>Resume PDF &#8594; Extract Text &#8594; AI Prompt (Resume text)</code><br><br>
+        This approach worked consistently and also makes the prompt easier to reuse with different document sources.
+    </div>
+    <div class="important">
+        <strong>Important:</strong> If your tenant fully supports PDF document inputs in AI Builder prompts, you can adapt the lab to use a document input instead. For this lab, we continue with the Resume text approach because it was the validated implementation.
+    </div>
+
+    <h3>Final Prompt</h3>
+    <p>Paste the following prompt exactly.</p>
+    <pre><code>You are an Enterprise HR Recruitment Assistant.
+
+You will receive two inputs.
+
+=====================================================
+
+AVAILABLE JOB ROLES
+
+/Roles
+
+=====================================================
+
+CANDIDATE RESUME
+
+/Resume text
+
+=====================================================
+
+Your responsibilities are:
+
+1. Read and understand the candidate resume.
+
+2. Extract the following candidate information:
+
+• Candidate Name
+
+• Email Address
+
+• Phone Number
+
+• Highest Qualification
+
+• Total Years of Experience
+
+• Technical Skills
+
+• Soft Skills
+
+• Certifications
+
+3. Compare the candidate against EVERY available job role.
+
+4. For EACH role evaluate:
+
+• Skills Match
+
+• Experience Match
+
+• Education Match
+
+• Overall Match Score (0-100)
+
+5. Rank ALL roles from highest score to lowest score.
+
+6. Recommend the BEST matching role.
+
+7. If multiple roles have a score greater than or equal to 70, recommend all of them in ranked order.
+
+8. If no role reaches a score of 70, recommend "Rejected".
+
+9. Explain why each recommended role matches the candidate.
+
+Return ONLY valid JSON.
+
+{
+  "candidate_name": "",
+  "email": "",
+  "phone": "",
+  "education": "",
+  "experience_years": 0,
+  "technical_skills": [],
+  "soft_skills": [],
+  "certifications": [],
+  "recommended_roles": [
+    {
+      "role": "",
+      "department": "",
+      "match_score": 0,
+      "reason": ""
+    }
+  ],
+  "best_role": "",
+  "overall_decision": "",
+  "summary": ""
+}
+
+Scoring Guidelines
+
+90-100 = Excellent Match
+
+80-89 = Strong Match
+
+70-79 = Suitable Match
+
+Below 70 = Not Suitable
+
+Decision Rules
+
+If the highest match score is 70 or above:
+Overall Decision = Shortlisted
+
+If the highest match score is below 70:
+Overall Decision = Rejected
+
+Return ONLY valid JSON.
+
+Do not return Markdown.
+
+Do not include any explanation outside the JSON response.</code></pre>
+
+    <h3>Test the Prompt</h3>
+    <p>Before integrating the prompt into Power Automate:</p>
+    <ol>
+        <li>Provide the sample <strong>Roles</strong> input.</li>
+        <li>Provide the sample <strong>Resume text</strong> input.</li>
+        <li>Click <strong>Test</strong>.</li>
+    </ol>
+
+    <h4>Expected Result</h4>
+    <p>The prompt should return Candidate information, Ranked recommended roles, Best role, Overall decision, and Structured JSON.</p>
+
+    <hr>
+
+    <h2>Exercise 2: Create the Automated Cloud Flow</h2>
+
+    <h3>Objective</h3>
+    <p>In this exercise, you will create an Automated Cloud Flow that monitors a OneDrive folder for newly uploaded resumes. When a new resume is uploaded, the flow will automatically begin the AI-powered recruitment process.</p>
+
+    <h3>Step 1: Open Power Automate</h3>
+    <p>Open the Power Automate portal: <a href="https://make.powerautomate.com">https://make.powerautomate.com</a></p>
+
+    <h3>Step 2: Create the Flow</h3>
+    <p>Select: <strong>Create</strong> &#8594; <strong>Automated Cloud Flow</strong></p>
+    <p>Configure the following:</p>
+    <table>
+        <tr><th>Field</th><th>Value</th></tr>
+        <tr><td>Flow Name</td><td>AI Resume Screening Automation</td></tr>
+        <tr><td>Trigger</td><td>When a file is created</td></tr>
+        <tr><td>Connector</td><td>OneDrive for Business</td></tr>
+    </table>
+    <p>Click <strong>Create</strong>.</p>
+
+    <hr>
+
+    <h2>Exercise 3: Configure the OneDrive Trigger</h2>
+    <p>The flow must monitor the folder where candidates upload their resumes.</p>
+    <p>Configure the trigger as follows:</p>
+    <table>
+        <tr><th>Field</th><th>Value</th></tr>
+        <tr><td>Folder</td><td>/HR Automation/Incoming Resumes</td></tr>
+        <tr><td>Include Subfolders</td><td>No</td></tr>
+    </table>
+
+    <h3>Business Explanation</h3>
+    <p>Every time a candidate uploads a resume into this folder, Power Automate automatically starts the workflow. No recruiter intervention is required.</p>
+
+    <h3>Expected Result</h3>
+    <p>The trigger waits for a new PDF resume.</p>
+
+    <hr>
+
+    <h2>Exercise 4: Get File Content</h2>
+
+    <h3>Objective</h3>
+    <p>The trigger only provides metadata about the uploaded file. To read the actual resume, we must retrieve its contents.</p>
+
+    <h3>Add Action</h3>
+    <p>Search: <strong>Get file content</strong><br>
+    Connector: <strong>OneDrive for Business</strong></p>
+
+    <h3>Configuration</h3>
+    <table>
+        <tr><th>Field</th><th>Value</th></tr>
+        <tr><td>File</td><td>Identifier (Dynamic Content from Trigger)</td></tr>
+    </table>
+
+    <h3>Dynamic Content</h3>
+    <p>Select <strong>Identifier</strong> from <strong>When a file is created</strong>. Do not type the identifier manually.</p>
+
+    <h3>Expected Result</h3>
+    <p>The flow now has access to the complete PDF file.</p>
+
+    <hr>
+
+    <h2>Exercise 5: Extract Resume Text</h2>
+
+    <h3>Objective</h3>
+    <p>Generative AI performs better when it receives text instead of raw PDF binary content. Therefore, extract the text before sending it to AI.</p>
+
+    <h3>Add Action</h3>
+    <p>Search: <strong>Extract text from PDF</strong><br>
+    Use the PDF extraction connector available in your environment.</p>
+
+    <h3>Configuration</h3>
+    <table>
+        <tr><th>Field</th><th>Value</th></tr>
+        <tr><td>File</td><td>File Content (Dynamic Content from Get file content)</td></tr>
+    </table>
+
+    <h3>Dynamic Content</h3>
+    <p>Choose <strong>File Content</strong> from <strong>Get file content</strong>.</p>
+
+    <div class="important">
+        <strong>Important</strong><br>
+        During development, we initially tried to pass the PDF directly into the AI Builder Prompt. Although the prompt accepted an Image or document input, our environment returned an error when processing the PDF.<br><br>
+        The reliable solution was:<br>
+        <code>Resume PDF &#8594; Extract Text &#8594; Resume text &#8594; AI Prompt</code><br><br>
+        This approach also makes the solution easier to maintain and troubleshoot.
+    </div>
+
+    <h3>Expected Result</h3>
+    <p>The output of this action should be the complete text extracted from the resume.</p>
+
+    <hr>
+
+    <h2>Exercise 6: Run AI Builder Prompt</h2>
+
+    <h3>Objective</h3>
+    <p>Use Generative AI to analyze the resume and compare it against all available job roles.</p>
+
+    <h3>Add Action</h3>
+    <p>Search: <strong>Run a prompt</strong><br>
+    Connector: <strong>AI Builder</strong></p>
+
+    <h3>Select Prompt</h3>
+    <p>Choose the prompt created in Exercise 1: <strong>Resume Screening Assistant</strong></p>
+
+    <h3>Configure Input 1</h3>
+    <p><strong>Roles:</strong> Paste the complete list of available positions. Use the same content created during Exercise 1.</p>
+    <p>This is currently a static input. In production, this information could come from: Dataverse, SQL, SharePoint, HR Management System, Excel.</p>
+
+    <h3>Configure Input 2</h3>
+    <p><strong>Resume text:</strong> Select Dynamic Content &#8594; Choose <strong>Extracted Text</strong> from the previous Extract Text from PDF action. Do not paste the resume manually in the flow.</p>
+
+    <h3>Final Prompt Mapping</h3>
+    <table>
+        <tr><th>Prompt Input</th><th>Value</th></tr>
+        <tr><td>Roles</td><td>Static text (Open Positions)</td></tr>
+        <tr><td>Resume text</td><td>Dynamic Content &#8594; Extracted Text</td></tr>
+    </table>
+
+    <div class="note">
+        <strong>Why We Changed the Prompt Design</strong><br>
+        Originally, the prompt accepted: Candidate Name, Skills, Experience, Job Role.<br>
+        During testing, we realized this design required the recruiter to manually enter information that already existed inside the resume.<br>
+        The final design allows AI to extract all candidate information automatically.<br>
+        Only two inputs remain: Roles, Resume text.<br>
+        This makes the prompt reusable for any candidate and any department.
+    </div>
+
+    <hr>
+
+    <h2>Exercise 7: Test the AI Prompt</h2>
+    <p>Save the flow.</p>
+    <p>Select: <strong>Test &#8594; Manually</strong></p>
+    <p>Upload a sample PDF resume into the monitored OneDrive folder.</p>
+
+    <h3>Validate the Run</h3>
+    <p>Open Run History. Expand: <strong>Run a prompt</strong>.</p>
+    <p>The output should be valid JSON. Example:</p>
+    <pre><code>{
+  "candidate_name":"Shruti Iyer",
+  "email":"shruti.iyer@email.com",
+  "phone":"+91-9812345606",
+  "education":"M.Tech in Artificial Intelligence",
+  "experience_years":2,
+  "technical_skills":[
+      "Python",
+      "Azure AI",
+      "Prompt Engineering"
+  ],
+  "recommended_roles":[
+      {
+          "role":"AI Engineer",
+          "department":"Artificial Intelligence",
+          "match_score":96,
+          "reason":"Excellent Azure AI and Prompt Engineering skills."
+      }
+  ],
+  "best_role":"AI Engineer",
+  "overall_decision":"Shortlisted",
+  "summary":"Candidate is highly suitable for AI Engineer."
+}</code></pre>
+
+    <div class="important">
+        <strong>Important:</strong> The prompt must return only JSON. If explanatory text appears before or after the JSON, the next action (Parse JSON) will fail.
+    </div>
+
+    <hr>
+
+    <h2>Exercise 8: Parse the AI Response</h2>
+
+    <h3>Objective</h3>
+    <p>The AI returns one JSON object. Power Automate cannot directly access individual fields from a JSON string. The Parse JSON action converts the response into Dynamic Content.</p>
+
+    <h3>Add Action</h3>
+    <p>Search: <strong>Parse JSON</strong><br>
+    Connector: <strong>Data Operations</strong></p>
+
+    <h3>Configure Content</h3>
+    <p>Select <strong>Response</strong> from <strong>Run a prompt</strong>. Do not type the response manually.</p>
+
+    <h3>Configure Schema</h3>
+    <p>Click: <strong>Generate from sample</strong></p>
+    <p>Paste the sample JSON returned by the AI prompt.</p>
+    <p>Power Automate automatically generates the schema.</p>
+
+    <h3>Expected Result</h3>
+    <p>The following Dynamic Content should now be available: candidate_name, email, phone, education, experience_years, technical_skills, recommended_roles, best_role, overall_decision, summary.</p>
+
+    <hr>
+
+    <h2>Exercise 9: Configure the Decision Logic</h2>
+
+    <h3>Objective</h3>
+    <p>Determine whether the candidate should continue to the interview process.</p>
+
+    <h3>Add Action</h3>
+    <p>Search: <strong>Condition</strong></p>
+
+    <h3>Configure</h3>
+    <table>
+        <tr><th>Left Value</th><th>Operator</th><th>Right Value</th></tr>
+        <tr><td>overall_decision (Dynamic Content from Parse JSON)</td><td>is equal to</td><td>Shortlisted</td></tr>
+    </table>
+
+    <div class="important">
+        <strong>Important:</strong> Do not type overall_decision. Select it from Dynamic Content. Only the value <strong>Shortlisted</strong> should be typed manually.
+    </div>
+
+    <hr>
+
+    <h2>Exercise 10: Create the Interview Meeting</h2>
+    <p>If the condition evaluates to <strong>Yes</strong>, configure the interview process.</p>
+
+    <h3>Add Action</h3>
+    <p>Search: <strong>Create event (V4)</strong><br>
+    Connector: <strong>Office 365 Outlook</strong></p>
+
+    <h3>Enable:</h3>
+    <table>
+        <tr><th>Field</th><th>Value</th></tr>
+        <tr><td>Is Online Meeting</td><td>Yes</td></tr>
+        <tr><td>Online Meeting Provider</td><td>Microsoft Teams</td></tr>
+    </table>
+
+    <h3>Configure the Meeting</h3>
+    <table>
+        <tr><th>Field</th><th>Value</th></tr>
+        <tr><td>Subject</td><td>Interview - @{best_role} - @{candidate_name}</td></tr>
+        <tr><td>Calendar</td><td>Calendar</td></tr>
+        <tr><td>Time Zone</td><td>India Standard Time</td></tr>
+        <tr><td>Start Time</td><td>Enter manually for the lab</td></tr>
+        <tr><td>End Time</td><td>Enter manually for the lab</td></tr>
+    </table>
+
+    <div class="note">
+        <strong>Why Manual Time?</strong><br>
+        Interview scheduling depends on: Recruiter availability, Interviewer availability, Candidate availability.<br>
+        For this lab, enter a fixed date and time manually.<br>
+        In a production solution, integrate with: Microsoft Bookings, Outlook Calendar availability, Approval workflows.
+    </div>
+
+    <hr>
+
+    <h2>Exercise 11: Send the Interview Email</h2>
+
+    <h3>Add Action</h3>
+    <p>Search: <strong>Send an email (V2)</strong><br>
+    Connector: <strong>Office 365 Outlook</strong></p>
+
+    <h3>Configure</h3>
+    <table>
+        <tr><th>Field</th><th>Value</th></tr>
+        <tr><td>To</td><td>email (Dynamic Content)</td></tr>
+        <tr><td>Subject</td><td>Interview Invitation - @{best_role}</td></tr>
+    </table>
+
+    <h3>Email Body</h3>
+    <pre><code>Dear @{candidate_name},
+
+Congratulations!
+
+Based on our AI-powered resume evaluation, you have been shortlisted for the role of @{best_role}.
+
+Your interview has been scheduled.
+
+Please join the Microsoft Teams meeting using the link provided in this invitation.
+
+Regards,
+
+HR Recruitment Team</code></pre>
+
+    <hr>
+
+    <h2>Exercise 12: Configure the Rejection Path</h2>
+    <p>If the condition evaluates to <strong>No</strong>, send a polite rejection email.</p>
+
+    <h3>Configure</h3>
+    <table>
+        <tr><th>Field</th><th>Value</th></tr>
+        <tr><td>To</td><td>email (Dynamic Content)</td></tr>
+        <tr><td>Subject</td><td>Application Status</td></tr>
+    </table>
+
+    <h3>Email Body</h3>
+    <pre><code>Dear @{candidate_name},
+
+Thank you for your interest in joining our organization.
+
+After reviewing your profile, we will not be moving forward with your application at this stage.
+
+We appreciate your interest and encourage you to apply for future opportunities.
+
+Regards,
+
+HR Recruitment Team</code></pre>
+
+    <hr>
+
+    <h2>Exercise 13: Test the Complete Flow</h2>
+    <p>Save the flow.</p>
+    <p>Select: <strong>Test &#8594; Manually</strong></p>
+    <p>Upload a sample resume PDF into the monitored OneDrive folder.</p>
+
+    <h3>Validate the Following</h3>
+    <ul>
+        <li>The flow is triggered automatically.</li>
+        <li>The PDF text is extracted successfully.</li>
+        <li>The AI Prompt returns valid JSON.</li>
+        <li>Parse JSON creates Dynamic Content.</li>
+        <li>The condition evaluates the <code>overall_decision</code>.</li>
+        <li>If shortlisted:
+            <ul>
+                <li>A Microsoft Teams meeting is created.</li>
+                <li>An interview email is sent.</li>
+            </ul>
+        </li>
+        <li>If rejected:
+            <ul>
+                <li>A rejection email is sent.</li>
+            </ul>
+        </li>
+    </ul>
+
+    <hr>
+
+    <h2>Common Issues and Troubleshooting</h2>
+    <ul>
+        <li><strong>Issue 1: PDF not processed</strong><br>
+        Cause: Passing the PDF directly to the prompt may fail depending on your environment.<br>
+        Resolution: Extract the resume text first and pass the extracted text to the AI prompt.</li>
+        
+        <li><strong>Issue 2: Prompt returns text instead of JSON</strong><br>
+        Cause: The prompt does not explicitly instruct the model to return only JSON.<br>
+        Resolution: Ensure the prompt ends with:<br>
+        <code>Return ONLY valid JSON.<br>
+        Do not return Markdown.<br>
+        Do not include any explanation outside the JSON response.</code></li>
+        
+        <li><strong>Issue 3: Parse JSON fails</strong><br>
+        Cause: Invalid JSON or mismatched schema.<br>
+        Resolution: Generate the schema using the latest successful AI response.</li>
+        
+        <li><strong>Issue 4: overall_decision not available</strong><br>
+        Cause: The property is missing from the schema or was typed manually.<br>
+        Resolution: Regenerate the Parse JSON schema and select overall_decision from Dynamic Content.</li>
+        
+        <li><strong>Issue 5: Teams meeting created without the correct candidate details</strong><br>
+        Cause: Static text was used instead of Dynamic Content.<br>
+        Resolution: Use Dynamic Content from Parse JSON for candidate_name, email, and best_role.</li>
+    </ul>
+
+    <hr>
+
+    <h2>Lab Summary</h2>
+    <p>In this lab, you built an enterprise-ready AI recruitment workflow that:</p>
+    <ul>
+        <li>Monitors OneDrive for new resumes.</li>
+        <li>Extracts text from PDF documents.</li>
+        <li>Uses an AI Builder Prompt to evaluate candidates.</li>
+        <li>Compares resumes against multiple open positions.</li>
+        <li>Returns structured JSON.</li>
+        <li>Automatically decides whether to continue the recruitment process.</li>
+        <li>Creates Microsoft Teams interview meetings.</li>
+        <li>Sends interview or rejection emails.</li>
+    </ul>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const preElements = document.querySelectorAll("pre");
+            preElements.forEach(pre => {
+                const container = document.createElement("div");
+                container.className = "code-container";
+                pre.parentNode.insertBefore(container, pre);
+                container.appendChild(pre);
+
+                const button = document.createElement("button");
+                button.className = "copy-btn";
+                button.innerText = "Copy";
+                button.addEventListener("click", () => {
+                    const code = pre.innerText;
+                    navigator.clipboard.writeText(code).then(() => {
+                        button.innerText = "Copied!";
+                        setTimeout(() => button.innerText = "Copy", 2000);
+                    }).catch(err => {
+                        console.error('Failed to copy text: ', err);
+                    });
+                });
+                container.appendChild(button);
+            });
+        });
+    </script>
+</body>
+</html>

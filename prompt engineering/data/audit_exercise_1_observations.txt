@@ -1,0 +1,40 @@
+ATLAS MANUFACTURING GROUP - INTERNAL AUDIT DIVISION
+================================================================================
+DRAFT AUDIT OBSERVATIONS MEMORANDUM
+Engagement: Operational and Financial Control Assessment (Q3 2024)
+Audit Ref: IA-2024-Q3-OPS | Status: Pending Supervisory Quality Review
+
+OBSERVATION 1: IT ACCESS AND PRIVILEGED DE-PROVISIONING
+--------------------------------------------------------------------------------
+- Condition: Some terminated employees still had active ERP logins after leaving the company.
+- Criteria: Standard IT security policies require prompt account termination upon separation.
+- Cause: Human Resources does not always notify the IT helpdesk in time when employees depart.
+- Effect: Unauthorized persons could potentially log in and tamper with financial data.
+- Recommendation: HR and IT should communicate better and hold monthly synchronization meetings.
+[AUDIT SUPERVISOR NOTES]:
+* Ambiguity: What is 'some'? Exact sample count missing (e.g. 8 of 25 sampled).
+* Missing evidence: No log inspection to verify whether accounts were accessed post-termination.
+* Vague recommendation: Needs automated HR-to-IT ticketing API or 24-hour SLA.
+
+OBSERVATION 2: FIXED ASSET TAGGING AND PHYSICAL VERIFICATION
+--------------------------------------------------------------------------------
+- Condition: Fixed asset tags were missing from several factory machines in Plant 3.
+- Criteria: Fixed Asset Policy Sec 4.2 states all capital assets >$5,000 must display barcoded ID tags.
+- Cause: Maintenance technicians replaced machine casing covers during maintenance without re-tagging.
+- Effect: Potential risk of asset misappropriation or inaccurate plant depreciation schedules.
+- Recommendation: Plant supervisors should conduct an immediate recount of all machines.
+[AUDIT SUPERVISOR NOTES]:
+* Lack of quantification: Total asset value at risk unknown.
+* Incomplete scope: Was Plant 1 and Plant 2 inspected?
+* Weak corrective action: Needs formal reconciliation between fixed asset register and physical tags.
+
+OBSERVATION 3: VENDOR MASTER FILE MODIFICATION CONTROLS
+--------------------------------------------------------------------------------
+- Condition: Vendor bank account numbers were changed in the ERP following email requests without secondary callback.
+- Criteria: Treasury Control Standard TCS-10 requires authenticated out-of-band voice callback to verified number.
+- Cause: AP staff felt pressured by rush payment deadlines from procurement coordinators.
+- Effect: Critical exposure to Business Email Compromise (BEC) and diversion of electronic disbursements.
+- Recommendation: Retrain AP staff on callback verification procedures.
+[AUDIT SUPERVISOR NOTES]:
+* Severe Risk: No forensic payment lookback mentioned! Did any fraudulent funds leave the company?
+* Missing timeframe: What audit period was sampled? How many vendor bank changes occurred?

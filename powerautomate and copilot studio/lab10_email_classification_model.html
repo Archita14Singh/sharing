@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 10 - Build and Train an AI Email Classification Model</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 20px; color: #333; }
+        h1, h2, h3, h4 { color: #005A9E; }
+        h1 { border-bottom: 2px solid #005A9E; padding-bottom: 10px; margin-top: 40px; }
+        h2 { margin-top: 35px; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+        h3 { margin-top: 25px; }
+        pre { background: #f4f4f4; padding: 15px; border-radius: 5px; overflow-x: auto; border: 1px solid #ddd; }
+        code { background: #f4f4f4; padding: 2px 5px; border-radius: 3px; font-family: Consolas, monospace; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #005A9E; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .note { background-color: #e7f3fe; border-left: 6px solid #2196F3; margin-bottom: 15px; padding: 15px; border-radius: 4px; }
+        .tip { background-color: #ddffdd; border-left: 6px solid #4CAF50; margin-bottom: 15px; padding: 15px; border-radius: 4px; }
+        .important { background-color: #fff3cd; border-left: 6px solid #ffc107; margin-bottom: 15px; padding: 15px; border-radius: 4px; }
+        blockquote { margin: 0; }
+        .code-container { position: relative; }
+        .copy-btn { position: absolute; top: 5px; right: 5px; background-color: #005A9E; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 3px; font-size: 12px; }
+        .copy-btn:hover { background-color: #004578; }
+    </style>
+</head>
+<body>
+    <h1>Lab 1: Build and Train an AI Email Classification Model using AI Builder</h1>
+
+    <h2>Lab Overview</h2>
+    <table>
+        <tr><th>Item</th><th>Details</th></tr>
+        <tr><td>Lab Name</td><td>Build and Train an AI Email Classification Model</td></tr>
+        <tr><td>Duration</td><td>45–60 Minutes</td></tr>
+        <tr><td>Difficulty</td><td>Intermediate</td></tr>
+        <tr><td>Platform</td><td>Microsoft Power Platform</td></tr>
+        <tr><td>Primary Services</td><td>AI Builder, Dataverse</td></tr>
+        <tr><td>Supporting Services</td><td>Power Automate (used in later labs)</td></tr>
+        <tr><td>Lab Type</td><td>Enterprise AI Automation</td></tr>
+        <tr><td>Prerequisites</td><td>Basic understanding of Microsoft 365 and Power Platform</td></tr>
+    </table>
+
+    <h2>Business Scenario</h2>
+    <p>ABC University receives hundreds of student support emails every day. Students contact different departments for assistance with topics such as:</p>
+    <ul>
+        <li>Campus Facilities</li>
+        <li>Financial Aid</li>
+        <li>Examination Services</li>
+    </ul>
+    <p>Currently, every email is manually reviewed by the Student Support team. An employee reads each message, determines its category, forwards it to the appropriate department, and, in some cases, drafts a reply using the university handbook.</p>
+    <p>During peak admission and examination periods, this manual process results in delayed responses, inconsistent routing, and increased workload.</p>
+    <p>To improve efficiency, the university wants to build an AI-powered email classification system using Microsoft AI Builder. The AI model will learn from historical support emails and automatically identify the category of future emails. In the next lab, this model will be integrated with Power Automate to automate routing and responses.</p>
+
+    <h2>Business Challenges</h2>
+    <p>The current process has several limitations:</p>
+    <ul>
+        <li>Every email must be read manually.</li>
+        <li>Support staff spend time identifying the correct department.</li>
+        <li>Email routing is inconsistent and depends on individual judgement.</li>
+        <li>High email volumes increase response time.</li>
+        <li>Repetitive work reduces productivity.</li>
+    </ul>
+
+    <h2>Proposed Solution</h2>
+    <p>Instead of manually classifying every email, the university will train a custom AI model using historical email data.</p>
+    <p>The trained model will:</p>
+    <ul>
+        <li>Analyze incoming email text.</li>
+        <li>Predict the appropriate business category.</li>
+        <li>Return a confidence score indicating how certain the prediction is.</li>
+    </ul>
+    <p>This AI model will later become the decision-making component of an automated workflow.</p>
+
+    <h2>Learning Objectives</h2>
+    <p>After completing this lab, you will be able to:</p>
+    <ul>
+        <li>Explain the purpose of AI Builder Text Classification.</li>
+        <li>Import business data into Microsoft Dataverse.</li>
+        <li>Configure Dataverse columns for AI Builder compatibility.</li>
+        <li>Train a Custom Text Classification model.</li>
+        <li>Evaluate AI prediction confidence.</li>
+        <li>Test the model using new email examples.</li>
+        <li>Publish the model for use in Power Automate.</li>
+    </ul>
+
+    <h2>Solution Architecture</h2>
+    <pre><code>                Historical Support Emails (CSV)
+                            │
+                            ▼
+                    Microsoft Dataverse
+                            │
+                            ▼
+             AI Builder Text Classification Model
+                            │
+                Train Using Historical Data
+                            │
+                            ▼
+                   Test Prediction Accuracy
+                            │
+                            ▼
+                     Publish AI Model
+                            │
+                            ▼
+          Ready for Power Automate Integration</code></pre>
+
+    <h2>How This Relates to a Real Organization</h2>
+    <p>Almost every organization receives emails that need to be categorized before action can be taken.</p>
+    <p>Examples include:</p>
+    <table>
+        <tr><th>Industry</th><th>Email Categories</th></tr>
+        <tr><td>University</td><td>Facilities, Exams, Financial Aid</td></tr>
+        <tr><td>Hospital</td><td>Billing, Appointments, Medical Records</td></tr>
+        <tr><td>Bank</td><td>Credit Cards, Loans, Fraud</td></tr>
+        <tr><td>IT Helpdesk</td><td>Password Reset, Hardware, Software</td></tr>
+        <tr><td>HR</td><td>Leave Request, Payroll, Recruitment</td></tr>
+        <tr><td>Retail</td><td>Returns, Refunds, Product Information</td></tr>
+    </table>
+    <p>The AI Builder model learns the same way regardless of the industry—the only thing that changes is the training data.</p>
+
+    <h2>Lab Prerequisites</h2>
+    <p>Before beginning this lab, ensure you have access to:</p>
+    <ul>
+        <li>Microsoft Power Apps</li>
+        <li>Microsoft Power Automate</li>
+        <li>AI Builder licensing/credits</li>
+        <li>A Microsoft Dataverse environment</li>
+        <li>The provided lab files:
+            <ul>
+                <li>examples.csv</li>
+                <li>student_facilities_guide.txt (used in Lab 3)</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h2>Understanding the Training Dataset</h2>
+    <p>The <code>examples.csv</code> file contains historical support emails that have already been categorized by the organization. The transcript explains that the file contains three columns: ID, Text, and Category, and that AI Builder uses the Text and Category columns for training while the ID serves only as a unique identifier. It also notes that Microsoft recommends having at least 10 examples per category, and the sample dataset contains approximately 30 examples across the three categories.</p>
+    <table>
+        <tr><th>Column</th><th>Purpose</th></tr>
+        <tr><td>ID</td><td>Unique identifier (not used for model training)</td></tr>
+        <tr><td>Text</td><td>Historical email message</td></tr>
+        <tr><td>Category</td><td>Correct business category</td></tr>
+    </table>
+    <p>Example:</p>
+    <table>
+        <tr><th>Text</th><th>Category</th></tr>
+        <tr><td>Where can I park on campus?</td><td>Facilities Information</td></tr>
+        <tr><td>Can I apply for financial aid after enrollment?</td><td>Financial Aid</td></tr>
+        <tr><td>What is the retake exam fee?</td><td>Exams</td></tr>
+    </table>
+
+    <h2>AI Builder Concept</h2>
+    <p>Before building the model, it is important to understand how AI Builder learns.</p>
+    <p>AI Builder does not understand business categories by itself. It learns from examples that have already been labeled by humans.</p>
+    <p>For example:</p>
+    <pre><code>Email:
+Where can I park on campus?
+
+↓
+
+Human Label
+
+Facilities Information</code></pre>
+    <p>After seeing many similar examples, AI Builder begins recognizing patterns and can classify new emails into the correct category.</p>
+    <p>This process is called Supervised Machine Learning because the model learns from labeled examples.</p>
+
+    <h2>Understanding Confidence Score</h2>
+    <p>AI Builder returns two values after making a prediction:</p>
+    <ul>
+        <li>Predicted Category</li>
+        <li>Confidence Score</li>
+    </ul>
+    <p>Example:</p>
+    <ul>
+        <li><strong>Prediction:</strong> Facilities Information</li>
+        <li><strong>Confidence Score:</strong> 0.89</li>
+    </ul>
+    <p>This score means the model is approximately 89% confident that the email belongs to the Facilities Information category. The transcript demonstrates this interpretation during model testing and explains that scores are returned as decimal values (for example, 0.89 = 89%).</p>
+    <p>Later labs will use this confidence score to determine whether an email should be processed automatically or sent for manual review.</p>
+
+    <h2>Lab Assets</h2>
+    <table>
+        <tr><th>File</th><th>Purpose</th></tr>
+        <tr><td>examples.csv</td><td>Training dataset</td></tr>
+        <tr><td>student_facilities_guide.txt</td><td>Knowledge base for AI-generated replies (used later)</td></tr>
+    </table>
+
+    <h2>What You Will Build</h2>
+    <p>By the end of this lab, you will have created and published an AI Builder model named:</p>
+    <p><strong>Classify Emails – School Support</strong></p>
+    <p>The model will classify emails into:</p>
+    <ul>
+        <li>Facilities Information</li>
+        <li>Financial Aid</li>
+        <li>Exams</li>
+    </ul>
+    <p>This published model becomes the foundation for the Power Automate solution that you will build in Lab 2 and extend with intelligent email replies in Lab 3.</p>
+
+    <h2>What's Next?</h2>
+    <p>In the next section of Lab 1, we'll begin the hands-on implementation by:</p>
+    <ul>
+        <li>Creating a Dataverse table.</li>
+        <li>Importing the examples.csv dataset.</li>
+        <li>Correcting the Category column from Choice to Plain Text (a required configuration for AI Builder).</li>
+        <li>Training, testing, and publishing the AI Builder model with detailed, click-by-click instructions based on the working implementation from the transcript.</li>
+    </ul>
+
+    <hr>
+
+    <h1>Lab 1 – Part 2: Create the Training Dataset and Train the AI Builder Model</h1>
+
+    <h2>Lab Objectives</h2>
+    <p>In this part of the lab, you will:</p>
+    <ul>
+        <li>Create a Dataverse table by importing a CSV file.</li>
+        <li>Configure the table correctly for AI Builder.</li>
+        <li>Train a custom Text Classification model.</li>
+        <li>Evaluate the model's prediction accuracy.</li>
+        <li>Publish the model for use in Power Automate.</li>
+    </ul>
+
+    <h2>Before You Begin</h2>
+    <p>Ensure the following prerequisites are available:</p>
+    <ul>
+        <li>A Microsoft Power Platform environment with Dataverse enabled.</li>
+        <li>AI Builder credits or an AI Builder-enabled environment.</li>
+        <li>The examples.csv training dataset.</li>
+    </ul>
+    <p><strong>Why this matters:</strong> AI Builder trains only on structured data stored in Microsoft Dataverse. Importing the CSV into Dataverse creates the structured dataset that the model will learn from.</p>
+
+    <h2>Step 1 – Open Microsoft Power Apps</h2>
+    <ol>
+        <li>Open a web browser.</li>
+        <li>Navigate to: <a href="https://make.powerapps.com">https://make.powerapps.com</a></li>
+        <li>Verify that you are working in the correct Power Platform Environment (displayed in the upper-right corner).</li>
+    </ol>
+    <div class="tip">
+        <strong>Trainer Tip:</strong> If you have multiple environments (for example, Dev, Test, Production), ensure you select the one where AI Builder is enabled.
+    </div>
+
+    <h2>Step 2 – Create a Dataverse Table from the CSV File</h2>
+    <ol>
+        <li>From the left navigation pane: <strong>Tables → New Table</strong></li>
+        <li>Choose: <strong>Import an Excel file or CSV</strong></li>
+        <li>Browse and select: <strong>examples.csv</strong></li>
+        <li>Click <strong>Import</strong>.</li>
+    </ol>
+    <div class="note">
+        <strong>Why are we importing the CSV?</strong><br>
+        The CSV contains historical support emails that have already been categorized by support staff. AI Builder learns from these examples.
+    </div>
+
+    <h2>Step 3 – Rename the Table</h2>
+    <p>After the import completes:</p>
+    <ol>
+        <li>Select the three dots (⋯) next to the imported table and choose <strong>Properties</strong>.</li>
+        <li>Update the following values:
+            <ul>
+                <li><strong>Table Name:</strong> School Text Classification</li>
+                <li><strong>Description:</strong> Historical student support emails used for AI Builder text classification.</li>
+            </ul>
+        </li>
+        <li>Click <strong>Save</strong>.</li>
+    </ol>
+    <p><strong>Why rename the table?</strong> A meaningful name makes it easier to identify and reuse the dataset when selecting it in AI Builder.</p>
+
+    <h2>Step 4 – Verify the Imported Columns</h2>
+    <p>Open the table and review the imported columns. You should see:</p>
+    <table>
+        <tr><th>Column</th><th>Expected Type</th></tr>
+        <tr><td>ID</td><td>Number</td></tr>
+        <tr><td>Text</td><td>Text</td></tr>
+        <tr><td>Category</td><td>Choice (default after import)</td></tr>
+    </table>
+    <p>At this stage, the Category column is typically created as a Choice column because Dataverse detects repeated values. This default behavior is expected.</p>
+    <p>However, AI Builder cannot train a custom text classification model using a Choice column. The transcript explicitly calls out this configuration as a required fix before training.</p>
+
+    <h2>Step 5 – Change the Category Column to Plain Text</h2>
+    <ol>
+        <li>Open the imported table.</li>
+        <li>Select <strong>View Data</strong>.</li>
+        <li>Locate the Category column.</li>
+        <li>Open the column menu and choose <strong>Edit column</strong>.</li>
+        <li>Change <strong>Choice</strong> to <strong>Text</strong>.</li>
+        <li>Then select <strong>Plain Text</strong> (or Single line of text, depending on your environment).</li>
+        <li>Click <strong>Update</strong>.</li>
+        <li>Finally, click <strong>Save</strong>.</li>
+    </ol>
+    <div class="important">
+        <strong>Why is this configuration required?</strong><br>
+        Dataverse stores Choice values as option-set metadata. AI Builder's Text Classification model expects the target labels to be plain text values. If you leave the column as Choice, the model cannot map the training labels correctly, and training will fail. This is one of the key implementation details demonstrated in the transcript.
+    </div>
+
+    <h2>Step 6 – Open AI Builder</h2>
+    <ol>
+        <li>Navigate to: <strong>Power Automate → More → AI Hub → AI Models</strong></li>
+        <li>Select: <strong>Classify text into custom categories</strong></li>
+        <li>Choose: <strong>Create custom model</strong></li>
+    </ol>
+
+    <h2>Step 7 – Configure the Training Dataset</h2>
+    <p>AI Builder now asks which data it should learn from.</p>
+    <ol>
+        <li><strong>Select the Input Text</strong>
+            <ul>
+                <li>Click <strong>Select Text</strong>.</li>
+                <li>Search for: <strong>School Text Classification</strong></li>
+                <li>Choose the <strong>Text</strong> column.</li>
+                <li>Click <strong>Next</strong>.</li>
+            </ul>
+        </li>
+        <li><strong>Select the Target Labels</strong>
+            <ul>
+                <li>Click <strong>Select Tags</strong>.</li>
+                <li>Choose: <strong>Category</strong></li>
+                <li>When prompted for the separator, select: <strong>No Separator</strong></li>
+                <li>Click <strong>Next</strong>.</li>
+            </ul>
+        </li>
+        <li><strong>Select the Language</strong>
+            <ul>
+                <li>Choose: <strong>English</strong></li>
+                <li>Click <strong>Next</strong>.</li>
+            </ul>
+        </li>
+    </ol>
+
+    <h2>Step 8 – Train the Model</h2>
+    <p>Review the configuration.</p>
+    <ol>
+        <li>Click <strong>Train</strong>.</li>
+        <li>Training may take a few minutes.</li>
+    </ol>
+    <div class="note">
+        <strong>Behind the scenes:</strong> AI Builder converts the training examples into numerical representations, identifies language patterns associated with each category, and builds a classification model capable of predicting the category of new, unseen emails.
+    </div>
+
+    <h2>Step 9 – Review the Training Results</h2>
+    <p>When training completes, open the model.</p>
+    <p>AI Builder displays an overall performance score. A higher score generally indicates that the model has learned meaningful patterns from the dataset. The transcript notes that adding more representative examples per category can improve this score.</p>
+    <div class="important">
+        <strong>Important:</strong> The evaluation score is an indicator of model quality, but it does not guarantee perfect predictions. Always validate the model with real business scenarios before deploying it to production.
+    </div>
+
+    <h2>Step 10 – Rename the Model</h2>
+    <ol>
+        <li>Open the model settings.</li>
+        <li>Rename the model to: <strong>Classify Emails – School Support</strong></li>
+        <li>Click <strong>Save</strong>.</li>
+    </ol>
+    <p>Using descriptive names makes it easier to locate the model when multiple AI Builder models exist in the same environment.</p>
+
+    <h2>Step 11 – Test the Model</h2>
+    <p>Before publishing, perform a quick test.</p>
+    <pre><code>Example input:
+Where can I park near the main building?
+
+Expected prediction:
+Facilities Information</code></pre>
+    <p>AI Builder also returns a confidence score, for example: <code>0.89</code></p>
+    <p>This indicates that the model is approximately 89% confident in its prediction.</p>
+    <p>Try additional examples such as:</p>
+    <ul>
+        <li>"When will my financial aid payment be deposited?"</li>
+        <li>"What is the exam fee for a retake?"</li>
+    </ul>
+    <p>Observe both the predicted category and the confidence score.</p>
+    <div class="tip">
+        <strong>Trainer Tip:</strong> Encourage learners to experiment with messages that are similar to the training data as well as completely new wording. This demonstrates that the model learns patterns rather than memorizing exact phrases.
+    </div>
+
+    <h2>Step 12 – Publish the Model</h2>
+    <p>Once you are satisfied with the test results, click <strong>Publish</strong>.</p>
+    <p>Publishing makes the model available for use within Power Automate and other Power Platform components.</p>
+    <p>Without publishing, the model will not appear in the Classify into custom categories action when building a flow.</p>
+
+    <h2>Validation Checklist</h2>
+    <p>Before moving to Lab 2, verify the following:</p>
+    <ul>
+        <li>Dataverse table <code>School Text Classification</code> has been created.</li>
+        <li>The Category column is configured as Plain Text.</li>
+        <li>The AI Builder model has been trained successfully.</li>
+        <li>The model has been tested with sample inputs.</li>
+        <li>The model has been renamed to <strong>Classify Emails – School Support</strong>.</li>
+        <li>The model has been published and is ready for use.</li>
+    </ul>
+
+    <h2>What You Learned</h2>
+    <p>In this lab, you transformed historical business data into an AI model capable of classifying support emails. This model now acts as the intelligence layer for the automation solution.</p>
+    <p>In Lab 2, you'll build a Power Automate flow that uses this published model to classify incoming Outlook emails, evaluate the confidence score, and route messages to the appropriate department automatically.</p>
+
+    <hr>
+
+    <h1>Lab 2 – Build an Intelligent Email Classification Flow using Power Automate</h1>
+
+    <h2>Lab Overview</h2>
+    <table>
+        <tr><th>Item</th><th>Details</th></tr>
+        <tr><td>Lab Name</td><td>Intelligent Email Classification using Power Automate</td></tr>
+        <tr><td>Duration</td><td>60–75 Minutes</td></tr>
+        <tr><td>Difficulty</td><td>Intermediate</td></tr>
+        <tr><td>Primary Services</td><td>Power Automate, AI Builder</td></tr>
+        <tr><td>Supporting Services</td><td>Microsoft Outlook, Dataverse</td></tr>
+        <tr><td>Lab Type</td><td>Enterprise Automation</td></tr>
+    </table>
+
+    <h2>Business Scenario</h2>
+    <p>ABC University has successfully trained an AI model capable of recognizing student support requests.</p>
+    <p>The next objective is to automate the email triage process.</p>
+    <p>Instead of support staff manually reading every email, Microsoft Power Automate will monitor a mailbox. Whenever a new email arrives, the workflow will send the email content to the published AI Builder model, receive the predicted category and confidence score, and automatically route the email to the correct department.</p>
+    <p>At this stage, the workflow only classifies and routes emails. AI-generated replies and email cleanup will be implemented in the next lab.</p>
+
+    <h2>Business Workflow</h2>
+
+    <h3>Current Process</h3>
+    <pre><code>Student
+   ↓
+Send Email
+   ↓
+Support Staff Reads Email
+   ↓
+Identify Category
+   ↓
+Move Email
+   ↓
+Forward to Department</code></pre>
+
+    <h3>Future Process</h3>
+    <pre><code>Student
+   ↓
+Send Email
+   ↓
+Power Automate Trigger
+   ↓
+AI Builder Model
+   ↓
+Predict Category
+   ↓
+Evaluate Confidence
+   ↓
+Move Email
+   ↓
+Support Team</code></pre>
+
+    <h2>Learning Objectives</h2>
+    <p>After completing this lab, you will be able to:</p>
+    <ul>
+        <li>Create an Automated Cloud Flow.</li>
+        <li>Configure Outlook email triggers.</li>
+        <li>Use an AI Builder Text Classification model.</li>
+        <li>Pass dynamic email content to AI Builder.</li>
+        <li>Understand AI Builder JSON responses.</li>
+        <li>Extract values using Compose expressions.</li>
+        <li>Implement confidence-based decision making.</li>
+        <li>Route emails automatically using Switch control.</li>
+    </ul>
+
+    <h2>Solution Architecture</h2>
+    <pre><code>Outlook Inbox
+      │
+      ▼
+When a New Email Arrives (V3)
+      │
+      ▼
+AI Builder
+Classify into Custom Categories
+      │
+      ▼
+Prediction Output
+(Category + Confidence)
+      │
+      ▼
+Compose Actions
+      │
+      ▼
+Confidence Validation
+      │
+      ▼
+Switch
+      │
+      ▼
+Move Email to Correct Folder</code></pre>
+
+    <h2>Lab Prerequisites</h2>
+    <p>Before beginning this lab, ensure:</p>
+    <ul>
+        <li>Lab 1 has been completed.</li>
+        <li>The AI Builder model <strong>Classify Emails – School Support</strong> has been published.</li>
+        <li>Outlook is connected to Power Automate.</li>
+        <li>The mailbox contains test emails.</li>
+    </ul>
+
+    <h2>What You Will Build</h2>
+    <p>By the end of this lab, the flow will:</p>
+    <ul>
+        <li>Monitor an Outlook mailbox.</li>
+        <li>Read incoming email messages.</li>
+        <li>Classify each email using AI Builder.</li>
+        <li>Determine whether the prediction is reliable.</li>
+        <li>Move the email to the correct Outlook folder.</li>
+    </ul>
+
+    <h2>Step 1 – Open Power Automate</h2>
+    <ol>
+        <li>Navigate to: <a href="https://make.powerautomate.com">https://make.powerautomate.com</a></li>
+        <li>Verify that you are using the same environment where the AI Builder model was published.</li>
+    </ol>
+    <div class="note">
+        <strong>Why?</strong> AI Builder models are environment-specific. If the model was published in another environment, it will not appear in the flow designer.
+    </div>
+
+    <h2>Step 2 – Create an Automated Cloud Flow</h2>
+    <ol>
+        <li>From the left navigation menu, select: <strong>Create</strong></li>
+        <li>Choose: <strong>Automated Cloud Flow</strong></li>
+        <li>Enter the following:
+            <ul>
+                <li><strong>Flow Name:</strong> Student Email Classification</li>
+                <li><strong>Search for the trigger:</strong> When a new email arrives (V3)</li>
+                <li><strong>Connector:</strong> Office 365 Outlook</li>
+            </ul>
+        </li>
+        <li>Click <strong>Create</strong>.</li>
+    </ol>
+    <div class="note">
+        <strong>Why are we using an Automated Cloud Flow?</strong><br>
+        Power Automate offers several flow types. For this business scenario, the university needs the automation to start immediately whenever a new email arrives, which makes Automated Cloud Flow suitable.
+    </div>
+
+    <h2>Step 3 – Configure the Email Trigger</h2>
+    <p>The trigger automatically monitors the selected Outlook mailbox.</p>
+    <ol>
+        <li>Expand <strong>Show advanced options</strong> (or Show all, depending on your Power Automate interface).</li>
+        <li>Configure only the settings required for testing. For example:</li>
+    </ol>
+    <table>
+        <tr><th>Setting</th><th>Value</th></tr>
+        <tr><td>Folder</td><td>Inbox</td></tr>
+        <tr><td>Include Attachments</td><td>No</td></tr>
+        <tr><td>Only with Attachments</td><td>No</td></tr>
+    </table>
+    <p>During testing, you may also restrict the trigger to emails sent from your own secondary email account. This prevents the flow from processing every message in your inbox while you build and test it, which is the same recommendation given in the transcript.</p>
+    <div class="tip">
+        <strong>Trainer Tip:</strong> Remove the sender filter before demonstrating a production-ready solution.
+    </div>
+
+    <h2>Step 4 – Add the AI Builder Classification Action</h2>
+    <ol>
+        <li>Select <strong>+ New Step</strong>.</li>
+        <li>Search for: <strong>Classify into custom categories</strong></li>
+        <li>Choose the AI Builder action.</li>
+    </ol>
+    <h3>Configure the Action</h3>
+    <ul>
+        <li><strong>Model:</strong> Select <strong>Classify Emails – School Support</strong> (the model published in Lab 1)</li>
+        <li><strong>Text:</strong> For this lab, map the Outlook trigger's <strong>Body</strong> field to the Text input.</li>
+    </ul>
+    <div class="note">
+        <strong>Note:</strong> We intentionally use the email body directly in this lab to demonstrate the basic classification workflow. In Lab 3, we'll improve accuracy by cleaning the email content before classification.
+    </div>
+    
+    <div class="note">
+        <strong>What Happens Behind the Scenes?</strong><br>
+        The AI Builder model receives the email text and compares it with the historical examples used during training. Instead of searching for exact keywords, it identifies language patterns similar to the training data and predicts the most appropriate category.
+        <br><br>
+        The action returns a structured JSON response that includes:
+        <ul>
+            <li>Predicted category (type)</li>
+            <li>Confidence score (score)</li>
+            <li>Prediction metadata</li>
+        </ul>
+        These values will be extracted in the next section using Compose actions.
+    </div>
+
+    <h2>Step 5 – Save and Perform an Initial Test</h2>
+    <ol>
+        <li>Click <strong>Save</strong>.</li>
+        <li>Select <strong>Test</strong>.</li>
+        <li>Choose: <strong>I'll perform the trigger action</strong></li>
+        <li>Send a test email to the monitored mailbox.</li>
+    </ol>
+    <pre><code>Subject: Parking Question
+
+Body: Where can I park near the main building?</code></pre>
+    <p>Wait for the flow to execute.</p>
+
+    <h2>Step 6 – Review the AI Builder Output</h2>
+    <ol>
+        <li>Open the successful flow run.</li>
+        <li>Expand the <strong>Classify into custom categories</strong> action.</li>
+        <li>Review the Outputs.</li>
+    </ol>
+    <p>You should observe a JSON response containing information similar to:</p>
+    <pre><code>{
+  "results": [
+    {
+      "type": "Facilities Information",
+      "score": 0.89
+    }
+  ]
+}</code></pre>
+    <p>The exact confidence value will vary depending on the model and the input email.</p>
+
+    <h3>Understanding the JSON Response</h3>
+    <p>The AI Builder action returns a JSON object rather than simple text values.</p>
+    <p>Key elements include:</p>
+    <table>
+        <tr><th>Property</th><th>Description</th></tr>
+        <tr><td>type</td><td>Predicted email category</td></tr>
+        <tr><td>score</td><td>Confidence score (0–1)</td></tr>
+        <tr><td>results</td><td>Array containing prediction results</td></tr>
+    </table>
+    <p>Since <code>results</code> is an array, Power Automate cannot directly expose the nested values as dynamic content. In the next part of this lab, you'll use Compose actions with expressions to extract the category and confidence score for business decision-making.</p>
+
+    <h2>Validation Checklist</h2>
+    <p>Before continuing, verify that:</p>
+    <ul>
+        <li>The automated flow has been created.</li>
+        <li>The Outlook trigger executes successfully.</li>
+        <li>The published AI Builder model is selected.</li>
+        <li>The email body is passed to the classification action.</li>
+        <li>The flow completes without errors.</li>
+        <li>A JSON prediction containing a category and confidence score is returned.</li>
+    </ul>
+
+    <h2>What You Learned</h2>
+    <p>In this section, you connected Microsoft Outlook with AI Builder through Power Automate. Every new email can now be analyzed automatically, and the AI model returns both a predicted category and a confidence score.</p>
+    <p>In Lab 2 – Part 2, you'll build the decision-making logic by extracting the JSON values with Compose expressions, evaluating confidence thresholds, handling unclassified emails, and routing messages to the appropriate Outlook folders using Conditions and Switch controls. This is where the workflow becomes a true enterprise automation solution.</p>
+
+    <hr>
+
+    <h1>Lab 2 – Part 2: Extract AI Predictions and Route Emails</h1>
+
+    <h2>Lab Objectives</h2>
+    <p>In this section, you will:</p>
+    <ul>
+        <li>Understand the AI Builder JSON response.</li>
+        <li>Extract the predicted category.</li>
+        <li>Extract the confidence score.</li>
+        <li>Detect when no prediction is returned.</li>
+        <li>Configure confidence-based decision logic.</li>
+        <li>Route emails to the appropriate Outlook folders.</li>
+    </ul>
+
+    <h2>Business Requirement</h2>
+    <p>The AI model does not simply return a category such as Facilities Information. It returns a structured JSON object that contains multiple properties, including prediction details and confidence values.</p>
+    <p>Before Power Automate can make business decisions, these values must be extracted.</p>
+    <p>The automation will then follow this logic:</p>
+    <pre><code>New Email
+      │
+      ▼
+AI Builder Classification
+      │
+      ▼
+Extract Category &amp; Confidence
+      │
+      ▼
+Is Prediction Empty?
+      │
+ ┌────┴─────┐
+ │          │
+Yes         No
+ │          │
+ ▼          ▼
+Manual   Confidence Check
+Review        │
+         ┌────┴─────┐
+         │          │
+     Score &lt;0.7   Score ≥0.7
+         │          │
+         ▼          ▼
+ Manual Review   Route Email</code></pre>
+
+    <h2>Understanding the AI Builder Output</h2>
+    <p>Expand the <strong>Classify into custom categories</strong> action from a successful flow run.</p>
+    <p>The response is similar to:</p>
+    <pre><code>{
+  "responsev2": {
+    "predictionOutput": {
+      "results": [
+        {
+          "type": "Facilities Information",
+          "score": 0.89
+        }
+      ]
+    }
+  }
+}</code></pre>
+    <p>Notice that <code>results</code> is an array. Even though only one prediction is normally returned, Power Automate stores it inside an array.</p>
+    <p>Therefore, <code>results[0]</code> means "Take the first prediction." This is exactly how the transcript accesses the returned values.</p>
+
+    <div class="note">
+        <strong>Why Use Compose Actions?</strong><br>
+        Although the AI Builder action returns the prediction, Power Automate does not expose the nested values directly as dynamic content. Compose actions allow us to:
+        <ul>
+            <li>simplify expressions</li>
+            <li>reuse values later</li>
+            <li>improve readability</li>
+            <li>avoid writing long expressions repeatedly</li>
+        </ul>
+    </div>
+
+    <h2>Step 1 – Create the Confidence Score Compose</h2>
+    <ol>
+        <li>Select <strong>+ New Step</strong></li>
+        <li>Search: <strong>Compose</strong></li>
+        <li>Rename the action: <strong>Compose Score</strong></li>
+        <li>Click inside Inputs.</li>
+        <li>Select the <strong>Expression (fx)</strong> tab.</li>
+        <li>Paste the following expression exactly:
+            <pre><code>body('Classify_into_custom_categories')?['responsev2']?['predictionOutput']?['results']?[0]?['score']</code></pre>
+        </li>
+        <li>Click <strong>OK</strong> (or Add, depending on your interface).</li>
+    </ol>
+    <div class="note">
+        <strong>What does this expression do?</strong><br>
+        It reads the output from the AI Builder action and navigates through the JSON hierarchy:<br>
+        <code>AI Builder Output → responsev2 → predictionOutput → results → First Result [0] → score</code><br>
+        The returned value is the AI model's confidence score, for example: <code>0.89</code>
+    </div>
+
+    <h2>Step 2 – Create the Category Compose</h2>
+    <ol>
+        <li>Add another <strong>Compose</strong> action.</li>
+        <li>Rename it: <strong>Compose Type</strong></li>
+        <li>Select <strong>Expression (fx)</strong>.</li>
+        <li>Paste:
+            <pre><code>body('Classify_into_custom_categories')?['responsev2']?['predictionOutput']?['results']?[0]?['type']</code></pre>
+        </li>
+        <li>Click <strong>OK</strong>.</li>
+    </ol>
+    <p><strong>Result:</strong> This action returns <code>Facilities Information</code> or <code>Financial Aid</code> or <code>Exams</code> depending on the prediction.</p>
+
+    <h2>Step 3 – Detect Empty Results</h2>
+    <p>Sometimes AI Builder cannot confidently classify an email. Instead of returning a prediction, the results array is empty.</p>
+    <p>If the flow immediately tries to read <code>results[0]</code>, the flow fails because there is no first element. The transcript demonstrates this exact error when a nonsensical email ("my cat has downloaded the internet...") is processed. The failure occurs because the flow attempts to access the first item of an empty array.</p>
+    <p>To prevent this, create another Compose action.</p>
+    <ol>
+        <li>Rename: <strong>Compose Is Result Empty</strong></li>
+        <li>Expression:
+            <pre><code>empty(body('Classify_into_custom_categories')?['responsev2']?['predictionOutput']?['results'])</code></pre>
+        </li>
+        <li>This returns <code>true</code> or <code>false</code>.</li>
+    </ol>
+    <div class="note">
+        <strong>Why Check Empty Results First?</strong><br>
+        Imagine a user sends: "My cat downloaded the internet." The AI model has no matching category. Instead of guessing, it returns: <code>{ "results":[] }</code>. Without checking for an empty array, Power Automate tries to read <code>results[0]</code> which does not exist. The flow fails. Checking for an empty result first makes the workflow more robust.
+    </div>
+
+    <h2>Step 4 – Add the First Condition</h2>
+    <ol>
+        <li>Insert a <strong>Condition</strong> control.</li>
+        <li>Configure it as follows:</li>
+    </ol>
+    <table>
+        <tr><th>Left Value</th><th>Operator</th><th>Right Value</th></tr>
+        <tr><td>Outputs of Compose Is Result Empty</td><td>is equal to</td><td>true</td></tr>
+    </table>
+    
+    <h3>If Yes</h3>
+    <p>The AI model could not classify the email.</p>
+    <ol>
+        <li>Add: <strong>Move email (V2)</strong></li>
+        <li>Configure:
+            <ul>
+                <li><strong>Message Id:</strong> Select the Message Id from the Outlook trigger.</li>
+                <li><strong>Destination Folder:</strong> Manual Review</li>
+            </ul>
+        </li>
+        <li>After moving the email, add <strong>Terminate</strong>.</li>
+        <li>Configure:
+            <ul>
+                <li><strong>Status:</strong> Failed</li>
+                <li><strong>Message:</strong> The email could not be classified by the AI model.</li>
+            </ul>
+        </li>
+    </ol>
+    <div class="note">
+        <strong>Why Terminate?</strong><br>
+        There is no reason to continue processing. Without a category, the remaining automation cannot determine where to route the email.
+    </div>
+
+    <h2>Step 5 – Add the Confidence Condition</h2>
+    <p>In the <strong>No</strong> branch, insert another Condition.</p>
+    <p>Configure:</p>
+    <table>
+        <tr><th>Left Value</th><th>Operator</th><th>Right Value</th></tr>
+        <tr><td>Outputs of Compose Score</td><td>is less than</td><td>0.7</td></tr>
+    </table>
+
+    <div class="note">
+        <strong>Why 0.7?</strong><br>
+        AI Builder returns confidence between 0 and 1. For this training scenario, we'll use 0.7 as the minimum acceptable confidence. This value is the same threshold used throughout the transcript. Organizations may choose higher thresholds based on business risk.
+    </div>
+
+    <h3>If Yes (Low Confidence)</h3>
+    <ol>
+        <li>Move the email to: <strong>Manual Review</strong></li>
+        <li>Add another <strong>Terminate</strong>.</li>
+        <li>Configure:
+            <ul>
+                <li><strong>Status:</strong> Failed</li>
+                <li><strong>Message:</strong> AI confidence score below business threshold.</li>
+            </ul>
+        </li>
+    </ol>
+
+    <h3>If No</h3>
+    <p>The email has:</p>
+    <ul>
+        <li>a valid prediction,</li>
+        <li>sufficient confidence.</li>
+    </ul>
+    <p>Now the workflow can route the email automatically.</p>
+
+    <h2>Step 6 – Add a Switch Control</h2>
+    <ol>
+        <li>Insert: <strong>Switch</strong></li>
+        <li>Configure On: Select <strong>Outputs of Compose Type</strong></li>
+    </ol>
+
+    <h3>Add Business Categories</h3>
+    <p>Create a case for each category in your AI model.</p>
+    <ul>
+        <li><strong>Case 1:</strong> Facilities Information</li>
+        <li><strong>Case 2:</strong> Financial Aid</li>
+        <li><strong>Case 3:</strong> Exams</li>
+    </ul>
+    <p>Each case represents one business process. At this stage of the lab, you can simply add a <strong>Move email (V2)</strong> action inside each case to move the message into the corresponding Outlook folder.</p>
+    <p>The <em>Facilities Information</em> case will be enhanced in Lab 3 with AI-generated responses before the email is moved.</p>
+
+    <h2>Validation Checklist</h2>
+    <p>Before moving to the next lab, verify that:</p>
+    <ul>
+        <li>Compose Score returns a decimal confidence value.</li>
+        <li>Compose Type returns the predicted category.</li>
+        <li>Compose Is Result Empty returns true or false.</li>
+        <li>Empty predictions are sent to Manual Review.</li>
+        <li>Low-confidence predictions are also sent to Manual Review.</li>
+        <li>High-confidence predictions reach the Switch control.</li>
+        <li>Each category routes the email to the correct Outlook folder.</li>
+    </ul>
+
+    <h2>What You Learned</h2>
+    <p>You have now added the business decision layer to your automation. Instead of simply predicting a category, the workflow can evaluate the quality of the prediction, prevent failures caused by empty results, and route emails based on confidence and business rules.</p>
+    <p>In Lab 3, you'll make this workflow enterprise-ready by adding a Generative AI prompt to remove HTML, signatures, and reply chains before classification, improving prediction accuracy. You'll also generate AI-powered responses using a knowledge base and automatically reply to students before filing the email in the correct folder. This enhancement is based on the final working implementation shown in the transcript, where isolating the actual message resolved the low-confidence issue.</p>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const preElements = document.querySelectorAll("pre");
+            preElements.forEach(pre => {
+                const container = document.createElement("div");
+                container.className = "code-container";
+                pre.parentNode.insertBefore(container, pre);
+                container.appendChild(pre);
+
+                const button = document.createElement("button");
+                button.className = "copy-btn";
+                button.innerText = "Copy";
+                button.addEventListener("click", () => {
+                    const code = pre.innerText;
+                    navigator.clipboard.writeText(code).then(() => {
+                        button.innerText = "Copied!";
+                        setTimeout(() => button.innerText = "Copy", 2000);
+                    }).catch(err => {
+                        console.error('Failed to copy text: ', err);
+                    });
+                });
+                container.appendChild(button);
+            });
+        });
+    </script>
+</body>
+</html>

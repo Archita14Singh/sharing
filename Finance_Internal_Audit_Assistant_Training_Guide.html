@@ -1,0 +1,3836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finance &amp; Internal Audit Assistant &ndash; Client Workshop Training Guide</title>
+  <meta name="description" content="Official client workshop training guide and implementation handbook for building an enterprise AI-powered Procurement Controls Solution using Microsoft Copilot Studio, Power Automate, and Excel Online for Finance and Internal Audit professionals.">
+  <style>
+
+:root {
+  --ms-blue: #0078d4;
+  --ms-blue-hover: #106ebe;
+  --ms-blue-dark: #004578;
+  --ms-blue-light: #f3f9fd;
+  --ms-blue-border: #cce4f7;
+  --ms-neutral-dark: #201f1e;
+  --ms-neutral-primary: #323130;
+  --ms-neutral-secondary: #605e5c;
+  --ms-neutral-tertiary: #a19f9d;
+  --ms-neutral-light: #f8f9fa;
+  --ms-neutral-lighter: #f3f2f1;
+  --ms-neutral-white: #ffffff;
+  --ms-border: #e1dfdd;
+  
+  --status-complete-bg: #dff6dd;
+  --status-complete-fg: #107c41;
+  --status-complete-border: #92c353;
+  
+  --status-pending-bg: #fff4ce;
+  --status-pending-fg: #797673;
+  --status-pending-border: #e2c044;
+  
+  --status-warning-bg: #fde7e9;
+  --status-warning-fg: #a80000;
+  --status-warning-border: #f1707b;
+  
+  --finance-tag-bg: #e6f7ff;
+  --finance-tag-fg: #0050b3;
+  --finance-tag-border: #91d5ff;
+  
+  --audit-tag-bg: #f6ffed;
+  --audit-tag-fg: #237804;
+  --audit-tag-border: #b7eb8f;
+  
+  --font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+  --font-mono: Consolas, "Courier New", monospace;
+  --sidebar-width: 320px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font-family);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ms-neutral-primary);
+  background-color: var(--ms-neutral-light);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--ms-neutral-light);
+  display: flex;
+  min-height: 100vh;
+}
+
+/* TOP SCROLL PROGRESS BAR */
+#progress-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: transparent;
+  z-index: 1000;
+}
+
+#progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--ms-blue), #2b88d8);
+  transition: width 0.1s ease-out;
+}
+
+/* SIDEBAR NAVIGATION */
+#sidebar {
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  background-color: var(--ms-neutral-white);
+  border-right: 1px solid var(--ms-border);
+  display: flex;
+  flex-direction: column;
+  z-index: 900;
+  overflow: hidden;
+}
+
+.sidebar-header {
+  padding: 20px 20px 14px 20px;
+  border-bottom: 1px solid var(--ms-border);
+  background-color: #faf9f8;
+}
+
+.sidebar-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background-color: var(--ms-blue-light);
+  color: var(--ms-blue-dark);
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--ms-blue-border);
+  margin-bottom: 6px;
+}
+
+.sidebar-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ms-neutral-dark);
+  line-height: 1.3;
+}
+
+.sidebar-subtitle {
+  font-size: 12px;
+  color: var(--ms-neutral-secondary);
+  margin-top: 4px;
+}
+
+.sidebar-search-box {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--ms-border);
+  background-color: #ffffff;
+}
+
+.sidebar-search-input {
+  width: 100%;
+  padding: 7px 10px;
+  font-size: 13px;
+  border: 1px solid var(--ms-border);
+  border-radius: 4px;
+  outline: none;
+  font-family: var(--font-family);
+}
+
+.sidebar-search-input:focus {
+  border-color: var(--ms-blue);
+  box-shadow: 0 0 0 2px rgba(0, 120, 212, 0.15);
+}
+
+.sidebar-role-toggle {
+  display: flex;
+  gap: 4px;
+  padding: 8px 16px;
+  background-color: #f3f2f1;
+  border-bottom: 1px solid var(--ms-border);
+}
+
+.role-btn {
+  flex: 1;
+  padding: 5px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  background-color: #ffffff;
+  border: 1px solid var(--ms-border);
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--ms-neutral-secondary);
+  transition: all 0.15s ease;
+  text-align: center;
+}
+
+.role-btn:hover {
+  color: var(--ms-neutral-dark);
+  border-color: var(--ms-neutral-tertiary);
+}
+
+.role-btn.active {
+  background-color: var(--ms-blue);
+  color: #ffffff;
+  border-color: var(--ms-blue);
+}
+
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 10px 30px 10px;
+}
+
+.sidebar-nav ul {
+  list-style: none;
+}
+
+.sidebar-section-group {
+  margin-bottom: 14px;
+}
+
+.sidebar-group-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ms-neutral-secondary);
+  letter-spacing: 0.5px;
+  padding: 6px 10px;
+  display: block;
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  color: var(--ms-neutral-primary);
+  text-decoration: none;
+  font-size: 13px;
+  border-radius: 4px;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.sidebar-nav a:hover {
+  background-color: var(--ms-neutral-lighter);
+  color: var(--ms-blue);
+}
+
+.sidebar-nav a.active {
+  background-color: var(--ms-blue-light);
+  color: var(--ms-blue-dark);
+  font-weight: 600;
+  border-left: 3px solid var(--ms-blue);
+}
+
+.nav-part-num {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ms-neutral-secondary);
+  min-width: 20px;
+}
+
+.nav-badge-pending {
+  font-size: 9px;
+  padding: 1px 5px;
+  background-color: var(--status-pending-bg);
+  color: var(--status-pending-fg);
+  border-radius: 3px;
+  margin-left: auto;
+  font-weight: 600;
+}
+
+.nav-badge-tested {
+  font-size: 9px;
+  padding: 1px 5px;
+  background-color: var(--status-complete-bg);
+  color: var(--status-complete-fg);
+  border-radius: 3px;
+  margin-left: auto;
+  font-weight: 600;
+}
+
+/* MAIN CONTENT CONTAINER */
+#main-container {
+  flex: 1;
+  max-width: 1040px;
+  padding: 40px 48px 80px 48px;
+  margin: 0 auto;
+}
+
+/* HEADER BANNER */
+.hero-banner {
+  background: linear-gradient(135deg, var(--ms-blue-dark) 0%, #0078d4 100%);
+  color: #ffffff;
+  padding: 36px 36px 32px 36px;
+  border-radius: 8px;
+  margin-bottom: 36px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.hero-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.hero-tag {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+
+.hero-title {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 10px;
+}
+
+.hero-desc {
+  font-size: 15px;
+  color: #e1dfdd;
+  max-width: 850px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.hero-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.hero-stat-card {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 10px 14px;
+  border-radius: 4px;
+}
+
+.hero-stat-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #cce4f7;
+}
+
+.hero-stat-value {
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+/* SECTION BLOCKS */
+.guide-part {
+  background-color: var(--ms-neutral-white);
+  border: 1px solid var(--ms-border);
+  border-radius: 8px;
+  padding: 32px 36px;
+  margin-bottom: 32px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.part-header {
+  border-bottom: 2px solid var(--ms-blue-light);
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+}
+
+.part-tag-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.part-category {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--ms-blue);
+}
+
+.part-status-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.status-completed {
+  background-color: var(--status-complete-bg);
+  color: var(--status-complete-fg);
+  border: 1px solid var(--status-complete-border);
+}
+
+.status-pending {
+  background-color: var(--status-pending-bg);
+  color: var(--status-pending-fg);
+  border: 1px solid var(--status-pending-border);
+}
+
+.status-conceptual {
+  background-color: #edebe9;
+  color: #323130;
+  border: 1px solid #c8c6c4;
+}
+
+.status-future {
+  background-color: #f4edfa;
+  color: #5c2d91;
+  border: 1px solid #d3bcf2;
+}
+
+.part-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ms-neutral-dark);
+  line-height: 1.3;
+}
+
+.part-subtitle {
+  font-size: 14px;
+  color: var(--ms-neutral-secondary);
+  margin-top: 4px;
+}
+
+/* HEADINGS INSIDE SECTIONS */
+h3.guide-h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ms-blue-dark);
+  margin-top: 28px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+h4.guide-h4 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ms-neutral-dark);
+  margin-top: 20px;
+  margin-bottom: 8px;
+}
+
+p.guide-text {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ms-neutral-primary);
+  margin-bottom: 14px;
+}
+
+/* PEDAGOGICAL PATTERN CALLOUTS */
+.pattern-box {
+  margin: 18px 0;
+  padding: 16px 20px;
+  border-radius: 6px;
+  border-left: 4px solid var(--ms-blue);
+  background-color: var(--ms-blue-light);
+}
+
+.pattern-header {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pattern-box.understand {
+  border-left-color: #0078d4;
+  background-color: #f3f9fd;
+}
+.pattern-box.understand .pattern-header { color: #004578; }
+
+.pattern-box.why {
+  border-left-color: #5c2d91;
+  background-color: #fbf9fe;
+}
+.pattern-box.why .pattern-header { color: #5c2d91; }
+
+.pattern-box.how {
+  border-left-color: #008272;
+  background-color: #f0fbf9;
+}
+.pattern-box.how .pattern-header { color: #004b42; }
+
+.pattern-box.scenario {
+  border-left-color: #107c41;
+  background-color: #f3fcf5;
+}
+.pattern-box.scenario .pattern-header { color: #0b552c; }
+
+.pattern-box.implementation {
+  border-left-color: #0078d4;
+  background-color: #ffffff;
+  border-top: 1px solid var(--ms-border);
+  border-right: 1px solid var(--ms-border);
+  border-bottom: 1px solid var(--ms-border);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+.pattern-box.implementation .pattern-header { color: #0078d4; }
+
+/* ROLE PERSPECTIVES CALLOUT */
+.role-perspective-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 18px 0;
+}
+
+@media (max-width: 768px) {
+  .role-perspective-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.role-card {
+  padding: 16px;
+  border-radius: 6px;
+  border: 1px solid var(--ms-border);
+}
+
+.role-card.finance {
+  background-color: var(--finance-tag-bg);
+  border-color: var(--finance-tag-border);
+}
+
+.role-card.audit {
+  background-color: var(--audit-tag-bg);
+  border-color: var(--audit-tag-border);
+}
+
+.role-card-header {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.role-card.finance .role-card-header { color: var(--finance-tag-fg); }
+.role-card.audit .role-card-header { color: var(--audit-tag-fg); }
+
+/* TABLES */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  margin: 18px 0;
+  border: 1px solid var(--ms-border);
+  border-radius: 6px;
+}
+
+table.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  text-align: left;
+  background-color: #ffffff;
+}
+
+table.guide-table th {
+  background-color: var(--ms-blue-dark);
+  color: #ffffff;
+  padding: 10px 14px;
+  font-weight: 600;
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+table.guide-table td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--ms-border);
+  border-right: 1px solid var(--ms-border);
+  color: var(--ms-neutral-primary);
+  vertical-align: top;
+}
+
+table.guide-table tr:last-child td {
+  border-bottom: none;
+}
+
+table.guide-table tr:nth-child(even) td {
+  background-color: #faf9f8;
+}
+
+table.guide-table tr:hover td {
+  background-color: var(--ms-blue-light);
+}
+
+/* CODE BLOCKS & POWER FX EXPRESSIONS */
+.code-container {
+  margin: 16px 0;
+  background-color: #1e1e1e;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.code-header {
+  background-color: #2d2d2d;
+  color: #cccccc;
+  padding: 8px 14px;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+}
+
+.code-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.copy-btn {
+  background-color: #3e3e42;
+  color: #ffffff;
+  border: 1px solid #555555;
+  padding: 3px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+  cursor: pointer;
+  font-family: var(--font-family);
+  transition: background-color 0.15s ease;
+}
+
+.copy-btn:hover {
+  background-color: var(--ms-blue);
+  border-color: var(--ms-blue);
+}
+
+pre.code-content {
+  padding: 14px 16px;
+  color: #dcdcdc;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-x: auto;
+  margin: 0;
+}
+
+code.inline-code {
+  background-color: #f3f2f1;
+  color: #a80000;
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  border: 1px solid #e1dfdd;
+}
+
+/* EXPANDABLE DETAILS / PROGRESSIVE DISCLOSURE */
+details.guide-details {
+  margin: 14px 0;
+  border: 1px solid var(--ms-border);
+  border-radius: 6px;
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+details.guide-details summary {
+  padding: 12px 16px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ms-blue-dark);
+  cursor: pointer;
+  background-color: #faf9f8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+  transition: background-color 0.15s ease;
+}
+
+details.guide-details summary:hover {
+  background-color: var(--ms-blue-light);
+}
+
+details.guide-details[open] summary {
+  border-bottom: 1px solid var(--ms-border);
+  background-color: var(--ms-blue-light);
+}
+
+.details-content {
+  padding: 16px 20px;
+}
+
+/* SCREENSHOT PLACEHOLDERS */
+.screenshot-mock {
+  margin: 20px 0;
+  border: 1px solid var(--ms-border);
+  border-radius: 6px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.mock-window-bar {
+  background-color: #2b2b2b;
+  color: #ffffff;
+  padding: 8px 14px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mock-window-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.mock-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.dot-red { background-color: #e81123; }
+.dot-yellow { background-color: #ffb900; }
+.dot-green { background-color: #107c41; }
+
+.mock-window-title {
+  font-weight: 500;
+  color: #f3f2f1;
+}
+
+.mock-canvas {
+  padding: 20px;
+  background-color: #fbfbfb;
+  min-height: 140px;
+  border-bottom: 1px solid var(--ms-border);
+}
+
+.mock-caption {
+  padding: 10px 16px;
+  font-size: 12.5px;
+  color: var(--ms-neutral-secondary);
+  background-color: #faf9f8;
+  border-top: 1px solid var(--ms-border);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* WORKFLOW DIAGRAM BOXES */
+.workflow-diagram {
+  margin: 20px 0;
+  padding: 20px;
+  background-color: #fdfdfd;
+  border: 1px solid var(--ms-border);
+  border-radius: 6px;
+}
+
+.flow-step-flex {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.flow-node {
+  width: 100%;
+  max-width: 580px;
+  padding: 12px 18px;
+  background-color: #ffffff;
+  border: 1px solid var(--ms-blue-border);
+  border-left: 4px solid var(--ms-blue);
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.flow-node.branch-node {
+  border-left-color: #d83b01;
+  background-color: #fff9f5;
+}
+
+.flow-node-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ms-blue-dark);
+}
+
+.flow-node-desc {
+  font-size: 12px;
+  color: var(--ms-neutral-secondary);
+  margin-top: 2px;
+}
+
+.flow-arrow-down {
+  font-size: 16px;
+  color: var(--ms-blue);
+  font-weight: bold;
+}
+
+/* INTERACTIVE CHECKLIST */
+.checklist-container {
+  margin: 20px 0;
+}
+
+.checklist-group {
+  margin-bottom: 20px;
+}
+
+.checklist-group-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ms-blue-dark);
+  margin-bottom: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--ms-blue-border);
+}
+
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 4px;
+  transition: background-color 0.12s ease;
+}
+
+.checklist-item:hover {
+  background-color: var(--ms-neutral-lighter);
+}
+
+.checklist-checkbox {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--ms-blue);
+}
+
+.checklist-label {
+  font-size: 13.5px;
+  color: var(--ms-neutral-primary);
+  cursor: pointer;
+  flex: 1;
+}
+
+.checklist-label.checked {
+  text-decoration: line-through;
+  color: var(--ms-neutral-tertiary);
+}
+
+/* STEP ORDERED LIST */
+ol.guide-steps {
+  margin: 16px 0 16px 20px;
+  padding-left: 10px;
+}
+
+ol.guide-steps li {
+  font-size: 14.5px;
+  line-height: 1.6;
+  margin-bottom: 10px;
+  color: var(--ms-neutral-primary);
+}
+
+ol.guide-steps li strong {
+  color: var(--ms-neutral-dark);
+}
+
+/* BULLETS */
+ul.guide-bullets {
+  margin: 12px 0 16px 20px;
+  padding-left: 10px;
+}
+
+ul.guide-bullets li {
+  font-size: 14.5px;
+  line-height: 1.6;
+  margin-bottom: 8px;
+  color: var(--ms-neutral-primary);
+}
+
+/* WARNING AND AUDIT ALERT BOXES */
+.alert-box {
+  padding: 14px 18px;
+  border-radius: 6px;
+  margin: 16px 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.alert-warning {
+  background-color: var(--status-warning-bg);
+  border: 1px solid var(--status-warning-border);
+  color: var(--status-warning-fg);
+}
+
+.alert-audit {
+  background-color: var(--audit-tag-bg);
+  border: 1px solid var(--audit-tag-border);
+  color: var(--audit-tag-fg);
+}
+
+.alert-note {
+  background-color: var(--ms-blue-light);
+  border: 1px solid var(--ms-blue-border);
+  color: var(--ms-blue-dark);
+}
+
+/* RESPONSIVE & PRINT */
+@media (max-width: 992px) {
+  body {
+    flex-direction: column;
+  }
+  #sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    border-right: none;
+    border-bottom: 1px solid var(--ms-border);
+  }
+  #main-container {
+    padding: 24px 20px 60px 20px;
+  }
+}
+
+@media print {
+  #sidebar, #progress-container, .copy-btn, .sidebar-role-toggle {
+    display: none !important;
+  }
+  body {
+    background-color: #ffffff;
+    display: block;
+  }
+  #main-container {
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+  .guide-part {
+    border: none;
+    box-shadow: none;
+    padding: 16px 0;
+    page-break-inside: avoid;
+  }
+  .hero-banner {
+    background: #004578 !important;
+    color: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- TOP SCROLL PROGRESS BAR -->
+  <div id="progress-container">
+    <div id="progress-bar"></div>
+  </div>
+
+  <!-- LEFT NAVIGATION SIDEBAR -->
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <span class="sidebar-badge">Client Workshop Manual</span>
+      <h1 class="sidebar-title">Finance &amp; Audit Assistant</h1>
+      <p class="sidebar-subtitle">Microsoft Copilot Studio &amp; Power Automate</p>
+    </div>
+
+    <!-- ROLE FILTER TOGGLE -->
+    <div class="sidebar-role-toggle">
+      <button class="role-btn active" data-role="all" title="Show all perspectives">All Roles</button>
+      <button class="role-btn" data-role="finance" title="Highlight Finance topics">Finance</button>
+      <button class="role-btn" data-role="audit" title="Highlight Internal Audit topics">Internal Audit</button>
+    </div>
+
+    <!-- QUICK SEARCH BOX -->
+    <div class="sidebar-search-box">
+      <input type="text" id="nav-search" class="sidebar-search-input" placeholder="Search topics, checks, flows..." autocomplete="off">
+    </div>
+
+    <!-- NAVIGATION LINKS -->
+    <nav class="sidebar-nav">
+      <ul>
+        <!-- GROUP 1: FOUNDATION & ARCHITECTURE -->
+        <li class="sidebar-section-group">
+          <span class="sidebar-group-title">1. Foundations &amp; Architecture</span>
+          <ul>
+            <li>
+              <a href="#part-1" class="nav-item">
+                <span class="nav-part-num">01</span>
+                <span>Training Guide Design</span>
+                <span class="nav-badge-tested">Style</span>
+              </a>
+            </li>
+            <li>
+              <a href="#part-2" class="nav-item">
+                <span class="nav-part-num">02</span>
+                <span>Introduction to AI &amp; Agents</span>
+                <span class="nav-badge-tested">Core</span>
+              </a>
+            </li>
+            <li>
+              <a href="#part-3" class="nav-item">
+                <span class="nav-part-num">03</span>
+                <span>Understanding Copilot Studio</span>
+                <span class="nav-badge-tested">Tour</span>
+              </a>
+            </li>
+            <li>
+              <a href="#part-4" class="nav-item">
+                <span class="nav-part-num">04</span>
+                <span>Business Scenario (Contoso)</span>
+                <span class="nav-badge-tested">Scenario</span>
+              </a>
+            </li>
+            <li>
+              <a href="#part-5" class="nav-item">
+                <span class="nav-part-num">05</span>
+                <span>Solution Architecture</span>
+                <span class="nav-badge-tested">Blueprint</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <!-- GROUP 2: PREREQUISITES & DATA SETUP -->
+        <li class="sidebar-section-group">
+          <span class="sidebar-group-title">2. Prerequisites &amp; Data Prep</span>
+          <ul>
+            <li>
+              <a href="#part-6" class="nav-item">
+                <span class="nav-part-num">06</span>
+                <span>Prerequisites &amp; File Prep</span>
+                <span class="nav-badge-tested">Files</span>
+              </a>
+            </li>
+            <li>
+              <a href="#part-7" class="nav-item">
+                <span class="nav-part-num">07</span>
+                <span>Procurement Transactions Table</span>
+                <span class="nav-badge-tested">Excel</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <!-- GROUP 3: AGENT SETUP & KNOWLEDGE -->
+        <li class="sidebar-section-group">
+          <span class="sidebar-group-title">3. Agent Setup &amp; Knowledge</span>
+          <ul>
+            <li>
+              <a href="#part-8" class="nav-item">
+                <span class="nav-part-num">08</span>
+                <span>Create Copilot Studio Agent</span>
+                <span class="nav-badge-tested">Harness</span>
+              </a>
+            </li>
+            <li>
+              <a href="#part-9" class="nav-item">
+                <span class="nav-part-num">09</span>
+                <span>Upload Agent Knowledge</span>
+                <span class="nav-badge-tested">PDFs</span>
+              </a>
+            </li>
+            <li>
+              <a href="#part-10" class="nav-item">
+                <span class="nav-part-num">10</span>
+                <span>Understanding Topics</span>
+                <span class="nav-badge-tested">Theory</span>
+              </a>
+            </li>
+            <li>
+              <a href="#part-11" class="nav-item">
+                <span class="nav-part-num">11</span>
+                <span>Topic 1: Policy &amp; Compliance</span>
+                <span class="nav-badge-tested">Topic</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <!-- GROUP 4: AUTOMATED TESTING FLOW -->
+        <li class="sidebar-section-group">
+          <span class="sidebar-group-title">4. Automated Testing (Flow)</span>
+          <ul>
+            <li>
+              <a href="#part-12" class="nav-item">
+                <span class="nav-part-num">12</span>
+                <span>Topic 2: Testing Trigger</span>
+                <span class="nav-badge-tested">Topic</span>
+              </a>
+            </li>
+            <li>
+              <a href="#part-13" class="nav-item">
+                <span class="nav-part-num">13</span>
+                <span>Power Automate Flow (4 Checks)</span>
+                <span class="nav-badge-tested">Flow</span>
+              </a>
+            </li>
+            <li>
+              <a href="#part-14" class="nav-item">
+                <span class="nav-part-num">14</span>
+                <span>Connect Flow to Topic 2</span>
+                <span class="nav-badge-pending">Mapping</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+
+        <!-- GROUP 5: FINDINGS & GOVERNANCE -->
+        <li class="sidebar-section-group">
+          <span class="sidebar-group-title">5. Findings, E2E &amp; Review</span>
+          <ul>
+            <li>
+              <a href="#part-15" class="nav-item">
+                <span class="nav-part-num">15</span>
+                <span>Topic 3: Findings Management</span>
+                <span class="nav-badge-pending">Pending</span>
+              </a>
+            </li>
+            <li>
+              <a href="#part-16" class="nav-item">
+                <span class="nav-part-num">16</span>
+                <span>End-to-End User Journeys</span>
+                <span class="nav-badge-tested">Simulation</span>
+              </a>
+            </li>
+            <li>
+              <a href="#part-17" class="nav-item">
+                <span class="nav-part-num">17</span>
+                <span>Testing &amp; Troubleshooting</span>
+                <span class="nav-badge-tested">Field Guide</span>
+              </a>
+            </li>
+            <li>
+              <a href="#part-18" class="nav-item">
+                <span class="nav-part-num">18</span>
+                <span>Important Design Decisions</span>
+                <span class="nav-badge-tested">Rationale</span>
+              </a>
+            </li>
+            <li>
+              <a href="#part-19" class="nav-item">
+                <span class="nav-part-num">19</span>
+                <span>Future Enhancements</span>
+                <span class="nav-badge-pending">Roadmap</span>
+              </a>
+            </li>
+            <li>
+              <a href="#part-20" class="nav-item">
+                <span class="nav-part-num">20</span>
+                <span>Final Implementation Checklist</span>
+                <span class="nav-badge-tested">Interactive</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT WRAPPER -->
+  <main id="main-container">
+    <!-- HERO TOP BANNER -->
+    <header class="hero-banner">
+      <div class="hero-meta-row">
+        <span class="hero-tag">Microsoft Copilot Studio • Power Automate</span>
+        <span class="hero-tag">OneDrive • Excel Online</span>
+        <span class="hero-tag">Dual-Audience: Finance &amp; Internal Audit</span>
+      </div>
+      <h1 class="hero-title">Finance &amp; Internal Audit Assistant</h1>
+      <p class="hero-desc">
+        A production-grade, beginner-friendly implementation handbook and lab guide. Build an enterprise AI solution supporting both Finance and Internal Audit professionals across procurement controls, deterministic 4-check exception testing, and audit findings registration using Contoso Manufacturing Ltd. as our shared business scenario.
+      </p>
+
+      <div class="hero-stats-grid">
+        <div class="hero-stat-card">
+          <div class="hero-stat-label">Architecture</div>
+          <div class="hero-stat-value">1 Unified Agent</div>
+        </div>
+        <div class="hero-stat-card">
+          <div class="hero-stat-label">Conversational Topics</div>
+          <div class="hero-stat-value">3 Defined Topics</div>
+        </div>
+        <div class="hero-stat-card">
+          <div class="hero-stat-label">Deterministic Checks</div>
+          <div class="hero-stat-value">4 Audit Checks</div>
+        </div>
+        <div class="hero-stat-card">
+          <div class="hero-stat-label">Knowledge Sources</div>
+          <div class="hero-stat-value">3 Grounded PDFs</div>
+        </div>
+        <div class="hero-stat-card">
+          <div class="hero-stat-label">Testing Status</div>
+          <div class="hero-stat-value" style="color: #ffe066;">Saved / Runtime Pending</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================================================================= -->
+    <!-- PART 1: DESIGN THE TRAINING GUIDE                                -->
+    <!-- ================================================================= -->
+    <section id="part-1" class="guide-part">
+      <div class="part-header">
+        <div class="part-tag-row">
+          <span class="part-category">Part 01 • Design System &amp; Pedagogical Architecture</span>
+          <span class="part-status-badge status-completed">Completed Architecture</span>
+        </div>
+        <h2 class="part-title">1. Training Guide Design &amp; Pedagogical Framework</h2>
+        <p class="part-subtitle">Professional visual standards, structured learning patterns, and dual-audience design.</p>
+      </div>
+
+      <div class="pattern-box understand">
+        <div class="pattern-header">Understand: What is This Guide?</div>
+        <p class="guide-text">
+          This training guide is a self-contained, interactive digital handbook built to train both <strong>Finance professionals</strong> and <strong>Internal Auditors</strong> on designing, configuring, and governing an enterprise AI agent in <strong>Microsoft Copilot Studio</strong> integrated with <strong>Microsoft Power Automate</strong> and <strong>Excel Online</strong>.
+        </p>
+      </div>
+
+      <div class="pattern-box why">
+        <div class="pattern-header">Why it matters: Dual-Audience Learning Without Confusion</div>
+        <p class="guide-text">
+          Finance and Internal Audit teams often work in departmental silos despite analyzing the exact same procurement transactions, vendor records, and financial controls. This training package intentionally unites both disciplines around a single, shared business scenario: <strong>Contoso Manufacturing Ltd.</strong> By learning the technology together, Finance professionals understand how automated control checks prevent payment errors before disbursement, while Internal Auditors learn how the same checks identify compliance breaches and control deficiencies during testing.
+        </p>
+      </div>
+
+      <h3 class="guide-h3">1.1 Visual &amp; Pedagogical Design Principles</h3>
+      <p class="guide-text">
+        To ensure a comfortable learning curve for participants who may have never used Microsoft Copilot Studio, Power Automate, or conversational AI, this guide strictly adheres to five core design principles:
+      </p>
+
+      <ul class="guide-bullets">
+        <li><strong>Microsoft Fluent 2 Visual Aesthetic:</strong> Clean typography based on Segoe UI, a restrained enterprise blue palette (<code>#0078d4</code>, <code>#004578</code>, <code>#f3f9fd</code>), subtle borders, high-contrast readability, and generous spacing.</li>
+        <li><strong>Rigorous Progressive Disclosure:</strong> High-level conceptual foundations are explained first in clear business terminology. Complex low-level technical formulas (such as Power Automate expressions) are housed inside expandable modules to prevent cognitive overload.</li>
+        <li><strong>Strict Pedagogical Rhythm:</strong> Every major topic follows the 5-stage pattern: <em>Understand</em> &rarr; <em>Why it matters</em> &rarr; <em>How it works</em> &rarr; <em>In our scenario</em> &rarr; <em>Implementation</em>.</li>
+        <li><strong>Transparent Status Distinctions:</strong> We never claim a configuration has passed end-to-end testing when it has only been saved as a draft. Every module explicitly displays its verification status:
+          <span class="part-status-badge status-completed" style="margin-left: 4px;">Completed Configuration</span>,
+          <span class="part-status-badge status-pending" style="margin-left: 4px;">Pending Configuration</span>, or
+          <span class="part-status-badge status-future" style="margin-left: 4px;">Future Enhancement</span>.
+        </li>
+        <li><strong>Audience Perspective Badging:</strong> Dedicated dual-perspective panels highlight the distinct operational concerns of Finance and Internal Audit throughout each technical exercise.</li>
+      </ul>
+
+      <h3 class="guide-h3">1.2 Dual-Audience Learning Roles</h3>
+      <div class="role-perspective-grid">
+        <div class="role-card finance">
+          <div class="role-card-header">
+            <span>Finance Professional Perspective</span>
+          </div>
+          <p class="guide-text" style="font-size: 13px; margin-bottom: 6px;">
+            <strong>Primary Goal:</strong> Operational compliance, 3-way matching validation, and prevention of payment leakage before invoice settlement.
+          </p>
+          <ul class="guide-bullets" style="font-size: 12.5px; margin-bottom: 0;">
+            <li>Verify purchase order amounts against incoming invoices before payment release.</li>
+            <li>Prevent duplicate payments caused by multi-channel vendor invoice submissions.</li>
+            <li>Verify vendor active status to avoid disbursing funds to dormant or suspended suppliers.</li>
+          </ul>
+        </div>
+
+        <div class="role-card audit">
+          <div class="role-card-header">
+            <span>Internal Auditor Perspective</span>
+          </div>
+          <p class="guide-text" style="font-size: 13px; margin-bottom: 6px;">
+            <strong>Primary Goal:</strong> Independent control evaluation, testing sample populations, identifying root causes, and registering formal audit observations.
+          </p>
+          <ul class="guide-bullets" style="font-size: 12.5px; margin-bottom: 0;">
+            <li>Test 100% of procurement transactions rather than relying on manual sampling.</li>
+            <li>Detect management overrides, missing purchase orders, and segregation-of-duties breaches.</li>
+            <li>Formally record verified control failures into an Audit Findings Register with action owners.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- PART 2: INTRODUCTION TO AI AND AGENTS                            -->
+    <!-- ================================================================= -->
+    <section id="part-2" class="guide-part">
+      <div class="part-header">
+        <div class="part-tag-row">
+          <span class="part-category">Part 02 • Conceptual Learning (Non-Lab)</span>
+          <span class="part-status-badge status-conceptual">Conceptual Foundation</span>
+        </div>
+        <h2 class="part-title">2. Introduction to Artificial Intelligence and Agents</h2>
+        <p class="part-subtitle">Demystifying AI, Generative AI, and Autonomous AI Agents for Finance and Audit professionals.</p>
+      </div>
+
+      <div class="pattern-box understand">
+        <div class="pattern-header">Understand: The Evolution of Business Computing</div>
+        <p class="guide-text">
+          Before building solutions in Microsoft Copilot Studio, business professionals must understand what Artificial Intelligence actually is, how Generative AI differs from traditional automation, and what distinguishes an <strong>AI Agent</strong> from an ordinary conversational chatbot.
+        </p>
+      </div>
+
+      <h3 class="guide-h3">2.1 What is Artificial Intelligence (AI)?</h3>
+      <p class="guide-text">
+        At its core, <strong>Artificial Intelligence (AI)</strong> refers to computer systems designed to perform tasks that historically required human cognitive capabilities. These tasks include recognizing patterns in vast datasets, interpreting natural human language, learning from historical records, and solving complex problems. In finance and audit, early AI was primarily rule-based (e.g., if an invoice amount exceeded $10,000, trigger an approval alert) or statistical (e.g., flagging outlier expenses based on historical distributions).
+      </p>
+
+      <h3 class="guide-h3">2.2 What is Generative AI?</h3>
+      <p class="guide-text">
+        <strong>Generative AI</strong> represents a major leap forward powered by Large Language Models (LLMs). While traditional AI categorized or analyzed existing numbers, Generative AI can <em>synthesize new, contextually coherent content</em>—such as drafting a response in natural English, summarizing a 40-page corporate procurement policy, or translating complex accounting standards into plain language.
+      </p>
+
+      <h3 class="guide-h3">2.3 What is an AI Agent?</h3>
+      <p class="guide-text">
+        An <strong>AI Agent</strong> is not just a language model that talks. An AI agent is an autonomous software entity that combines:
+      </p>
+      <ul class="guide-bullets">
+        <li><strong>Language Understanding &amp; Reasoning:</strong> The ability to comprehend user goals expressed in conversational business language.</li>
+        <li><strong>Grounding &amp; Knowledge:</strong> Access to authoritative organizational documents (such as policies, SOPs, and authority matrices).</li>
+        <li><strong>Perception &amp; Context:</strong> Awareness of conversation history, user identity, and session variables.</li>
+        <li><strong>Action Execution (Tools):</strong> The capability to invoke external APIs, execute deterministic automated flows (Power Automate), and query databases (Excel Online).</li>
+      </ul>
+
+      <h3 class="guide-h3">2.4 How is an AI Agent Different from a Traditional Chatbot?</h3>
+      <div class="table-responsive">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Traditional Chatbot</th>
+              <th>Generative AI Assistant</th>
+              <th>AI Agent (Copilot Studio)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Conversation Model</strong></td>
+              <td>Rigid decision trees; breaks if the user strays from keywords.</td>
+              <td>Conversational and fluent; understands synonyms and complex prompts.</td>
+              <td>Context-aware; reasons through multi-turn business dialogues.</td>
+            </tr>
+            <tr>
+              <td><strong>Knowledge Access</strong></td>
+              <td>Hardcoded FAQ scripts written manually by developers.</td>
+              <td>General public internet knowledge or uploaded text snippets.</td>
+              <td>Direct enterprise grounding over PDF policies, SharePoint, and databases.</td>
+            </tr>
+            <tr>
+              <td><strong>Capability to Act</strong></td>
+              <td>None; only provides text links or pre-written answers.</td>
+              <td>Limited; generates text summaries or drafts.</td>
+              <td><strong>High:</strong> Executes Power Automate flows, inspects live Excel rows, and records findings.</td>
+            </tr>
+            <tr>
+              <td><strong>Business Value</strong></td>
+              <td>Basic deflection of simple customer service inquiries.</td>
+              <td>Drafting emails and summarizing general documents.</td>
+              <td><strong>End-to-end automation of operational and audit control processes.</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pattern-box scenario">
+        <div class="pattern-header">In Our Scenario: The Three Generations in Action</div>
+        <ul class="guide-bullets" style="margin-bottom: 0;">
+          <li><strong>A Traditional Chatbot:</strong> A user asks, <em>"What is the PO policy?"</em> The bot responds with a static link: <em>"Please visit intranet.contoso.com/procurement."</em></li>
+          <li><strong>A Generative AI Tool:</strong> A user pastes a policy snippet. The tool summarizes section 4.2 in three bullet points.</li>
+          <li><strong>Our Copilot Studio AI Agent:</strong> A user asks, <em>"Please review today's procurement transactions for audit exceptions."</em> The agent selects the audit testing topic, invokes our Power Automate flow, loops through 10 Excel transactions, runs 4 deterministic checks, reports that invoice INV-8801 is a duplicate, and assists the auditor in registering finding FND-2026-001 in Excel Online!</li>
+        </ul>
+      </div>
+
+      <h3 class="guide-h3">2.5 What are the Limitations of AI Agents?</h3>
+      <div class="alert-box alert-warning">
+        <strong>Mandatory Governance Principle:</strong> AI agents are powerful cognitive accelerators, but they are <em>not</em> independent financial controllers or certified internal auditors.
+        <ul class="guide-bullets" style="margin-top: 8px; margin-bottom: 0;">
+          <li><strong>Probabilistic Nature:</strong> LLMs generate words based on statistical probability. Without explicit grounding, they can "hallucinate" plausible-sounding but fictitious policy limits.</li>
+          <li><strong>Separation of Math and Language:</strong> Large language models are notoriously unreliable at arithmetic and deterministic data filtering across large tables. <em>This is why our architecture delegates transaction testing to Power Automate rather than asking the LLM to inspect rows directly!</em></li>
+          <li><strong>Human-in-the-Loop Requirement:</strong> An AI agent identifies potential exceptions for investigation. A human Finance Manager or Internal Auditor must independently verify evidence before treating an exception as a confirmed audit finding.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- PART 3: UNDERSTANDING MICROSOFT COPILOT STUDIO                   -->
+    <!-- ================================================================= -->
+    <section id="part-3" class="guide-part">
+      <div class="part-header">
+        <div class="part-tag-row">
+          <span class="part-category">Part 03 • Product &amp; Interface Tour (Non-Lab)</span>
+          <span class="part-status-badge status-conceptual">Product Tour</span>
+        </div>
+        <h2 class="part-title">3. Understanding Microsoft Copilot Studio</h2>
+        <p class="part-subtitle">Architecture, core concepts, interface layout, and orchestration harness selection.</p>
+      </div>
+
+      <div class="pattern-box understand">
+        <div class="pattern-header">Understand: What is Microsoft Copilot Studio?</div>
+        <p class="guide-text">
+          <strong>Microsoft Copilot Studio</strong> is Microsoft's enterprise graphical studio for creating, orchestrating, and deploying custom AI agents. Formerly known as Power Virtual Agents, Copilot Studio was completely reimagined to merge traditional deterministic conversation design with state-of-the-art Generative AI, Retrieval-Augmented Generation (RAG), and the vast ecosystem of Power Platform connectors.
+        </p>
+      </div>
+
+      <h3 class="guide-h3">3.1 Microsoft 365 Copilot vs. Microsoft Copilot Studio</h3>
+      <p class="guide-text">
+        Many enterprise users confuse <strong>Microsoft 365 Copilot</strong> with <strong>Microsoft Copilot Studio</strong>. They are complementary products designed for different purposes:
+      </p>
+
+      <div class="table-responsive">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Evaluation Area</th>
+              <th>Microsoft 365 Copilot</th>
+              <th>Microsoft Copilot Studio</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Primary Purpose</strong></td>
+              <td>Personal productivity assistance inside M365 apps.</td>
+              <td>Building, configuring, and governing bespoke AI agents.</td>
+            </tr>
+            <tr>
+              <td><strong>Target User</strong></td>
+              <td>Everyday enterprise employee (analyst, accountant, manager).</td>
+              <td>Agent builder, business team, citizen developer, IT architect.</td>
+            </tr>
+            <tr>
+              <td><strong>Primary Experience</strong></td>
+              <td>Ready-to-use assistant inside Word, Excel, PowerPoint, Outlook, Teams.</td>
+              <td>Custom conversational agent deployed to specific business channels.</td>
+            </tr>
+            <tr>
+              <td><strong>Customization Level</strong></td>
+              <td>Configurable through plugins and M365 user preferences.</td>
+              <td>Deep customization: custom instructions, knowledge, topics, and flows.</td>
+            </tr>
+            <tr>
+              <td><strong>Automation Depth</strong></td>
+              <td>Triggering prebuilt actions within user context.</td>
+              <td>Full integration with Power Automate, custom connectors, and REST APIs.</td>
+            </tr>
+            <tr>
+              <td><strong>Our Workshop Focus</strong></td>
+              <td>Not used for building this solution.</td>
+              <td><strong>The primary tool used to build our Finance &amp; Audit Assistant.</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="guide-h3">3.2 Copilot Studio Interface Tour</h3>
+      <p class="guide-text">
+        When an agent builder logs into Copilot Studio (<code>copilotstudio.microsoft.com</code>), the studio provides a cohesive navigation hierarchy designed for managing conversational lifecycle components:
+      </p>
+
+      <div class="screenshot-mock">
+        <div class="mock-window-bar">
+          <div class="mock-window-dots">
+            <span class="mock-dot dot-red"></span>
+            <span class="mock-dot dot-yellow"></span>
+            <span class="mock-dot dot-green"></span>
+          </div>
+          <div class="mock-window-title">Microsoft Copilot Studio &mdash; Agent Overview &amp; Navigation</div>
+          <div style="font-size: 11px; color: #aaa;">Default Environment</div>
+        </div>
+        <div class="mock-canvas" style="display: grid; grid-template-columns: 200px 1fr 240px; gap: 12px; min-height: 160px; padding: 12px;">
+          <!-- Left Mock Nav -->
+          <div style="background: #f3f2f1; border-radius: 4px; padding: 10px; font-size: 11.5px; line-height: 1.8;">
+            <div style="font-weight: 700; color: #0078d4; margin-bottom: 4px;">Studio Navigation</div>
+            <div>&bull; Overview</div>
+            <div>&bull; <strong>Knowledge (PDFs)</strong></div>
+            <div>&bull; <strong>Topics (1, 2, 3)</strong></div>
+            <div>&bull; <strong>Actions / Flows</strong></div>
+            <div>&bull; Channels</div>
+            <div>&bull; Analytics</div>
+            <div>&bull; Settings</div>
+          </div>
+          <!-- Center Canvas -->
+          <div style="background: #ffffff; border: 1px solid #e1dfdd; border-radius: 4px; padding: 12px; font-size: 12px;">
+            <div style="font-weight: 700; color: #201f1e; font-size: 14px;">Finance &amp; Internal Audit Assistant</div>
+            <div style="color: #605e5c; font-size: 11.5px; margin-top: 2px;">Environment: Contoso Operations (Default)</div>
+            <div style="margin-top: 12px; padding: 8px; background: #f3f9fd; border-left: 3px solid #0078d4; font-size: 11px;">
+              <strong>Instructions:</strong> Configured system prompt steering role boundaries...
+            </div>
+            <div style="margin-top: 8px; padding: 8px; background: #faf9f8; border: 1px solid #e1dfdd; font-size: 11px;">
+              <strong>Knowledge Sources:</strong> 3 PDF Documents active (Grounding enabled)
+            </div>
+          </div>
+          <!-- Right Mock Test Pane -->
+          <div style="background: #ffffff; border: 1px solid #0078d4; border-radius: 4px; padding: 10px; font-size: 11px;">
+            <div style="font-weight: 700; color: #0078d4; border-bottom: 1px solid #e1dfdd; padding-bottom: 4px;">Test your agent</div>
+            <div style="margin-top: 10px; color: #605e5c; font-style: italic;">Type a prompt to test topic triggers or knowledge grounding...</div>
+          </div>
+        </div>
+        <div class="mock-caption">
+          <strong>Figure 3.1:</strong> Conceptual map of Microsoft Copilot Studio showing Left Studio Navigation, Central Configuration Canvas, and Right-Hand Interactive Test Pane.
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Interface Area</th>
+              <th>Purpose in Agent Design</th>
+              <th>Application in Our Scenario</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Overview</strong></td>
+              <td>Displays agent metadata, name, description, publishing status, and activity.</td>
+              <td>Define "Finance &amp; Internal Audit Assistant" name and operational description.</td>
+            </tr>
+            <tr>
+              <td><strong>Instructions</strong></td>
+              <td>Defines the system prompt and behavioral boundaries for the LLM.</td>
+              <td>Enforce mandatory human review, no payment processing claims, and strict evidence requirements.</td>
+            </tr>
+            <tr>
+              <td><strong>Knowledge</strong></td>
+              <td>Manages unstructured grounding data (PDFs, SharePoint, URLs).</td>
+              <td>Houses our three Contoso governance PDFs for policy Q&amp;A.</td>
+            </tr>
+            <tr>
+              <td><strong>Topics</strong></td>
+              <td>Defines modular conversational pathways and trigger conditions.</td>
+              <td>Contains our three topics: Policy Queries, Testing Trigger, and Findings Registration.</td>
+            </tr>
+            <tr>
+              <td><strong>Actions / Tools</strong></td>
+              <td>Connects the agent to external systems and deterministic flows.</td>
+              <td>Hosts <code>PA_Procurement_Audit_Testing</code> and Excel Online connector.</td>
+            </tr>
+            <tr>
+              <td><strong>Testing Panel</strong></td>
+              <td>Interactive chat simulator allowing step-by-step trace inspection.</td>
+              <td>Allows learners to test topic triggering, variable values, and flow returns.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="guide-h3">3.3 Understanding Harnesses &amp; Conversation Orchestration</h3>
+      <p class="guide-text">
+        In Copilot Studio, a <strong>Harness</strong> refers to the architectural runtime engine that decides how incoming user messages are interpreted and routed. There are two primary orchestration models:
+      </p>
+
+      <ul class="guide-bullets">
+        <li><strong>Standard Harness (Deterministic / Structured Matching):</strong> Evaluates user utterances against explicit trigger phrases or defined generative trigger descriptions. The dialog proceeds through predictable author-defined node sequences.</li>
+        <li><strong>Generative Orchestrator (Dynamic Chaining):</strong> Uses a large language model at runtime to dynamically decide which topics, actions, or tools to execute in sequence based on natural language intent.</li>
+      </ul>
+
+      <div class="pattern-box why">
+        <div class="pattern-header">Why We Use the Standard Harness in This Implementation</div>
+        <p class="guide-text">
+          In corporate financial controls and internal audit compliance, <strong>predictability and auditability are non-negotiable</strong>. When an auditor or accounts payable clerk runs procurement transaction testing, the system must execute the exact 4 audit checks in the exact sequence specified by policy. It must not dynamically hallucinate alternative steps. Therefore, our hands-on implementation uses the <strong>Standard harness</strong> with defined trigger descriptions, ensuring rock-solid governance.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- PART 4: BUSINESS SCENARIO – CONTOSO MANUFACTURING LTD.           -->
+    <!-- ================================================================= -->
+    <section id="part-4" class="guide-part">
+      <div class="part-header">
+        <div class="part-tag-row">
+          <span class="part-category">Part 04 • Business Context &amp; Value Proposition</span>
+          <span class="part-status-badge status-completed">Scenario Framework</span>
+        </div>
+        <h2 class="part-title">4. Business Scenario &ndash; Why Do We Need This Assistant?</h2>
+        <p class="part-subtitle">Shared organizational governance challenges at Contoso Manufacturing Ltd.</p>
+      </div>
+
+      <div class="pattern-box understand">
+        <div class="pattern-header">Understand: The Fictional Organization</div>
+        <p class="guide-text">
+          Throughout this training package, we work within a consistent fictional enterprise: <strong>Contoso Manufacturing Ltd.</strong> Contoso produces industrial machinery, precision equipment, and hydraulic parts across multiple manufacturing plants. The company employs over 2,500 people and processes thousands of procurement transactions annually.
+        </p>
+      </div>
+
+      <h3 class="guide-h3">4.1 The Current Business Problem</h3>
+      <p class="guide-text">
+        Both the <strong>Finance Department (Accounts Payable &amp; Financial Control)</strong> and the <strong>Internal Audit Department</strong> interact heavily with purchasing orders, supplier invoices, approval documentation, and vendor master records. However, both departments face severe manual bottlenecks:
+      </p>
+
+      <div class="role-perspective-grid">
+        <div class="role-card finance">
+          <div class="role-card-header">
+            <span>Finance Department Pain Points</span>
+          </div>
+          <ul class="guide-bullets" style="font-size: 13px; margin-bottom: 0;">
+            <li><strong>Manual 3-Way Matching:</strong> Accounts Payable clerks manually open PDFs to reconcile PO numbers, received quantities, and invoice totals before weekly payment runs.</li>
+            <li><strong>Duplicate Payment Risk:</strong> Suppliers occasionally submit invoices via email, supplier portal, and postal mail simultaneously, creating duplicate transaction records in the ledger.</li>
+            <li><strong>Inactive Vendor Leakage:</strong> Inactive or dormant vendors (e.g., vendors flagged for missing tax forms or under compliance review) sometimes slip through manual voucher entry.</li>
+            <li><strong>Scattered Policies:</strong> Accounts payable clerks must manually search through 40-page PDFs to verify if an invoice variance requires an amended purchase order.</li>
+          </ul>
+        </div>
+
+        <div class="role-card audit">
+          <div class="role-card-header">
+            <span>Internal Audit Department Pain Points</span>
+          </div>
+          <ul class="guide-bullets" style="font-size: 13px; margin-bottom: 0;">
+            <li><strong>Sample-Based Auditing Limitations:</strong> Auditors historically test only a 5% random sample of transactions, potentially missing localized control failures and duplicate payments.</li>
+            <li><strong>Policy Compliance Verification:</strong> Manually validating whether purchase orders conformed to the 5-tier Delegation of Authority matrix requires tedious spreadsheet lookups.</li>
+            <li><strong>Disconnected Issue Logging:</strong> When an auditor identifies an unapproved purchase or inactive vendor, findings are recorded in disconnected spreadsheets or emails.</li>
+            <li><strong>Delayed Corrective Action:</strong> Remediation ownership and target resolution dates are difficult to track consistently across operational units.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="guide-h3">4.2 Proposed Unified Solution</h3>
+      <p class="guide-text">
+        Rather than building separate, redundant tools, Contoso implements a single <strong>Finance &amp; Internal Audit Assistant</strong> in Microsoft Copilot Studio. This unified assistant connects to organizational knowledge documents and automated workflow tools to deliver five core capabilities:
+      </p>
+
+      <div class="table-responsive">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Assistant Capability</th>
+              <th>Finance Value (Accounts Payable)</th>
+              <th>Internal Audit Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Procurement Policy Q&amp;A</strong></td>
+              <td>Rapidly clarifies purchasing rules, invoice matching tolerances, and receipt requirements before processing.</td>
+              <td>Evaluates whether corporate purchasing controls and sourcing thresholds align with internal audit standards.</td>
+            </tr>
+            <tr>
+              <td><strong>Duplicate Invoice Detection</strong></td>
+              <td>Prevents erroneous duplicate cash disbursements before payment execution.</td>
+              <td>Tests population controls and identifies potential internal accounting breakdowns.</td>
+            </tr>
+            <tr>
+              <td><strong>Missing PO Detection</strong></td>
+              <td>Enforces Contoso's strict "No-PO, No-Pay" policy prior to invoice voucher posting.</td>
+              <td>Identifies procurement policy bypasses and unauthorized management commitments.</td>
+            </tr>
+            <tr>
+              <td><strong>Inactive Vendor Detection</strong></td>
+              <td>Halts processing on suppliers under compliance hold, tax suspension, or dormant status.</td>
+              <td>Assesses master data governance and evaluates vendor lifecycle controls.</td>
+            </tr>
+            <tr>
+              <td><strong>Amount Mismatch Detection</strong></td>
+              <td>Detects price and freight variances requiring formal PO amendment sign-off.</td>
+              <td>Tests 3-way matching control effectiveness across the transaction ledger.</td>
+            </tr>
+            <tr>
+              <td><strong>Audit Finding Registration</strong></td>
+              <td>Documents recurring vendor billing discrepancies for procurement escalation.</td>
+              <td>Formally logs verified control failures into the official Audit Findings Register.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="alert-box alert-audit">
+        <strong>Governance Boundary Notice:</strong> The assistant acts strictly as an investigative advisor and automation dispatcher. It does <em>not</em> execute bank payments, alter general ledger accounts, or approve vendors autonomously. Human authorization remains mandatory.
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- PART 5: SOLUTION ARCHITECTURE                                    -->
+    <!-- ================================================================= -->
+    <section id="part-5" class="guide-part">
+      <div class="part-header">
+        <div class="part-tag-row">
+          <span class="part-category">Part 05 • Architecture &amp; System Design</span>
+          <span class="part-status-badge status-completed">Architectural Blueprint</span>
+        </div>
+        <h2 class="part-title">5. Solution Architecture &amp; Workflows</h2>
+        <p class="part-subtitle">The multi-layered structure connecting Copilot Studio, Power Automate, and Excel.</p>
+      </div>
+
+      <div class="pattern-box understand">
+        <div class="pattern-header">Understand: The 5-Layer Solution Architecture</div>
+        <p class="guide-text">
+          To provide enterprise-grade reliability, the solution decouples conversational reasoning, business policies, deterministic workflow automation, and underlying data storage into five distinct architectural tiers:
+        </p>
+      </div>
+
+      <div class="workflow-diagram">
+        <div class="flow-step-flex">
+          <div class="flow-node">
+            <div class="flow-node-title">1. User Interaction Layer</div>
+            <div class="flow-node-desc">Finance Professionals (AP / Controllers) and Internal Auditors engaging via Web Chat or Teams</div>
+          </div>
+          <div class="flow-arrow-down">&darr; Natural Language Utterance</div>
+          <div class="flow-node" style="border-left-color: #0078d4; background-color: #f3f9fd;">
+            <div class="flow-node-title">2. Agent Orchestration Layer (Microsoft Copilot Studio)</div>
+            <div class="flow-node-desc">Finance &amp; Internal Audit Assistant &bull; Standard Harness &bull; Topics 1, 2, and 3</div>
+          </div>
+          <div class="flow-arrow-down">&darr; Knowledge Retrieval or Tool Call</div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 580px;">
+            <div class="flow-node" style="border-left-color: #5c2d91;">
+              <div class="flow-node-title">3. Knowledge Layer</div>
+              <div class="flow-node-desc">Agent-Level RAG over 3 PDFs: Procurement Policy, DoA Matrix, Vendor SOP</div>
+            </div>
+            <div class="flow-node" style="border-left-color: #008272;">
+              <div class="flow-node-title">4. Automation Layer</div>
+              <div class="flow-node-desc">Power Automate Flow: <code>PA_Procurement_Audit_Testing</code> (4 Deterministic Checks)</div>
+            </div>
+          </div>
+          <div class="flow-arrow-down">&darr; Data Read / Write Operations</div>
+          <div class="flow-node" style="border-left-color: #107c41;">
+            <div class="flow-node-title">5. Enterprise Data Layer (OneDrive &amp; Excel Online)</div>
+            <div class="flow-node-desc"><code>ProcurementTransactions.xlsx</code> (Input Table) &bull; <code>Audit_Findings_Register.xlsx</code> (Output Table)</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="guide-h3">5.1 The Three Core Business Workflows</h3>
+      <p class="guide-text">
+        The solution implements three targeted workflows designed to solve specific operational requirements:
+      </p>
+
+      <div class="table-responsive">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Workflow</th>
+              <th>Operational Sequence</th>
+              <th>Configuration &amp; Testing Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Workflow A: Policy Q&amp;A</strong></td>
+              <td>User &rarr; Agent &rarr; Topic 1 &rarr; Agent-Level Knowledge Sources &rarr; Generative Answer grounded in PDFs.</td>
+              <td><span class="part-status-badge status-completed">Completed &amp; Grounded</span></td>
+            </tr>
+            <tr>
+              <td><strong>Workflow B: Transaction Testing</strong></td>
+              <td>User &rarr; Agent &rarr; Topic 2 &rarr; <code>PA_Procurement_Audit_Testing</code> &rarr; OneDrive Excel &rarr; 4 Audit Checks &rarr; Compose &rarr; Respond to Agent &rarr; Display Audit Summary.</td>
+              <td><span class="part-status-badge status-pending" style="color: #797673;">Configured in Draft &bull; Passed Checker &bull; Runtime Pending</span></td>
+            </tr>
+            <tr>
+              <td><strong>Workflow C: Finding Registration</strong></td>
+              <td>User &rarr; Agent &rarr; Topic 3 &rarr; Collect Finding Details &rarr; Excel Online (Business) Connector &rarr; Audit Findings Register &rarr; Confirmation.</td>
+              <td><span class="part-status-badge status-pending">Designed &bull; Connector Pending</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- PART 6: PREREQUISITES AND FILE PREPARATION                       -->
+    <!-- ================================================================= -->
+    <section id="part-6" class="guide-part">
+      <div class="part-header">
+        <div class="part-tag-row">
+          <span class="part-category">Part 06 • Environment &amp; Asset Preparation</span>
+          <span class="part-status-badge status-completed">Files Generated</span>
+        </div>
+        <h2 class="part-title">6. Prerequisites &amp; Supporting File Preparation</h2>
+        <p class="part-subtitle">Environment access requirements and the three authoritative knowledge documents.</p>
+      </div>
+
+      <div class="pattern-box understand">
+        <div class="pattern-header">Understand: Prerequisites Checklist</div>
+        <p class="guide-text">
+          Before starting the hands-on lab, ensure you have active access to the following Microsoft services within your Microsoft 365 tenant or training environment:
+        </p>
+      </div>
+
+      <ul class="guide-bullets">
+        <li><strong>Microsoft Copilot Studio:</strong> License or trial access at <code>copilotstudio.microsoft.com</code> with permissions to create agents in the Default or assigned sandbox environment.</li>
+        <li><strong>Microsoft Power Automate:</strong> Standard cloud flow creation rights at <code>make.powerautomate.com</code>.</li>
+        <li><strong>OneDrive for Business:</strong> Storage allocated to host the two Excel workbooks and three PDF files.</li>
+        <li><strong>Excel Online (Business):</strong> Standard M365 Excel Online access with connector permissions.</li>
+        <li><strong>No Dataverse Requirement:</strong> This workshop is deliberately engineered using OneDrive for Business and Excel Online so learners do <em>not</em> need Dataverse database administrator permissions or premium environment provisioning.</li>
+      </ul>
+
+      <h3 class="guide-h3">6.1 The Three Authoritative Knowledge Documents</h3>
+      <p class="guide-text">
+        To provide realistic grounding for the assistant's generative answers, three comprehensive corporate governance documents have been prepared and generated in your workspace. All three documents reflect consistent operational rules for Contoso Manufacturing Ltd.:
+      </p>
+
+      <div class="table-responsive">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Document File</th>
+              <th>Reference ID</th>
+              <th>Key Contents &amp; Audit Rules Included</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Procurement_Policy.pdf</strong></td>
+              <td>POL-PROC-2026-V4</td>
+              <td>Purchasing lifecycle, mandatory No-PO No-Pay rule, competitive quotation thresholds ($2.5k / $25k / $100k), 3-way matching rules, duplicate invoice prohibition, 7-year audit retention.</td>
+            </tr>
+            <tr>
+              <td><strong>Delegation_of_Authority_Matrix.pdf</strong></td>
+              <td>DOA-FIN-2026-V2</td>
+              <td>5-tier financial signing limits, role-based authorization (Buyer up to $5k, Manager up to $25k, Head up to $100k, VP/CFO up to $250k, CEO over $250k), Segregation of Duties (SoD), invoice variance rules.</td>
+            </tr>
+            <tr>
+              <td><strong>Vendor_Onboarding_SOP.pdf</strong></td>
+              <td>SOP-VEND-2026-V3</td>
+              <td>Mandatory vendor registration, tax validation, independent phone call-back verification for bank accounts, dual approval workflow, 5 lifecycle statuses (Draft, Under Review, Active, Inactive, Terminated).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="alert-box alert-note">
+        <strong>Cross-Document Consistency Verified:</strong> The approval limits in <code>Delegation_of_Authority_Matrix.pdf</code> agree with the sourcing tiers in <code>Procurement_Policy.pdf</code>. Similarly, the <code>Inactive</code> vendor status definition in <code>Vendor_Onboarding_SOP.pdf</code> governs the Inactive Vendor audit check executed in our Power Automate flow.
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- PART 7: PREPARE PROCUREMENT TRANSACTION WORKBOOK                 -->
+    <!-- ================================================================= -->
+    <section id="part-7" class="guide-part">
+      <div class="part-header">
+        <div class="part-tag-row">
+          <span class="part-category">Part 07 • Data Preparation Lab</span>
+          <span class="part-status-badge status-completed">Workbook Generated</span>
+        </div>
+        <h2 class="part-title">7. Prepare the Procurement Transaction Workbook</h2>
+        <p class="part-subtitle">Creating the OneDrive-hosted Excel table with the exact 10-column schema.</p>
+      </div>
+
+      <div class="pattern-box understand">
+        <div class="pattern-header">Understand: Why Excel Table Formatting Matters</div>
+        <p class="guide-text">
+          Power Automate's <strong>Excel Online (Business)</strong> connector cannot query raw, unformatted ranges of cells. It requires an official <strong>Excel Table</strong> (created via <em>Insert &rarr; Table</em>) with a distinct table name. When formatted as a Table, Excel generates an OpenXML metadata definition that exposes column names as strongly typed schema properties to Power Automate.
+        </p>
+      </div>
+
+      <h3 class="guide-h3">7.1 Required Table Schema &amp; Specifications</h3>
+      <p class="guide-text">
+        The workbook must be named <code>ProcurementTransactions.xlsx</code> and saved directly in your <strong>OneDrive for Business</strong> root. The data range must be formatted as an official Excel Table named exactly:
+        <code class="inline-code">ProcurementTransactions</code>.
+      </p>
+
+      <div class="table-responsive">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Column Name</th>
+              <th>Data Type</th>
+              <th>Business Meaning</th>
+              <th>Audit Role in Power Automate Flow</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>TransactionID</code></td>
+              <td>String</td>
+              <td>Unique corporate transaction identifier.</td>
+              <td>Included in the duplicate invoice exception message output.</td>
+            </tr>
+            <tr>
+              <td><code>VendorID</code></td>
+              <td>String</td>
+              <td>Supplier master file code.</td>
+              <td>Evaluated in Check 1 (Duplicate Invoice) matching logic.</td>
+            </tr>
+            <tr>
+              <td><code>InvoiceNumber</code></td>
+              <td>String</td>
+              <td>Supplier's formal billing reference.</td>
+              <td>Evaluated in Check 1 (Duplicate Invoice) matching logic.</td>
+            </tr>
+            <tr>
+              <td><code>PurchaseOrderNumber</code></td>
+              <td>String</td>
+              <td>Approved Purchase Order reference.</td>
+              <td>Evaluated in Check 2: <code>empty(PurchaseOrderNumber)</code> flags missing POs.</td>
+            </tr>
+            <tr>
+              <td><code>POAmount</code></td>
+              <td>Number / Currency</td>
+              <td>Approved purchase order commitment total.</td>
+              <td>Evaluated in Check 4: compared directly against <code>InvoiceAmount</code>.</td>
+            </tr>
+            <tr>
+              <td><code>InvoiceAmount</code></td>
+              <td>Number / Currency</td>
+              <td>Total amount billed on the supplier invoice.</td>
+              <td>Evaluated in Check 4: compared directly against <code>POAmount</code>.</td>
+            </tr>
+            <tr>
+              <td><code>ApprovalStatus</code></td>
+              <td>String</td>
+              <td>Recorded transaction status (Approved / Pending).</td>
+              <td><em>Informational column. Not evaluated in the current 4-check flow.</em></td>
+            </tr>
+            <tr>
+              <td><code>ApproverRole</code></td>
+              <td>String</td>
+              <td>Corporate title of the approving officer.</td>
+              <td><em>Informational column. Not evaluated in the current 4-check flow.</em></td>
+            </tr>
+            <tr>
+              <td><code>VendorStatus</code></td>
+              <td>String</td>
+              <td>Vendor status in master file (Active / Inactive).</td>
+              <td>Evaluated in Check 3: flags records where status equals <code>Inactive</code>.</td>
+            </tr>
+            <tr>
+              <td><code>InvoiceDate</code></td>
+              <td>Date (yyyy-mm-dd)</td>
+              <td>Formal date on the supplier invoice.</td>
+              <td>Evaluated in Check 1: <code>less(earlierDate, laterDate)</code> prevents double-reporting.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="guide-h3">7.2 Sample Data Population &amp; Audit Test Design</h3>
+      <p class="guide-text">
+        The generated workbook contains 10 carefully designed records that demonstrate each audit check condition alongside clean, compliant baseline transactions:
+      </p>
+
+      <div class="table-responsive">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Txn ID</th>
+              <th>Vendor ID</th>
+              <th>Invoice #</th>
+              <th>PO #</th>
+              <th>PO Amt</th>
+              <th>Inv Amt</th>
+              <th>Vendor Status</th>
+              <th>Invoice Date</th>
+              <th>Audit Check Triggered</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>TXN-1001</strong></td>
+              <td>VEND-001</td>
+              <td>INV-8801</td>
+              <td>PO-9001</td>
+              <td>$12,500</td>
+              <td>$12,500</td>
+              <td>Active</td>
+              <td>2026-01-15</td>
+              <td><span class="part-status-badge status-completed">Clean Baseline (Original)</span></td>
+            </tr>
+            <tr>
+              <td><strong>TXN-1002</strong></td>
+              <td>VEND-002</td>
+              <td>INV-5520</td>
+              <td>PO-9002</td>
+              <td>$4,500</td>
+              <td>$4,500</td>
+              <td>Active</td>
+              <td>2026-01-18</td>
+              <td><span class="part-status-badge status-completed">Clean Baseline</span></td>
+            </tr>
+            <tr style="background-color: #fff9f5;">
+              <td><strong>TXN-1003</strong></td>
+              <td>VEND-003</td>
+              <td>INV-9104</td>
+              <td><em>[Blank]</em></td>
+              <td>$0</td>
+              <td>$4,200</td>
+              <td>Active</td>
+              <td>2026-01-22</td>
+              <td><span class="part-status-badge status-pending" style="color: #d83b01;">Check 2: Missing PO &bull; Check 4: Mismatch</span></td>
+            </tr>
+            <tr>
+              <td><strong>TXN-1004</strong></td>
+              <td>VEND-004</td>
+              <td>INV-3311</td>
+              <td>PO-9004</td>
+              <td>$18,000</td>
+              <td>$18,000</td>
+              <td>Active</td>
+              <td>2026-01-25</td>
+              <td><span class="part-status-badge status-completed">Clean Baseline</span></td>
+            </tr>
+            <tr style="background-color: #fff9f5;">
+              <td><strong>TXN-1005</strong></td>
+              <td>VEND-005</td>
+              <td>INV-7729</td>
+              <td>PO-9005</td>
+              <td>$9,200</td>
+              <td>$9,200</td>
+              <td><strong>Inactive</strong></td>
+              <td>2026-02-01</td>
+              <td><span class="part-status-badge status-pending" style="color: #d83b01;">Check 3: Inactive Vendor Detected</span></td>
+            </tr>
+            <tr style="background-color: #fff9f5;">
+              <td><strong>TXN-1006</strong></td>
+              <td>VEND-006</td>
+              <td>INV-1044</td>
+              <td>PO-9006</td>
+              <td>$7,500</td>
+              <td><strong>$8,250</strong></td>
+              <td>Active</td>
+              <td>2026-02-05</td>
+              <td><span class="part-status-badge status-pending" style="color: #d83b01;">Check 4: Invoice Amount Mismatch</span></td>
+            </tr>
+            <tr>
+              <td><strong>TXN-1007</strong></td>
+              <td>VEND-007</td>
+              <td>INV-6632</td>
+              <td>PO-9007</td>
+              <td>$3,100</td>
+              <td>$3,100</td>
+              <td>Active</td>
+              <td>2026-02-08</td>
+              <td><span class="part-status-badge status-completed">Clean Baseline</span></td>
+            </tr>
+            <tr style="background-color: #fff9f5;">
+              <td><strong>TXN-1008</strong></td>
+              <td><strong>VEND-001</strong></td>
+              <td><strong>INV-8801</strong></td>
+              <td>PO-9008</td>
+              <td>$12,500</td>
+              <td>$12,500</td>
+              <td>Active</td>
+              <td>2026-02-10</td>
+              <td><span class="part-status-badge status-pending" style="color: #d83b01;">Check 1: Duplicate Invoice (matches TXN-1001)</span></td>
+            </tr>
+            <tr>
+              <td><strong>TXN-1009</strong></td>
+              <td>VEND-008</td>
+              <td>INV-4419</td>
+              <td>PO-9009</td>
+              <td>$28,000</td>
+              <td>$28,000</td>
+              <td>Active</td>
+              <td>2026-02-14</td>
+              <td><span class="part-status-badge status-completed">Clean Baseline (Tier 3 Approval)</span></td>
+            </tr>
+            <tr>
+              <td><strong>TXN-1010</strong></td>
+              <td>VEND-009</td>
+              <td>INV-2290</td>
+              <td>PO-9010</td>
+              <td>$1,500</td>
+              <td>$1,500</td>
+              <td>Active</td>
+              <td>2026-02-18</td>
+              <td><span class="part-status-badge status-completed">Clean Baseline (Tier 1 Approval)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pattern-box implementation">
+        <div class="pattern-header">Hands-On Lab Steps: Confirming Your OneDrive Table</div>
+        <ol class="guide-steps">
+          <li>Open your <strong>OneDrive for Business</strong> in your web browser.</li>
+          <li>Verify that <code>ProcurementTransactions.xlsx</code> exists in your root folder.</li>
+          <li>Click to open the file in <strong>Excel Online</strong>.</li>
+          <li>Click on any data cell (e.g., cell A2). In the top ribbon, confirm that the <strong>Table Design</strong> tab appears.</li>
+          <li>Verify that the <strong>Table Name</strong> field in the upper-left of the ribbon reads exactly: <code class="inline-code">ProcurementTransactions</code>.</li>
+        </ol>
+      </div>
+
+      <div class="alert-box alert-warning">
+        <strong>Important Implementation Clarification:</strong> While columns <code>ApprovalStatus</code> and <code>ApproverRole</code> are present in the dataset, our current Power Automate flow does <em>not</em> evaluate approval limits. Do not claim that approval status is validated by the existing flow.
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- PART 8: CREATE THE COPILOT STUDIO AGENT                          -->
+    <!-- ================================================================= -->
+    <section id="part-8" class="guide-part">
+      <div class="part-header">
+        <div class="part-tag-row">
+          <span class="part-category">Part 08 • Practical Lab 01</span>
+          <span class="part-status-badge status-completed">Agent Provisioned</span>
+        </div>
+        <h2 class="part-title">8. Create the Copilot Studio Agent</h2>
+        <p class="part-subtitle">Establishing the unified agent, system instructions, and governance persona.</p>
+      </div>
+
+      <div class="pattern-box understand">
+        <div class="pattern-header">Understand: What is the Agent Container?</div>
+        <p class="guide-text">
+          In Microsoft Copilot Studio, creating an agent provisions a secure conversational container bound to your Power Platform environment. The container houses the agent's instructions, grounded knowledge sources, conversational topics, and connections to external tools like Power Automate.
+        </p>
+      </div>
+
+      <h3 class="guide-h3">8.1 Step-by-Step Agent Provisioning</h3>
+      <div class="pattern-box implementation">
+        <div class="pattern-header">Hands-On Steps: Creating Your Agent</div>
+        <ol class="guide-steps">
+          <li>Navigate to <code class="inline-code">https://copilotstudio.microsoft.com</code> in your browser and sign in with your corporate or lab credentials.</li>
+          <li>In the top-right environment picker, confirm that your practice environment (e.g., <strong>Contoso Operations</strong> or <strong>Default</strong>) is selected.</li>
+          <li>In the left navigation bar, click <strong>Agents</strong>, then click <strong>+ New agent</strong>.</li>
+          <li>If presented with the conversational setup builder, switch to the manual configuration mode (or select <strong>Configure</strong>) to explicitly set the parameters.</li>
+          <li>Enter the official <strong>Agent Name</strong>:
+            <div class="code-container" style="margin: 8px 0;">
+              <div class="code-header"><span class="code-title">Agent Name</span></div>
+              <pre class="code-content" style="padding: 8px 12px; color: #50e6ff;">Finance &amp; Internal Audit Assistant</pre>
+            </div>
+          </li>
+          <li>Enter the official <strong>Agent Description</strong>:
+            <div class="code-container" style="margin: 8px 0;">
+              <div class="code-header"><span class="code-title">Agent Description</span></div>
+              <pre class="code-content" style="padding: 8px 12px; color: #dcdcdc; font-size: 12.5px;">An AI-powered assistant designed to support finance and internal audit professionals with procurement policy queries, transaction testing, exception identification, and audit findings documentation.</pre>
+            </div>
+          </li>
+          <li>Confirm that the orchestration is set to the <strong>Standard harness</strong> for deterministic topic routing.</li>
+          <li>Click <strong>Create</strong> (or <strong>Save</strong>).</li>
+        </ol>
+      </div>
+
+      <div class="alert-box alert-note">
+        <strong>Trainer / Workshop Tip &ndash; Renaming an Existing Agent:</strong> If you or the workshop instructor previously built a test agent named <em>Internal Audit &amp; Risk Assistant</em>, you do not need to create a duplicate. Simply open the existing agent, navigate to <strong>Settings &rarr; General</strong>, update the name to <strong>Finance &amp; Internal Audit Assistant</strong>, and click <strong>Save</strong>.
+      </div>
+
+      <h3 class="guide-h3">8.2 Agent System Instructions (The Cognitive Guardrails)</h3>
+      <p class="guide-text">
+        The <strong>Instructions</strong> box in Copilot Studio functions as the agent's foundational system prompt. It dictates how the large language model behaves, what tone it adopts, and what strict boundaries it must respect:
+      </p>
+
+      <div class="code-container">
+        <div class="code-header">
+          <span class="code-title">Copilot Studio &mdash; System Instructions</span>
+          <button class="copy-btn" onclick="copyToClipboard(this, 'agent-instructions-code')">Copy Instructions</button>
+        </div>
+        <pre id="agent-instructions-code" class="code-content">You are a Finance &amp; Internal Audit Assistant supporting finance professionals and internal auditors with procurement and transaction-control activities.
+
+Your responsibilities include:
+- Answering questions using the provided procurement policy documents.
+- Supporting procurement transaction testing when the connected audit testing action is available.
+- Summarising potential exceptions returned by the audit testing process.
+- Helping users understand procurement documentation and control requirements.
+- Supporting auditors in documenting verified audit findings and corrective actions.
+
+Always distinguish between a potential exception and a confirmed audit finding.
+Do not invent policy requirements, transaction results, approvals, or audit evidence.
+Do not claim that a payment has been processed, blocked, or approved.
+When information is unavailable, clearly state that it could not be verified.
+Require human review before treating a potential exception as a confirmed audit finding.</pre>
+      </div>
+
+      <details class="guide-details">
+        <summary>Why Every Sentence in These Instructions is Critical (Click to Expand)</summary>
+        <div class="details-content">
+          <ul class="guide-bullets">
+            <li><strong>"Always distinguish between a potential exception and a confirmed audit finding":</strong> Prevents premature accusations of fraud or misconduct. A missing PO in a spreadsheet might simply be an entry error, not a confirmed audit breach.</li>
+            <li><strong>"Do not invent policy requirements... or audit evidence":</strong> Explicitly penalizes hallucination, forcing the agent to admit when a policy threshold is missing rather than guessing.</li>
+            <li><strong>"Do not claim that a payment has been processed, blocked, or approved":</strong> Clarifies that the agent has no financial authority to release funds or place ledger holds.</li>
+            <li><strong>"Require human review before treating an exception as a finding":</strong> Upholds the Institute of Internal Auditors (IIA) standard requiring auditor verification before issuing formal observations.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- PART 9: UPLOAD AGENT-LEVEL KNOWLEDGE                             -->
+    <!-- ================================================================= -->
+    <section id="part-9" class="guide-part">
+      <div class="part-header">
+        <div class="part-tag-row">
+          <span class="part-category">Part 09 • Practical Lab 02</span>
+          <span class="part-status-badge status-completed">Grounded in 3 PDFs</span>
+        </div>
+        <h2 class="part-title">9. Upload Agent-Level Knowledge</h2>
+        <p class="part-subtitle">Enabling Retrieval-Augmented Generation (RAG) over our three governance documents.</p>
+      </div>
+
+      <div class="pattern-box understand">
+        <div class="pattern-header">Understand: What is Agent-Level Knowledge?</div>
+        <p class="guide-text">
+          In Copilot Studio, <strong>Knowledge</strong> allows the agent to answer unstructured natural language questions directly from enterprise files without having to build complex manual dialog branches. Behind the scenes, Copilot Studio chunks the documents, extracts text embeddings, and performs <em>Retrieval-Augmented Generation (RAG)</em> to ground answers in Contoso's actual written policies.
+        </p>
+      </div>
+
+      <h3 class="guide-h3">9.1 Step-by-Step Knowledge Upload</h3>
+      <div class="pattern-box implementation">
+        <div class="pattern-header">Hands-On Steps: Grounding Your Agent</div>
+        <ol class="guide-steps">
+          <li>Inside your agent in Copilot Studio, click the <strong>Knowledge</strong> tab in the top navigation bar.</li>
+          <li>Click <strong>+ Add knowledge</strong>.</li>
+          <li>Under the available source types, select <strong>Files (Upload files)</strong>.</li>
+          <li>Browse to your workspace directory and select all three generated PDF files:
+            <ul class="guide-bullets" style="margin-top: 6px; font-size: 13px;">
+              <li><code>Procurement_Policy.pdf</code> (POL-PROC-2026-V4)</li>
+              <li><code>Delegation_of_Authority_Matrix.pdf</code> (DOA-FIN-2026-V2)</li>
+              <li><code>Vendor_Onboarding_SOP.pdf</code> (SOP-VEND-2026-V3)</li>
+            </ul>
+          </li>
+          <li>Click <strong>Add</strong>. Copilot Studio will upload and index the documents.</li>
+          <li>Wait until the indexing status shows <strong>Ready</strong> (usually takes 1&ndash;2 minutes).</li>
+        </ol>
+      </div>
+
+      <div class="screenshot-mock">
+        <div class="mock-window-bar">
+          <div class="mock-window-dots">
+            <span class="mock-dot dot-red"></span>
+            <span class="mock-dot dot-yellow"></span>
+            <span class="mock-dot dot-green"></span>
+          </div>
+          <div class="mock-window-title">Copilot Studio &mdash; Knowledge Sources Configuration</div>
+          <div style="font-size: 11px; color: #107c41;">&bull; 3 Sources Ready</div>
+        </div>
+        <div class="mock-canvas" style="padding: 16px;">
+          <div style="font-weight: 700; font-size: 13px; color: #201f1e; margin-bottom: 8px;">Uploaded Documents (Agent-Level Knowledge)</div>
+          <div style="display: flex; flex-direction: column; gap: 8px;">
+            <div style="padding: 8px 12px; background: #ffffff; border: 1px solid #cce4f7; border-radius: 4px; display: flex; justify-content: space-between; font-size: 12px;">
+              <span><strong>Procurement_Policy.pdf</strong> (POL-PROC-2026-V4)</span>
+              <span style="color: #107c41; font-weight: 600;">Ready &bull; Grounded</span>
+            </div>
+            <div style="padding: 8px 12px; background: #ffffff; border: 1px solid #cce4f7; border-radius: 4px; display: flex; justify-content: space-between; font-size: 12px;">
+              <span><strong>Delegation_of_Authority_Matrix.pdf</strong> (DOA-FIN-2026-V2)</span>
+              <span style="color: #107c41; font-weight: 600;">Ready &bull; Grounded</span>
+            </div>
+            <div style="padding: 8px 12px; background: #ffffff; border: 1px solid #cce4f7; border-radius: 4px; display: flex; justify-content: space-between; font-size: 12px;">
+              <span><strong>Vendor_Onboarding_SOP.pdf</strong> (SOP-VEND-2026-V3)</span>
+              <span style="color: #107c41; font-weight: 600;">Ready &bull; Grounded</span>
+            </div>
+          </div>
+        </div>
+        <div class="mock-caption">
+          <strong>Figure 9.1:</strong> Knowledge sources overview in Copilot Studio showing all three corporate policy documents indexed and ready for generative Q&amp;A.
+        </div>
+      </div>
+
+      <h3 class="guide-h3">9.2 Testing Knowledge in the Test Pane</h3>
+      <p class="guide-text">
+        Open the <strong>Test your agent</strong> pane on the right side of the screen and test the following sample prompts. Verify that the agent's generative answers cite the correct thresholds and document references:
+      </p>
+
+      <div class="table-responsive">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Target Audience</th>
+              <th>Test Prompt</th>
+              <th>Expected Verified Grounding Output</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Finance Team</strong></td>
+              <td><em>"What should finance verify before processing an invoice?"</em></td>
+              <td>Cites 3-way matching in <code>Procurement_Policy.pdf</code>: approved PO, goods receipt note, and matching unit prices/totals.</td>
+            </tr>
+            <tr>
+              <td><strong>Internal Audit</strong></td>
+              <td><em>"What is the purchasing approval limit for a department manager?"</em></td>
+              <td>Cites Tier 2 in <code>Delegation_of_Authority_Matrix.pdf</code>: authorized for purchases between $5,001 and $25,000.</td>
+            </tr>
+            <tr>
+              <td><strong>Joint / Sourcing</strong></td>
+              <td><em>"What are the mandatory documents required for vendor onboarding?"</em></td>
+              <td>Cites <code>Vendor_Onboarding_SOP.pdf</code>: W-9/Tax ID, Certificate of Incorporation, bank letter, and independent call-back verification.</td>
+            </tr>
+            <tr>
+              <td><strong>Compliance</strong></td>
+              <td><em>"Can we issue a purchase order to an inactive vendor?"</em></td>
+              <td>Cites <code>Vendor_Onboarding_SOP.pdf</code> Section 4.1: Strictly prohibited; inactive vendors are blocked until compliance re-activation.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- PART 10: UNDERSTANDING COPILOT STUDIO TOPICS                     -->
+    <!-- ================================================================= -->
+    <section id="part-10" class="guide-part">
+      <div class="part-header">
+        <div class="part-tag-row">
+          <span class="part-category">Part 10 • Conversational Architecture</span>
+          <span class="part-status-badge status-conceptual">Topic Theory</span>
+        </div>
+        <h2 class="part-title">10. Understanding Topics in Copilot Studio</h2>
+        <p class="part-subtitle">How conversation paths, trigger nodes, variables, and tools work together.</p>
+      </div>
+
+      <div class="pattern-box understand">
+        <div class="pattern-header">Understand: What is a Topic?</div>
+        <p class="guide-text">
+          A <strong>Topic</strong> is a discrete, modular conversation unit that handles a specific business task or dialogue flow. Instead of cramming all logic into one giant conversation, Copilot Studio divides capabilities into manageable topics that can be authored, tested, and maintained independently.
+        </p>
+      </div>
+
+      <h3 class="guide-h3">10.1 Key Building Blocks of a Topic</h3>
+      <div class="table-responsive">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Topic Component</th>
+              <th>Technical Meaning</th>
+              <th>How We Use It in This Workshop</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Trigger</strong></td>
+              <td>The starting event that activates the topic when user intent matches.</td>
+              <td>Configured with "The agent chooses" based on trigger descriptions.</td>
+            </tr>
+            <tr>
+              <td><strong>Trigger Description</strong></td>
+              <td>A natural language summary describing <em>when</em> the topic should be invoked.</td>
+              <td>Tells Copilot Studio when to trigger transaction testing vs finding logging.</td>
+            </tr>
+            <tr>
+              <td><strong>Send a message</strong></td>
+              <td>Outputs text, markdown, or variables to the user.</td>
+              <td>Displays the formatted <code>auditsummary</code> returned by Power Automate.</td>
+            </tr>
+            <tr>
+              <td><strong>Ask a question</strong></td>
+              <td>Prompts the user for specific input and stores it in a typed variable.</td>
+              <td>Collects finding title, risk rating, root cause, and owner in Topic 3.</td>
+            </tr>
+            <tr>
+              <td><strong>Call an action / tool</strong></td>
+              <td>Executes an external Power Automate flow or Power Platform connector.</td>
+              <td>Executes <code>PA_Procurement_Audit_Testing</code> to inspect Excel rows.</td>
+            </tr>
+            <tr>
+              <td><strong>Topic Variables</strong></td>
+              <td>Storage containers (strings, numbers, records) scoped to the dialogue.</td>
+              <td>Holds <code>auditsummary</code>, <code>FindingTitle</code>, <code>RiskRating</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="guide-h3">10.2 Our Three Dedicated Topics</h3>
+      <p class="guide-text">
+        Our architecture uses exactly three topics to partition responsibilities cleanly:
+      </p>
+      <ul class="guide-bullets">
+        <li><strong>Topic 1: Procurement Policy &amp; Compliance Queries:</strong> Orchestrates policy questions against the three grounded PDFs.</li>
+        <li><strong>Topic 2: Procurement Transaction Testing &amp; Exception Detection:</strong> Triggers the deterministic Power Automate audit flow and displays the summary.</li>
+        <li><strong>Topic 3: Audit Findings &amp; Corrective Action Management:</strong> Collects verified audit observations and writes them into Excel Online.</li>
+      </ul>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- PART 11: TOPIC 1 – PROCUREMENT POLICY & COMPLIANCE QUERIES      -->
+    <!-- ================================================================= -->
+    <section id="part-11" class="guide-part">
+      <div class="part-header">
+        <div class="part-tag-row">
+          <span class="part-category">Part 11 • Practical Lab 03</span>
+          <span class="part-status-badge status-completed">Topic 1 Configured</span>
+        </div>
+        <h2 class="part-title">11. Topic 1 &ndash; Procurement Policy &amp; Compliance Queries</h2>
+        <p class="part-subtitle">Guiding Finance and Audit users through purchasing rules and DOA limits.</p>
+      </div>
+
+      <div class="pattern-box understand">
+        <div class="pattern-header">Understand: Purpose of Topic 1</div>
+        <p class="guide-text">
+          Topic 1 gives Finance clerks, buyers, and internal auditors immediate, conversational access to Contoso's procurement rules, competitive quotation limits, and approval authority tiers without manual document searching.
+        </p>
+      </div>
+
+      <h3 class="guide-h3">11.1 Topic Configuration Details</h3>
+      <div class="table-responsive">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Exact Value</th>
+              <th>Design Rationale</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Topic Name</strong></td>
+              <td><code class="inline-code">Procurement Policy &amp; Compliance Queries</code></td>
+              <td>Accurately reflects dual value for policy consultation and compliance audit.</td>
+            </tr>
+            <tr>
+              <td><strong>Trigger Type</strong></td>
+              <td><strong>The agent chooses</strong></td>
+              <td>Allows Copilot Studio's generative router to dynamically match complex policy prompts.</td>
+            </tr>
+            <tr>
+              <td><strong>Trigger Description</strong></td>
+              <td colspan="2">
+                <em>"Use this topic when a finance professional or internal auditor asks about procurement policies, purchase order requirements, purchasing approvals, delegation of authority, vendor onboarding, supplier documentation, or procurement compliance requirements. Use the available organizational knowledge sources. Do not invent policy requirements."</em>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pattern-box implementation">
+        <div class="pattern-header">Hands-On Steps: Creating Topic 1</div>
+        <ol class="guide-steps">
+          <li>In Copilot Studio, click <strong>Topics</strong> in the left navigation menu.</li>
+          <li>Click <strong>+ Add a topic</strong> &rarr; <strong>From blank</strong>.</li>
+          <li>In the upper-left, change the topic name to: <code class="inline-code">Procurement Policy &amp; Compliance Queries</code>.</li>
+          <li>Click the <strong>Trigger</strong> node. Under trigger properties, ensure <strong>The agent chooses</strong> is selected.</li>
+          <li>Paste the exact trigger description shown above into the description box.</li>
+          <li>Notice that with agent-level knowledge configured, Copilot Studio automatically routes grounded policy inquiries through Generative Answers. If adding a node, add <strong>Generative answers</strong> and ensure <em>Search only selected sources</em> points to the three uploaded PDFs.</li>
+          <li>Click <strong>Save</strong> in the upper right.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- PART 12: TOPIC 2 – TRANSACTION TESTING & EXCEPTION DETECTION     -->
+    <!-- ================================================================= -->
+    <section id="part-12" class="guide-part">
+      <div class="part-header">
+        <div class="part-tag-row">
+          <span class="part-category">Part 12 • Practical Lab 04</span>
+          <span class="part-status-badge status-completed">Topic 2 Canvas Ready</span>
+        </div>
+        <h2 class="part-title">12. Topic 2 &ndash; Procurement Transaction Testing &amp; Exception Detection</h2>
+        <p class="part-subtitle">Connecting conversational requests to automated deterministic audit procedures.</p>
+      </div>
+
+      <div class="pattern-box understand">
+        <div class="pattern-header">Understand: Purpose of Topic 2</div>
+        <p class="guide-text">
+          Topic 2 acts as the bridge between the conversational agent and our deterministic backend automation. When a Finance clerk or Internal Auditor asks to test transactions or review invoices, this topic activates and calls our Power Automate flow: <code class="inline-code">PA_Procurement_Audit_Testing</code>.
+        </p>
+      </div>
+
+      <h3 class="guide-h3">12.1 Topic Configuration &amp; Trigger</h3>
+      <div class="table-responsive">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Configured Value</th>
+              <th>Operational Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Topic Name</strong></td>
+              <td><code class="inline-code">Procurement Transaction Testing &amp; Exception Detection</code></td>
+              <td>Explicitly names the testing and exception capability.</td>
+            </tr>
+            <tr>
+              <td><strong>Trigger Type</strong></td>
+              <td><strong>The agent chooses</strong></td>
+              <td>Matches conversational user intent using generative routing.</td>
+            </tr>
+            <tr>
+              <td><strong>Trigger Description</strong></td>
+              <td colspan="2">
+                <em>"Use this topic when a finance professional or internal auditor wants to review procurement transactions, run audit checks, identify duplicate invoices, identify missing purchase orders, compare invoice and PO amounts, or identify inactive vendors. Use the connected procurement audit testing action. Do not invent transaction results if the flow has not executed."</em>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pattern-box implementation">
+        <div class="pattern-header">Hands-On Steps: Creating Topic 2</div>
+        <ol class="guide-steps">
+          <li>In Copilot Studio, navigate to <strong>Topics</strong> &rarr; <strong>+ Add a topic</strong> &rarr; <strong>From blank</strong>.</li>
+          <li>Rename the topic to: <code class="inline-code">Procurement Transaction Testing &amp; Exception Detection</code>.</li>
+          <li>Click the <strong>Trigger</strong> node, select <strong>The agent chooses</strong>, and paste the exact description above.</li>
+          <li>Leave the canvas open. Next, we will construct the backend Power Automate flow in Part 13 before linking it to this canvas in Part 14.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- PART 13: POWER AUTOMATE FLOW – COMPLETE IMPLEMENTATION            -->
+    <!-- ================================================================= -->
+    <section id="part-13" class="guide-part">
+      <div class="part-header">
+        <div class="part-tag-row">
+          <span class="part-category">Part 13 • Deep Technical Lab 05</span>
+          <span class="part-status-badge status-pending" style="color: #797673;">Saved Draft &bull; Passed Checker &bull; Runtime Pending</span>
+        </div>
+        <h2 class="part-title">13. Power Automate Flow &ndash; Complete Implementation</h2>
+        <p class="part-subtitle">Deterministic 4-check audit logic using Power Automate Workflow Expression Language.</p>
+      </div>
+
+      <div class="pattern-box understand">
+        <div class="pattern-header">Understand: What is Power Automate?</div>
+        <p class="guide-text">
+          <strong>Microsoft Power Automate</strong> is an enterprise cloud workflow service that connects apps, data, and APIs through automated sequences. In Copilot Studio, we use an <strong>Agent Flow</strong> (triggered by <em>When an agent calls the flow</em>).
+        </p>
+      </div>
+
+      <div class="pattern-box why">
+        <div class="pattern-header">Why We Use Power Automate Instead of LLM Inspection</div>
+        <p class="guide-text">
+          Generative AI models are statistical word predictors. If you ask an LLM to "inspect 1,000 rows in Excel and check for duplicate dates," it will frequently hallucinate, skip rows, miscalculate date comparisons, or return non-deterministic results. <strong>In internal audit and finance, non-deterministic calculations are unacceptable.</strong> Power Automate executes exact, deterministic formulas on every row, ensuring 100% reproducible audit evidence.
+        </p>
+      </div>
+
+      <h3 class="guide-h3">13.1 Flow Overview &amp; Trigger Details</h3>
+      <ul class="guide-bullets">
+        <li><strong>Flow Name:</strong> <code class="inline-code">PA_Procurement_Audit_Testing</code></li>
+        <li><strong>Trigger:</strong> <em>When an agent calls the flow</em></li>
+        <li><strong>No Input Parameters Required:</strong> The flow reads directly from a predetermined, secure OneDrive Excel file (<code class="inline-code">ProcurementTransactions.xlsx</code>). The user does not need to provide a file path or transaction ID at runtime.</li>
+      </ul>
+
+      <h3 class="guide-h3">13.2 Action 1 &ndash; List Rows Present in a Table</h3>
+      <div class="table-responsive">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Configured Value</th>
+              <th>Explanation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Connector</strong></td>
+              <td><strong>Excel Online (Business)</strong></td>
+              <td>Microsoft standard connector for querying Excel tables.</td>
+            </tr>
+            <tr>
+              <td><strong>Location</strong></td>
+              <td><strong>OneDrive for Business</strong></td>
+              <td>Points to the user's personal/business OneDrive storage.</td>
+            </tr>
+            <tr>
+              <td><strong>Document Library</strong></td>
+              <td><strong>OneDrive</strong></td>
+              <td>Default OneDrive library container.</td>
+            </tr>
+            <tr>
+              <td><strong>File</strong></td>
+              <td><code class="inline-code">ProcurementTransactions.xlsx</code></td>
+              <td>The target workbook containing our 10 transaction rows.</td>
+            </tr>
+            <tr>
+              <td><strong>Table</strong></td>
+              <td><code class="inline-code">ProcurementTransactions</code></td>
+              <td>The named Excel Table holding the structured schema.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="guide-h3">13.3 Action 2 &ndash; Initialize Array Variable (<code>varExceptions</code>)</h3>
+      <p class="guide-text">
+        Add <strong>Variables &rarr; Initialize variable</strong>:
+      </p>
+      <ul class="guide-bullets">
+        <li><strong>Name:</strong> <code class="inline-code">varExceptions</code></li>
+        <li><strong>Type:</strong> <code class="inline-code">Array</code></li>
+        <li><strong>Value:</strong> <code class="inline-code">[]</code> (Empty JSON array)</li>
+      </ul>
+      <p class="guide-text" style="font-size: 13px; color: var(--ms-neutral-secondary);">
+        <em>Concept:</em> An array is an ordered list. All four subsequent audit checks append their detected issues into this single shared accumulator.
+      </p>
+
+      <h3 class="guide-h3">13.4 Action 3 &ndash; Apply to Each (The Central Audit Loop)</h3>
+      <p class="guide-text">
+        Add <strong>Control &rarr; Apply to each</strong>. In the <em>Select an output from previous steps</em> field, select the <code class="inline-code">value</code> collection from <em>List rows present in a table</em>.
+      </p>
+      <div class="alert-box alert-note">
+        <strong>Architectural Rule:</strong> All four audit checks reside <strong>inside this single Apply to each loop</strong>. The flow iterates through each transaction record one by one.
+      </div>
+
+      <!-- CHECK 1: DUPLICATE INVOICE -->
+      <h3 class="guide-h3" style="color: #0078d4;">Check 1: Duplicate Invoice Detection</h3>
+      <p class="guide-text">
+        Inside the <em>Apply to each</em> loop, add <strong>Data Operations &rarr; Filter array</strong>.
+      </p>
+      <ul class="guide-bullets">
+        <li><strong>From:</strong> <code class="inline-code">value</code> from <em>List rows present in a table</em></li>
+        <li><strong>Filter Expression:</strong> Switch to advanced expression editor and enter:</li>
+      </ul>
+
+      <div class="code-container">
+        <div class="code-header">
+          <span class="code-title">Filter Array Expression (No leading @)</span>
+          <button class="copy-btn" onclick="copyToClipboard(this, 'filter-array-expr')">Copy Expression</button>
+        </div>
+        <pre id="filter-array-expr" class="code-content">and(
+  not(empty(item()?['InvoiceNumber'])),
+  equals(item()?['VendorID'], items('Apply_to_each')?['VendorID']),
+  equals(item()?['InvoiceNumber'], items('Apply_to_each')?['InvoiceNumber']),
+  less(item()?['InvoiceDate'], items('Apply_to_each')?['InvoiceDate'])
+)</pre>
+      </div>
+
+      <details class="guide-details" open>
+        <summary>Detailed Breakdown of Workflow Functions &amp; Power Fx Logic</summary>
+        <div class="details-content">
+          <ul class="guide-bullets">
+            <li><code class="inline-code">and(...)</code>: Boolean operator requiring all four inner arguments to evaluate to <code>true</code>.</li>
+            <li><code class="inline-code">not(empty(item()?['InvoiceNumber']))</code>: Validates that the candidate row actually has an invoice number (ignores empty cells).</li>
+            <li><code class="inline-code">equals(item()?['VendorID'], items('Apply_to_each')?['VendorID'])</code>: Compares the candidate row's VendorID against the current row in the loop.</li>
+            <li><code class="inline-code">equals(item()?['InvoiceNumber'], items('Apply_to_each')?['InvoiceNumber'])</code>: Compares the candidate row's InvoiceNumber.</li>
+            <li><code class="inline-code">less(item()?['InvoiceDate'], items('Apply_to_each')?['InvoiceDate'])</code>: <strong>The Deduplication Secret:</strong> Evaluates if there is an <em>earlier</em> invoice with the same vendor and invoice number. When processing the first invoice (TXN-1001, dated Jan 15), no earlier match exists, so it is NOT flagged. When processing the later duplicate (TXN-1008, dated Feb 10), it finds TXN-1001, flagging the duplicate pair exactly once!</li>
+          </ul>
+        </div>
+      </details>
+
+      <p class="guide-text" style="margin-top: 12px;">
+        Immediately below the <em>Filter array</em> action, add a <strong>Control &rarr; Condition</strong>:
+      </p>
+      <ul class="guide-bullets">
+        <li><strong>Left Value:</strong> <code class="inline-code">length(body('Filter_array'))</code></li>
+        <li><strong>Operator:</strong> <code class="inline-code">is greater than</code></li>
+        <li><strong>Right Value:</strong> <code class="inline-code">0</code></li>
+      </ul>
+      <p class="guide-text">
+        In the <strong>True branch (If yes)</strong>, add <strong>Variables &rarr; Append to array variable</strong>:
+      </p>
+      <ul class="guide-bullets">
+        <li><strong>Name:</strong> <code class="inline-code">varExceptions</code></li>
+        <li><strong>Value Expression:</strong>
+          <div class="code-container" style="margin-top: 6px;">
+            <div class="code-header"><span class="code-title">Append Expression</span></div>
+            <pre class="code-content" style="font-size: 12px;">concat(
+  'Duplicate Invoice | Transaction: ',
+  items('Apply_to_each')?['TransactionID'],
+  ' | Vendor: ',
+  items('Apply_to_each')?['VendorID'],
+  ' | Invoice: ',
+  items('Apply_to_each')?['InvoiceNumber']
+)</pre>
+          </div>
+        </li>
+        <li><strong>False branch (If no):</strong> Leave completely empty.</li>
+      </ul>
+
+      <div class="alert-box alert-warning">
+        <strong>Field Troubleshooting Experience &ndash; The Leading "@" Save Error:</strong><br>
+        When entering expressions in the Power Automate visual Expression editor, <strong>never type a leading "@"</strong> (e.g., do NOT type <code>@and(...)</code>). Power Automate adds "@" internally in its code-behind JSON. Typing a leading "@" in the UI causes an immediate expression parse error preventing the flow from saving!
+      </div>
+
+      <!-- CHECK 2: MISSING PO -->
+      <h3 class="guide-h3" style="color: #0078d4;">Check 2: Missing Purchase Order Detection</h3>
+      <p class="guide-text">
+        Inside the same <em>Apply to each</em> loop, add another <strong>Control &rarr; Condition</strong>:
+      </p>
+      <div class="table-responsive">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Left Expression</th>
+              <th>Operator</th>
+              <th>Right Expression</th>
+              <th>True Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code class="inline-code">empty(items('Apply_to_each')?['PurchaseOrderNumber'])</code></td>
+              <td><code class="inline-code">is equal to</code></td>
+              <td><code class="inline-code">true</code></td>
+              <td>Append to <code class="inline-code">varExceptions</code>:<br>Value: <code class="inline-code">'Missing Purchase Order'</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="guide-text" style="font-size: 13px; color: var(--ms-neutral-secondary);">
+        <em>Governance Value:</em> Flagging transactions lacking an authorized PO reference enforces Contoso's mandatory "No-PO, No-Pay" rule.
+      </p>
+
+      <!-- CHECK 3: INACTIVE VENDOR -->
+      <h3 class="guide-h3" style="color: #0078d4;">Check 3: Inactive Vendor Detection</h3>
+      <p class="guide-text">
+        Inside the same <em>Apply to each</em> loop, add another <strong>Control &rarr; Condition</strong>:
+      </p>
+      <div class="table-responsive">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Left Value</th>
+              <th>Operator</th>
+              <th>Right Value</th>
+              <th>True Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code class="inline-code">items('Apply_to_each')?['VendorStatus']</code></td>
+              <td><code class="inline-code">is equal to</code></td>
+              <td><code class="inline-code">'Inactive'</code></td>
+              <td>Append to <code class="inline-code">varExceptions</code>:<br>Value: <code class="inline-code">'Inactive Vendor Detected'</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="guide-text" style="font-size: 13px; color: var(--ms-neutral-secondary);">
+        <em>Governance Value:</em> Catches payments or invoices directed to suppliers undergoing audit investigation or tax license suspension.
+      </p>
+
+      <!-- CHECK 4: AMOUNT MISMATCH -->
+      <h3 class="guide-h3" style="color: #0078d4;">Check 4: PO Amount vs. Invoice Amount Mismatch</h3>
+      <p class="guide-text">
+        Inside the same <em>Apply to each</em> loop, add another <strong>Control &rarr; Condition</strong>:
+      </p>
+      <div class="table-responsive">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Left Value</th>
+              <th>Operator</th>
+              <th>Right Value</th>
+              <th>True Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code class="inline-code">items('Apply_to_each')?['POAmount']</code></td>
+              <td><code class="inline-code">is not equal to</code></td>
+              <td><code class="inline-code">items('Apply_to_each')?['InvoiceAmount']</code></td>
+              <td>Append to <code class="inline-code">varExceptions</code>:<br>Value: <code class="inline-code">'Invoice Amount Mismatch'</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="alert-box alert-note">
+        <strong>Real-World Edge Case &ndash; The Check 2 &amp; Check 4 Overlap:</strong><br>
+        Notice transaction <strong>TXN-1003</strong>: it has an empty Purchase Order Number and a POAmount of $0, but an InvoiceAmount of $4,200. Because <code>0 != 4200</code>, TXN-1003 will trigger <em>both</em> "Missing Purchase Order" and "Invoice Amount Mismatch". This overlap is completely normal in early control prototypes and accurately reflects raw data conditions.
+      </div>
+
+      <h3 class="guide-h3">13.5 Action 4 &ndash; Compose Exception Summary (Outside the Loop)</h3>
+      <p class="guide-text">
+        Click below the completed <em>Apply to each</em> container and add <strong>Data Operations &rarr; Compose</strong>.
+      </p>
+      <div class="code-container">
+        <div class="code-header">
+          <span class="code-title">Compose Inputs Expression (Outside Loop)</span>
+          <button class="copy-btn" onclick="copyToClipboard(this, 'compose-expr')">Copy Expression</button>
+        </div>
+        <pre id="compose-expr" class="code-content">if(
+  empty(variables('varExceptions')),
+  'No audit exceptions detected.',
+  join(variables('varExceptions'), decodeUriComponent('%0A'))
+)</pre>
+      </div>
+
+      <details class="guide-details" open>
+        <summary>Why Compose Must Be Outside the Loop</summary>
+        <div class="details-content">
+          <p class="guide-text">
+            If you place <em>Compose</em> inside <em>Apply to each</em>, it executes repeatedly on every single row, overwriting or returning incomplete fragments. Placing <em>Compose</em> <strong>after</strong> <em>Apply to each</em> ensures that all 10 transaction records have been processed and that all exceptions are consolidated into one formatted string.
+          </p>
+          <ul class="guide-bullets">
+            <li><code class="inline-code">empty(variables('varExceptions'))</code>: Returns true if no exceptions were flagged across all transactions.</li>
+            <li><code class="inline-code">'No audit exceptions detected.'</code>: Clean baseline message.</li>
+            <li><code class="inline-code">join(..., decodeUriComponent('%0A'))</code>: Joins all array elements with a newline character (<code class="inline-code">%0A</code>).</li>
+          </ul>
+        </div>
+      </details>
+
+      <h3 class="guide-h3">13.6 Action 5 &ndash; Respond to the Agent</h3>
+      <p class="guide-text">
+        Finally, add <strong>Respond to the agent</strong>:
+      </p>
+      <ul class="guide-bullets">
+        <li><strong>Output Type:</strong> Text</li>
+        <li><strong>Output Name:</strong> <code class="inline-code">AuditSummary</code></li>
+        <li><strong>Output Value:</strong> Dynamic content &rarr; <code class="inline-code">Outputs</code> from <em>Compose</em></li>
+      </ul>
+
+      <h3 class="guide-h3">13.7 Complete Flow Architecture Blueprint</h3>
+      <div class="workflow-diagram">
+        <pre style="font-family: var(--font-mono); font-size: 12px; line-height: 1.4; color: #201f1e; margin: 0;">
+When an agent calls the flow (Agent Flow Trigger - No inputs required)
+          │
+          ▼
+List rows present in a table (Excel Online - ProcurementTransactions.xlsx)
+          │
+          ▼
+Initialize variable (varExceptions = [] as Array)
+          │
+          ▼
+Apply to each (Iterates over each Excel transaction in 'value')
+          ├─► Check 1: Filter array (VendorID &amp; Inv# match, earlier Date)
+          │            └─► Condition: length &gt; 0 ──► True: Append Duplicate Exception
+          │
+          ├─► Check 2: Condition: empty(PurchaseOrderNumber) == true
+          │            └─► True: Append 'Missing Purchase Order'
+          │
+          ├─► Check 3: Condition: VendorStatus == 'Inactive'
+          │            └─► True: Append 'Inactive Vendor Detected'
+          │
+          └─► Check 4: Condition: POAmount != InvoiceAmount
+                       └─► True: Append 'Invoice Amount Mismatch'
+          │
+          ▼
+Compose (OUTSIDE Loop: joins varExceptions with newlines or returns clean message)
+          │
+          ▼
+Respond to the agent (Returns AuditSummary string to Copilot Studio)
+        </pre>
+      </div>
+
+      <h3 class="guide-h3">13.8 Save, Validate &amp; Flow Checker</h3>
+      <ol class="guide-steps">
+        <li>In the upper-right corner of Power Automate, click <strong>Save</strong> (or <strong>Save draft</strong>).</li>
+        <li>Click <strong>Flow checker</strong>. Verify that 0 errors and 0 warnings are reported.</li>
+        <li>If an error occurs regarding an empty row in a Condition, expand the Condition and delete any unpopulated row!</li>
+      </ol>
+
+      <div class="alert-box alert-warning">
+        <strong>Runtime Validation Status &ndash; Strict Audit Rule:</strong><br>
+        Passing Flow Checker proves that the expressions and parameters are syntactically valid. However, <strong>end-to-end runtime execution against live OneDrive data remains unconfirmed</strong> until an actual run completes successfully. Mark this step as <em>Saved &bull; Runtime Pending</em>.
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- PART 14: CONNECT POWER AUTOMATE TO TOPIC 2                       -->
+    <!-- ================================================================= -->
+    <section id="part-14" class="guide-part">
+      <div class="part-header">
+        <div class="part-tag-row">
+          <span class="part-category">Part 14 • Integration Lab 06</span>
+          <span class="part-status-badge status-pending" style="color: #797673;">Mapping Confirmed &bull; Test Pending</span>
+        </div>
+        <h2 class="part-title">14. Connect Power Automate to Topic 2</h2>
+        <p class="part-subtitle">Mapping flow output variables to conversational messages in Copilot Studio.</p>
+      </div>
+
+      <div class="pattern-box understand">
+        <div class="pattern-header">Understand: What is Tool Mapping?</div>
+        <p class="guide-text">
+          Once the Power Automate flow is created, Copilot Studio needs to link the flow into the Topic 2 canvas as a callable <strong>Tool / Action</strong>. The flow's output (<code class="inline-code">AuditSummary</code>) must be mapped into a topic variable (<code class="inline-code">auditsummary</code>) so that subsequent message nodes can display the results to the user.
+        </p>
+      </div>
+
+      <h3 class="guide-h3">14.1 Step-by-Step Connection &amp; Variable Mapping</h3>
+      <div class="pattern-box implementation">
+        <div class="pattern-header">Hands-On Steps: Linking Flow to Canvas</div>
+        <ol class="guide-steps">
+          <li>Return to <strong>Microsoft Copilot Studio</strong> and open your agent: <strong>Finance &amp; Internal Audit Assistant</strong>.</li>
+          <li>Click <strong>Topics</strong> &rarr; open <strong>Procurement Transaction Testing &amp; Exception Detection</strong>.</li>
+          <li>Click the plus icon (<strong>+</strong>) directly below the trigger node.</li>
+          <li>Select <strong>Add a tool</strong> (or <strong>Call an action</strong>).</li>
+          <li>In the tools catalog, locate your flow: <code class="inline-code">PA_Procurement_Audit_Testing</code>.
+            <div style="font-size: 12.5px; color: var(--ms-neutral-secondary); margin-top: 4px;">
+              <em>Interface Note:</em> On the canvas, the action card is rendered with the short display label: <strong>audit</strong>.
+            </div>
+          </li>
+          <li>Click to inspect the action node's output parameters. Confirm the variable mapping:
+            <div class="table-responsive" style="margin: 8px 0;">
+              <table class="guide-table">
+                <thead>
+                  <tr>
+                    <th>Flow Output Name</th>
+                    <th>Data Type</th>
+                    <th>Destination Topic Variable</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>AuditSummary</code></td>
+                    <td>String</td>
+                    <td><code>auditsummary</code> (Custom topic variable)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </li>
+          <li>Directly below the action card, click the plus icon (<strong>+</strong>) and add a <strong>Send a message</strong> node.</li>
+          <li>In the message text box, enter:
+            <div class="code-container" style="margin: 6px 0;">
+              <pre class="code-content" style="padding: 10px 12px; color: #ffffff;">Procurement audit testing is complete. Here is the audit summary:
+{x} Topic.auditsummary</pre>
+            </div>
+            <div class="alert-box alert-note" style="margin-top: 4px; padding: 6px 10px; font-size: 12px;">
+              <strong>Important Variable Picker Rule:</strong> Do NOT type <code>{x} Topic.auditsummary</code> as literal text. Type the prompt, click the variable insert icon (<strong>{x}</strong>), and select <code class="inline-code">auditsummary</code> from the dropdown!
+            </div>
+          </li>
+          <li>Click <strong>Save</strong> in the upper-right corner of the topic canvas.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- PART 15: TOPIC 3 – AUDIT FINDINGS MANAGEMENT                     -->
+    <!-- ================================================================= -->
+    <section id="part-15" class="guide-part">
+      <div class="part-header">
+        <div class="part-tag-row">
+          <span class="part-category">Part 15 • Practical Lab 07</span>
+          <span class="part-status-badge status-pending">Designed &bull; Connector Pending</span>
+        </div>
+        <h2 class="part-title">15. Topic 3 &ndash; Audit Findings &amp; Corrective Action Management</h2>
+        <p class="part-subtitle">Documenting verified control observations into the official Audit Findings Register.</p>
+      </div>
+
+      <div class="pattern-box understand">
+        <div class="pattern-header">Understand: Purpose of Topic 3</div>
+        <p class="guide-text">
+          When automated transaction testing reveals a potential exception (such as a missing purchase order or inactive vendor), human investigators review the underlying evidence. Once verified as a legitimate control breakdown, <strong>Topic 3</strong> guides the user through capturing the finding title, root cause, risk rating, corrective action, and owner, and logs it directly into <code class="inline-code">Audit_Findings_Register.xlsx</code> in OneDrive.
+        </p>
+      </div>
+
+      <h3 class="guide-h3">15.1 The Audit Findings Register Workbook</h3>
+      <p class="guide-text">
+        The target workbook is named <code>Audit_Findings_Register.xlsx</code> and contains an official Excel Table named <code class="inline-code">AuditFindings</code> with the following 9 standard audit governance columns:
+      </p>
+
+      <div class="table-responsive">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Column Name</th>
+              <th>Data Type</th>
+              <th>Audit Governance Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Finding ID</code></td>
+              <td>String</td>
+              <td>Unique audit tracking reference (e.g., FND-2026-001).</td>
+            </tr>
+            <tr>
+              <td><code>Finding Title</code></td>
+              <td>String</td>
+              <td>Concise summary of the observed control deficiency.</td>
+            </tr>
+            <tr>
+              <td><code>Description</code></td>
+              <td>String</td>
+              <td>Detailed narrative of the transaction exception and policy breach.</td>
+            </tr>
+            <tr>
+              <td><code>Risk Rating</code></td>
+              <td>String (Choice)</td>
+              <td>Assessed audit impact: <strong>High</strong>, <strong>Medium</strong>, or <strong>Low</strong>.</td>
+            </tr>
+            <tr>
+              <td><code>Root Cause</code></td>
+              <td>String</td>
+              <td>Underlying reason why the control broke down (process, system, training).</td>
+            </tr>
+            <tr>
+              <td><code>Corrective Action</code></td>
+              <td>String</td>
+              <td>Mandatory management remediation plan to prevent recurrence.</td>
+            </tr>
+            <tr>
+              <td><code>Action Owner</code></td>
+              <td>String</td>
+              <td>Designated manager responsible for remediation (e.g., Procurement Manager).</td>
+            </tr>
+            <tr>
+              <td><code>Target Date</code></td>
+              <td>Date (yyyy-mm-dd)</td>
+              <td>Agreed remediation completion deadline.</td>
+            </tr>
+            <tr>
+              <td><code>Status</code></td>
+              <td>String (Choice)</td>
+              <td>Lifecycle state: <strong>Open</strong>, <strong>In Progress</strong>, or <strong>Closed</strong>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="guide-h3">15.2 Topic 3 Configuration &amp; Trigger</h3>
+      <div class="table-responsive">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Configured Value</th>
+              <th>Operational Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Topic Name</strong></td>
+              <td><code class="inline-code">Audit Findings &amp; Corrective Action Management</code></td>
+              <td>Standardized audit remediation naming.</td>
+            </tr>
+            <tr>
+              <td><strong>Trigger Type</strong></td>
+              <td><strong>The agent chooses</strong></td>
+              <td>Activated when user expresses intent to record a finding or assign remediation.</td>
+            </tr>
+            <tr>
+              <td><strong>Trigger Description</strong></td>
+              <td colspan="2">
+                <em>"Use this topic when a finance professional or internal auditor wants to document a verified procurement exception, prepare an audit finding, record root cause, capture corrective actions, assign an action owner, register an issue or follow up on corrective actions. Require human review and confirmation before registering an audit finding."</em>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="guide-h3">15.3 Conversational Data Collection Nodes</h3>
+      <p class="guide-text">
+        Topic 3 gathers structured audit fields through a series of <strong>Ask a question</strong> nodes (or a single Adaptive Card):
+      </p>
+      <ol class="guide-steps">
+        <li><strong>Question 1:</strong> <em>"What is the title of the audit finding?"</em> &rarr; Identify entity: Entire response &rarr; Save as: <code class="inline-code">Topic.FindingTitle</code></li>
+        <li><strong>Question 2:</strong> <em>"Please describe the observed condition and transaction ID:"</em> &rarr; Save as: <code class="inline-code">Topic.Description</code></li>
+        <li><strong>Question 3:</strong> <em>"What is the risk rating (High, Medium, or Low)?"</em> &rarr; Multiple choice &rarr; Save as: <code class="inline-code">Topic.RiskRating</code></li>
+        <li><strong>Question 4:</strong> <em>"What is the identified root cause?"</em> &rarr; Save as: <code class="inline-code">Topic.RootCause</code></li>
+        <li><strong>Question 5:</strong> <em>"What is the agreed corrective action plan?"</em> &rarr; Save as: <code class="inline-code">Topic.CorrectiveAction</code></li>
+        <li><strong>Question 6:</strong> <em>"Who is the designated action owner?"</em> &rarr; Save as: <code class="inline-code">Topic.ActionOwner</code></li>
+        <li><strong>Question 7:</strong> <em>"What is the target remediation date (YYYY-MM-DD)?"</em> &rarr; Save as: <code class="inline-code">Topic.TargetDate</code></li>
+      </ol>
+
+      <h3 class="guide-h3">15.4 Direct Excel Online Connector Integration</h3>
+      <p class="guide-text">
+        Rather than creating an unnecessary, complex second Power Automate flow, Copilot Studio can invoke the <strong>Excel Online (Business)</strong> connector directly from the topic canvas:
+      </p>
+      <ul class="guide-bullets">
+        <li>Add node &rarr; <strong>Call an action</strong> &rarr; <strong>Excel Online (Business) &ndash; Add a row into a table</strong>.</li>
+        <li><strong>Location:</strong> OneDrive for Business</li>
+        <li><strong>Document Library:</strong> OneDrive</li>
+        <li><strong>File:</strong> <code class="inline-code">Audit_Findings_Register.xlsx</code></li>
+        <li><strong>Table:</strong> <code class="inline-code">AuditFindings</code></li>
+        <li><strong>Parameter Mapping:</strong> Map each collected topic variable (<code class="inline-code">Topic.FindingTitle</code>, <code class="inline-code">Topic.RiskRating</code>, etc.) to the respective Excel table columns.</li>
+      </ul>
+
+      <div class="alert-box alert-warning">
+        <strong>Implementation Status &ndash; Pending Trainer Confirmation:</strong><br>
+        This direct connector configuration is currently <strong>Pending</strong>. Do not mark this step as complete or tested in your lab notes until the trainer confirms the live connector connection and verifies the first test row insertion.
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- PART 16: COMPLETE END-TO-END DEMONSTRATION                       -->
+    <!-- ================================================================= -->
+    <section id="part-16" class="guide-part">
+      <div class="part-header">
+        <div class="part-tag-row">
+          <span class="part-category">Part 16 • End-to-End Simulation</span>
+          <span class="part-status-badge status-completed">Demonstration Ready</span>
+        </div>
+        <h2 class="part-title">16. Complete End-to-End Demonstration</h2>
+        <p class="part-subtitle">Step-by-step walkthrough of the integrated solution from both user perspectives.</p>
+      </div>
+
+      <div class="pattern-box understand">
+        <div class="pattern-header">Understand: The Complete 15-Stage Lifecycle</div>
+        <p class="guide-text">
+          The following sequence demonstrates how a single unified agent seamlessly satisfies both policy consultation, automated transaction testing, human review, and finding registration in one continuous session:
+        </p>
+      </div>
+
+      <div class="workflow-diagram">
+        <ol class="guide-steps" style="margin-left: 10px;">
+          <li><strong>User Engagement:</strong> A Finance clerk or Internal Auditor accesses the assistant via Microsoft Teams or the Copilot Studio web test canvas.</li>
+          <li><strong>Policy Inquiry:</strong> The user asks: <em>"What is our policy for competitive quotations above $25,000?"</em></li>
+          <li><strong>Grounded Policy Response:</strong> Topic 1 routes the query to <code>Procurement_Policy.pdf</code>. The assistant explains that purchases between $25,001 and $100,000 require a minimum of 3 written competitive quotations signed by the Head of Procurement.</li>
+          <li><strong>Audit Testing Request:</strong> The user enters: <em>"Please run audit testing on today's procurement transactions."</em></li>
+          <li><strong>Topic 2 Activation:</strong> Generative intent recognition triggers Topic 2: <em>Procurement Transaction Testing &amp; Exception Detection</em>.</li>
+          <li><strong>Flow Execution:</strong> Topic 2 calls the agent tool <code>audit</code>, executing cloud flow <code>PA_Procurement_Audit_Testing</code>.</li>
+          <li><strong>Data Ingestion:</strong> The flow reads all 10 transaction records from <code>ProcurementTransactions.xlsx</code> in OneDrive.</li>
+          <li><strong>Deterministic 4-Check Loop:</strong> The flow iterates through each transaction, executing Check 1 (Duplicate), Check 2 (Missing PO), Check 3 (Inactive Vendor), and Check 4 (Amount Mismatch).</li>
+          <li><strong>Exception Aggregation:</strong> Detected issues are appended to array <code>varExceptions</code>.</li>
+          <li><strong>Summary Formatting:</strong> <em>Compose</em> outside the loop joins the exceptions with clean line breaks.</li>
+          <li><strong>Flow Output:</strong> <em>Respond to the agent</em> returns parameter <code>AuditSummary</code> to Copilot Studio.</li>
+          <li><strong>Summary Display:</strong> Copilot Studio maps <code>AuditSummary</code> to <code>auditsummary</code> and sends the formatted message:
+            <div class="code-container" style="margin: 8px 0;">
+              <pre class="code-content" style="color: #ffe066; font-size: 12.5px;">Procurement audit testing is complete. Here is the audit summary:
+Duplicate Invoice | Transaction: TXN-1008 | Vendor: VEND-001 | Invoice: INV-8801
+Missing Purchase Order
+Invoice Amount Mismatch
+Inactive Vendor Detected
+Invoice Amount Mismatch</pre>
+            </div>
+          </li>
+          <li><strong>Human Audit Review:</strong> The user investigates the flagged records. The auditor confirms that TXN-1003 is a valid policy violation (emergency bypass without a PO).</li>
+          <li><strong>Topic 3 Trigger:</strong> The user types: <em>"I want to register an audit finding for transaction TXN-1003."</em></li>
+          <li><strong>Finding Registration &amp; Confirmation:</strong> Topic 3 collects finding details, calls Excel Online <em>Add a row into a table</em>, appends the record to <code>Audit_Findings_Register.xlsx</code>, and outputs: <em>"Your audit finding has been successfully registered in the Audit Findings Register."</em></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- PART 17: PRACTICAL TESTING AND TROUBLESHOOTING                    -->
+    <!-- ================================================================= -->
+    <section id="part-17" class="guide-part">
+      <div class="part-header">
+        <div class="part-tag-row">
+          <span class="part-category">Part 17 • Production Field Guide</span>
+          <span class="part-status-badge status-completed">Field Tested</span>
+        </div>
+        <h2 class="part-title">17. Practical Testing &amp; Troubleshooting Guide</h2>
+        <p class="part-subtitle">Diagnosis and resolution matrix for the 15 most common lab failure modes.</p>
+      </div>
+
+      <div class="pattern-box understand">
+        <div class="pattern-header">Understand: Why Troubleshooting Matters</div>
+        <p class="guide-text">
+          Enterprise cloud integrations between conversational AI, cloud flows, and Office 365 storage can encounter subtle configuration errors. Use this field guide to diagnose and resolve issues rapidly during workshop delivery.
+        </p>
+      </div>
+
+      <div class="table-responsive">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Failure Mode</th>
+              <th>Root Cause</th>
+              <th>Exact Inspection &amp; Correction Procedure</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Agent triggers wrong topic</strong></td>
+              <td>Trigger description is too vague or lacks key intent phrases.</td>
+              <td>Open Topic trigger properties. Verify description contains explicit keywords: <em>"review transactions"</em>, <em>"audit checks"</em>, <em>"duplicate invoices"</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>Knowledge source returns blank</strong></td>
+              <td>PDF indexing incomplete or files uploaded into wrong agent.</td>
+              <td>Check Knowledge tab. Ensure all 3 PDFs show "Ready". Verify queries reference topics actually present in the text (e.g., "sourcing thresholds").</td>
+            </tr>
+            <tr>
+              <td><strong>Flow missing from Copilot Studio tool catalog</strong></td>
+              <td>Flow was created with wrong trigger or in a different environment.</td>
+              <td>Ensure the flow trigger is exactly <em>"When an agent calls the flow"</em> and that both agent and flow reside in the exact same Power Platform environment.</td>
+            </tr>
+            <tr>
+              <td><strong>Excel workbook cannot be accessed</strong></td>
+              <td>File path altered or personal OneDrive signed in instead of business.</td>
+              <td>In Power Automate <em>List rows</em> action, use the file folder browser icon to re-select <code>ProcurementTransactions.xlsx</code> from OneDrive for Business.</td>
+            </tr>
+            <tr>
+              <td><strong>Excel table not found in dropdown</strong></td>
+              <td>Data formatted as raw grid instead of official Table.</td>
+              <td>Open workbook in Excel Online. Click cell A1 &rarr; press <code>Ctrl+T</code>. Open <em>Table Design</em> tab and confirm name reads <code class="inline-code">ProcurementTransactions</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Case sensitivity error in column names</strong></td>
+              <td>Mismatch between Excel header and WDL expression key.</td>
+              <td>WDL expressions like <code class="inline-code">item()?['VendorID']</code> are case-sensitive. Verify exact spelling against Row 1 of Excel.</td>
+            </tr>
+            <tr>
+              <td><strong>Apply to each does not execute</strong></td>
+              <td><em>List rows</em> returned empty collection.</td>
+              <td>Check flow run history. Verify <em>List rows</em> succeeded and that output <code class="inline-code">value</code> contains an array of JSON objects.</td>
+            </tr>
+            <tr>
+              <td><strong>Filter array fails to save (Leading "@" error)</strong></td>
+              <td>Pasting expression with leading <code>@</code> into visual editor.</td>
+              <td><strong>The Classic Bug:</strong> Remove the leading <code>@</code> character! In the expression editor, type <code class="inline-code">and(...)</code>, NOT <code>@and(...)</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Flow checker error: Empty condition row</strong></td>
+              <td>Accidental click on "+ Add row" in Condition builder.</td>
+              <td>Open the Condition action. Look for an empty unpopulated row with blank dropdowns. Click the "..." icon on that row and click <strong>Delete</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Duplicate invoice check flags all rows</strong></td>
+              <td>Missing earlier date filter: <code class="inline-code">less(...)</code>.</td>
+              <td>Verify that <code class="inline-code">less(item()?['InvoiceDate'], items('Apply_to_each')?['InvoiceDate'])</code> is included inside the <code class="inline-code">and(...)</code> expression.</td>
+            </tr>
+            <tr>
+              <td><strong>Missing PO triggers Amount Mismatch</strong></td>
+              <td>Normal overlap: TXN-1003 has POAmount 0 and InvAmount $4,200.</td>
+              <td><em>Expected Behavior:</em> Because 0 != 4200, Check 4 triggers alongside Check 2. No fix required; this is accurate data reflection.</td>
+            </tr>
+            <tr>
+              <td><strong>Array variable not accumulating</strong></td>
+              <td>Variable re-initialized inside the loop.</td>
+              <td>Ensure <em>Initialize variable</em> is strictly placed <strong>before</strong> <em>Apply to each</em>. Only <em>Append to array variable</em> should be inside the loop.</td>
+            </tr>
+            <tr>
+              <td><strong>Compose returns partial results</strong></td>
+              <td>Compose placed inside <em>Apply to each</em> loop.</td>
+              <td>Drag the <em>Compose</em> action completely outside and below the <em>Apply to each</em> loop container so it executes after all rows finish.</td>
+            </tr>
+            <tr>
+              <td><strong>Copilot Studio variable displays blank</strong></td>
+              <td>Variable name typed as literal string instead of variable pill.</td>
+              <td>In Topic 2 message node, delete the typed variable text. Click the <strong>{x}</strong> variable picker icon and select <code class="inline-code">auditsummary</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Excel Add a Row connector fails</strong></td>
+              <td>Workbook open in desktop Excel exclusively locked.</td>
+              <td>Ensure <code>Audit_Findings_Register.xlsx</code> is closed in desktop apps and saved in OneDrive Online to allow concurrent API row insertions.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- PART 18: IMPORTANT IMPLEMENTATION DECISIONS                       -->
+    <!-- ================================================================= -->
+    <section id="part-18" class="guide-part">
+      <div class="part-header">
+        <div class="part-tag-row">
+          <span class="part-category">Part 18 • Architecture Defense</span>
+          <span class="part-status-badge status-completed">Design Rationale</span>
+        </div>
+        <h2 class="part-title">18. Important Implementation Decisions</h2>
+        <p class="part-subtitle">Why the solution was designed this way: ten core architectural principles.</p>
+      </div>
+
+      <div class="pattern-box understand">
+        <div class="pattern-header">Understand: Defending Architecture Choices</div>
+        <p class="guide-text">
+          Every technical choice in this training package was made deliberately to balance real-world enterprise control rigor with an accessible learning curve for beginner participants.
+        </p>
+      </div>
+
+      <div class="table-responsive">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Architectural Decision</th>
+              <th>Alternative Considered</th>
+              <th>Why This Decision Was Selected</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. One Unified Shared Agent</strong></td>
+              <td>Two separate agents (one for Finance, one for Audit).</td>
+              <td>Both departments work with the exact same procurement transactions and policies. A single agent demonstrates cross-functional collaboration and eliminates duplicate configuration.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Agent-Level Knowledge Grounding</strong></td>
+              <td>Topic-level knowledge or hardcoded prompt text.</td>
+              <td>Policies and DOA matrices are universal reference material needed across multiple dialog paths. Agent-level knowledge provides shared grounding everywhere.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Deterministic Power Automate Testing</strong></td>
+              <td>Asking an LLM to inspect Excel data directly.</td>
+              <td>Generative AI models are non-deterministic and can hallucinate arithmetic. Audit compliance demands 100% reproducible, formula-based data checks.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Zero Flow Input Parameters</strong></td>
+              <td>Prompting user for file path or table name.</td>
+              <td>The audit flow is designed to inspect a known, secured corporate ledger (<code class="inline-code">ProcurementTransactions.xlsx</code>). Removing runtime parameters eliminates user typing errors.</td>
+            </tr>
+            <tr>
+              <td><strong>5. Single Apply to Each Loop</strong></td>
+              <td>Four separate sequential loops.</td>
+              <td>Running all 4 checks inside one loop evaluates each transaction in a single pass, optimizing Power Automate execution time and API call consumption.</td>
+            </tr>
+            <tr>
+              <td><strong>6. Single Shared Array (<code>varExceptions</code>)</strong></td>
+              <td>Multiple string variables or separate arrays.</td>
+              <td>Consolidates all anomalies into one structured list that can be formatted dynamically in a single downstream step.</td>
+            </tr>
+            <tr>
+              <td><strong>7. Compose Placed Outside the Loop</strong></td>
+              <td>Placing Compose inside the loop.</td>
+              <td>Placing Compose inside would overwrite values on every row. Placing it outside ensures it formats the final aggregated summary after all rows finish processing.</td>
+            </tr>
+            <tr>
+              <td><strong>8. OneDrive for Business &amp; Excel Online</strong></td>
+              <td>Dataverse tables or Azure SQL.</td>
+              <td>Universally available across all Microsoft 365 business tenants. Learners do not need premium Dataverse environment administration rights.</td>
+            </tr>
+            <tr>
+              <td><strong>9. Direct Excel Connector for Finding Logging</strong></td>
+              <td>Building a second complex Power Automate flow.</td>
+              <td>Copilot Studio can call standard Power Platform connectors directly from the canvas, avoiding unnecessary flow sprawl for simple row insertions.</td>
+            </tr>
+            <tr>
+              <td><strong>10. Mandatory Human-in-the-Loop Review</strong></td>
+              <td>Fully autonomous blocking or fraud accusation.</td>
+              <td>Automated exceptions are indicators of potential risk, not proof of fraud. Human professional judgment and evidence review are required by audit governance.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- PART 19: FUTURE ENHANCEMENTS                                     -->
+    <!-- ================================================================= -->
+    <section id="part-19" class="guide-part">
+      <div class="part-header">
+        <div class="part-tag-row">
+          <span class="part-category">Part 19 • Strategic Roadmap</span>
+          <span class="part-status-badge status-future">Future Enhancements</span>
+        </div>
+        <h2 class="part-title">19. Future Enhancements &amp; Strategic Roadmap</h2>
+        <p class="part-subtitle">Capabilities to explore after mastering the foundational 4-check assistant.</p>
+      </div>
+
+      <div class="pattern-box understand">
+        <div class="pattern-header">Understand: What is NOT in the Current Prototype</div>
+        <p class="guide-text">
+          To maintain a focused learning experience, several enterprise capabilities were intentionally reserved for future iterations. <strong>Do not imply that the following capabilities exist in the current four-check flow:</strong>
+        </p>
+      </div>
+
+      <div class="table-responsive">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>Enhancement Area</th>
+              <th>Future Capability Description</th>
+              <th>Target Department</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Approval-Status &amp; DOA Testing</strong></td>
+              <td>Evaluating whether the recorded <code class="inline-code">ApproverRole</code> had sufficient signing authority for the <code class="inline-code">POAmount</code> under the DOA matrix.</td>
+              <td>Finance &amp; Internal Audit</td>
+            </tr>
+            <tr>
+              <td><strong>Risk &amp; Control Matrix (RCM) Mapping</strong></td>
+              <td>Automatically linking identified audit exceptions to specific COSO or SOX control deficiency IDs.</td>
+              <td>Internal Audit &amp; Risk</td>
+            </tr>
+            <tr>
+              <td><strong>Document OCR &amp; Vision Extraction</strong></td>
+              <td>Using Azure AI Document Intelligence / AI Builder to extract line items directly from scanned PDF invoices.</td>
+              <td>Accounts Payable (Finance)</td>
+            </tr>
+            <tr>
+              <td><strong>Automated Corrective Action Tracking</strong></td>
+              <td>Scheduled Power Automate flows that send weekly reminders via Microsoft Teams to finding owners.</td>
+              <td>Internal Audit</td>
+            </tr>
+            <tr>
+              <td><strong>Executive Power BI Dashboard</strong></td>
+              <td>Real-time visual reporting of duplicate invoice trends, inactive vendor attempts, and open finding resolution rates.</td>
+              <td>CFO &amp; Audit Committee</td>
+            </tr>
+            <tr>
+              <td><strong>Direct ERP Integration</strong></td>
+              <td>Connecting Copilot Studio directly to SAP S/4HANA or Microsoft Dynamics 365 Finance via certified connectors.</td>
+              <td>Enterprise IT &amp; Finance</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- PART 20: FINAL IMPLEMENTATION CHECKLIST                          -->
+    <!-- ================================================================= -->
+    <section id="part-20" class="guide-part">
+      <div class="part-header">
+        <div class="part-tag-row">
+          <span class="part-category">Part 20 • Verification &amp; Sign-Off</span>
+          <span class="part-status-badge status-completed">Interactive Checklist</span>
+        </div>
+        <h2 class="part-title">20. Final Implementation Checklist</h2>
+        <p class="part-subtitle">Interactive quality verification tracker for learners and workshop trainers.</p>
+      </div>
+
+      <div class="pattern-box understand">
+        <div class="pattern-header">Checklist Instructions</div>
+        <p class="guide-text">
+          Check off each requirement as you complete and verify it during the workshop. Your progress is automatically saved to your browser's local storage.
+        </p>
+        <div id="checklist-completion-stats" style="font-weight: 700; color: var(--ms-blue-dark); font-size: 14px; margin-top: 6px;">
+          0 of 51 tasks completed (0%)
+        </div>
+      </div>
+
+      <div class="checklist-container">
+        <!-- GROUP 1: CONCEPTUAL LEARNING -->
+        <div class="checklist-group">
+          <h4 class="checklist-group-title">1. Conceptual Learning &amp; Foundations</h4>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_concept_1">
+            <label class="checklist-label" for="chk_concept_1">Understand Artificial Intelligence (AI) and Machine Learning fundamentals.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_concept_2">
+            <label class="checklist-label" for="chk_concept_2">Understand Generative AI and Large Language Models (LLMs).</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_concept_3">
+            <label class="checklist-label" for="chk_concept_3">Understand what an AI Agent is and how it differs from a traditional chatbot.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_concept_4">
+            <label class="checklist-label" for="chk_concept_4">Understand Microsoft Copilot Studio and how it differs from Microsoft 365 Copilot.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_concept_5">
+            <label class="checklist-label" for="chk_concept_5">Complete the Copilot Studio product interface tour (Overview, Knowledge, Topics, Actions).</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_concept_6">
+            <label class="checklist-label" for="chk_concept_6">Understand the Standard harness and why deterministic behavior is required for financial controls.</label>
+          </div>
+        </div>
+
+        <!-- GROUP 2: KNOWLEDGE DOCUMENTS -->
+        <div class="checklist-group">
+          <h4 class="checklist-group-title">2. Knowledge Documents &amp; Policy Alignment</h4>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_doc_1">
+            <label class="checklist-label" for="chk_doc_1"><code>Procurement_Policy.pdf</code> created with No-PO No-Pay rule and sourcing tiers.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_doc_2">
+            <label class="checklist-label" for="chk_doc_2"><code>Delegation_of_Authority_Matrix.pdf</code> created with consistent 5-tier financial limits.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_doc_3">
+            <label class="checklist-label" for="chk_doc_3"><code>Vendor_Onboarding_SOP.pdf</code> created with mandatory bank call-back and Inactive vendor rules.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_doc_4">
+            <label class="checklist-label" for="chk_doc_4">Documents reviewed for internal consistency (Contoso Manufacturing Ltd. used consistently).</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_doc_5">
+            <label class="checklist-label" for="chk_doc_5">All three documents uploaded to agent-level Knowledge in Copilot Studio.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_doc_6">
+            <label class="checklist-label" for="chk_doc_6">Grounded policy Q&amp;A tested in Test Pane against purchasing thresholds.</label>
+          </div>
+        </div>
+
+        <!-- GROUP 3: PROCUREMENT WORKBOOK -->
+        <div class="checklist-group">
+          <h4 class="checklist-group-title">3. Procurement Transaction Workbook</h4>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_xl_1">
+            <label class="checklist-label" for="chk_xl_1"><code>ProcurementTransactions.xlsx</code> created in OneDrive root folder.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_xl_2">
+            <label class="checklist-label" for="chk_xl_2">Exact 10 columns added with identical casing (TransactionID, VendorID, etc.).</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_xl_3">
+            <label class="checklist-label" for="chk_xl_3">10 sample transactions entered demonstrating clean baselines and the 4 audit exceptions.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_xl_4">
+            <label class="checklist-label" for="chk_xl_4">Duplicate invoice record TXN-1008 configured to match TXN-1001 with later invoice date.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_xl_5">
+            <label class="checklist-label" for="chk_xl_5">Data range formatted as official Excel Table (<code>Ctrl+T</code>).</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_xl_6">
+            <label class="checklist-label" for="chk_xl_6">Table renamed exactly to <code class="inline-code">ProcurementTransactions</code> in Table Design tab.</label>
+          </div>
+        </div>
+
+        <!-- GROUP 4: AGENT PROVISIONING -->
+        <div class="checklist-group">
+          <h4 class="checklist-group-title">4. Copilot Studio Agent Configuration</h4>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_agent_1">
+            <label class="checklist-label" for="chk_agent_1">Agent created or renamed to: <code>Finance &amp; Internal Audit Assistant</code>.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_agent_2">
+            <label class="checklist-label" for="chk_agent_2">Agent description configured to reflect dual Finance and Audit mission.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_agent_3">
+            <label class="checklist-label" for="chk_agent_3">System Instructions configured with mandatory guardrails, no-payment claims, and human review.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_agent_4">
+            <label class="checklist-label" for="chk_agent_4">Standard harness confirmed for deterministic topic orchestration.</label>
+          </div>
+        </div>
+
+        <!-- GROUP 5: TOPICS SETUP -->
+        <div class="checklist-group">
+          <h4 class="checklist-group-title">5. Conversational Topics Setup</h4>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_top_1">
+            <label class="checklist-label" for="chk_top_1">Topic 1: <code>Procurement Policy &amp; Compliance Queries</code> created with generative trigger description.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_top_2">
+            <label class="checklist-label" for="chk_top_2">Topic 2: <code>Procurement Transaction Testing &amp; Exception Detection</code> created with "The agent chooses".</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_top_3">
+            <label class="checklist-label" for="chk_top_3">Topic 3: <code>Audit Findings &amp; Corrective Action Management</code> created with "The agent chooses".</label>
+          </div>
+        </div>
+
+        <!-- GROUP 6: POWER AUTOMATE FLOW -->
+        <div class="checklist-group">
+          <h4 class="checklist-group-title">6. Power Automate Flow (PA_Procurement_Audit_Testing)</h4>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_pa_1">
+            <label class="checklist-label" for="chk_pa_1">Flow created with trigger: <em>When an agent calls the flow</em> (No input parameters).</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_pa_2">
+            <label class="checklist-label" for="chk_pa_2">Action 1: <em>List rows present in a table</em> pointing to <code>ProcurementTransactions</code>.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_pa_3">
+            <label class="checklist-label" for="chk_pa_3">Action 2: <em>Initialize variable</em> <code class="inline-code">varExceptions</code> as empty Array (<code class="inline-code">[]</code>).</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_pa_4">
+            <label class="checklist-label" for="chk_pa_4">Action 3: <em>Apply to each</em> iterating over Excel <code class="inline-code">value</code> collection.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_pa_5">
+            <label class="checklist-label" for="chk_pa_5">Check 1: <em>Filter array</em> configured with exact <code class="inline-code">and(...)</code> expression (NO leading @).</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_pa_6">
+            <label class="checklist-label" for="chk_pa_6">Check 1: Condition <code class="inline-code">length(body('Filter_array')) &gt; 0</code> appending duplicate message to <code class="inline-code">varExceptions</code>.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_pa_7">
+            <label class="checklist-label" for="chk_pa_7">Check 1: Verified that Condition contains no extra unpopulated blank rows.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_pa_8">
+            <label class="checklist-label" for="chk_pa_8">Check 2: Condition <code class="inline-code">empty(PurchaseOrderNumber) == true</code> appending 'Missing Purchase Order'.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_pa_9">
+            <label class="checklist-label" for="chk_pa_9">Check 3: Condition <code class="inline-code">VendorStatus == 'Inactive'</code> appending 'Inactive Vendor Detected'.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_pa_10">
+            <label class="checklist-label" for="chk_pa_10">Check 4: Condition <code class="inline-code">POAmount != InvoiceAmount</code> appending 'Invoice Amount Mismatch'.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_pa_11">
+            <label class="checklist-label" for="chk_pa_11">Understood the expected overlap between Check 2 and Check 4 on TXN-1003.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_pa_12">
+            <label class="checklist-label" for="chk_pa_12">Action 4: <em>Compose</em> placed strictly OUTSIDE Apply to each with <code class="inline-code">join(...)</code> and <code class="inline-code">decodeUriComponent('%0A')</code>.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_pa_13">
+            <label class="checklist-label" for="chk_pa_13">Action 5: <em>Respond to the agent</em> returning text output <code class="inline-code">AuditSummary</code> mapped to Compose.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_pa_14">
+            <label class="checklist-label" for="chk_pa_14">Flow saved, Flow Checker inspected (0 errors), and runtime execution queued for test.</label>
+          </div>
+        </div>
+
+        <!-- GROUP 7: TOPIC 2 INTEGRATION -->
+        <div class="checklist-group">
+          <h4 class="checklist-group-title">7. Topic 2 Integration &amp; Result Display</h4>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_t2_1">
+            <label class="checklist-label" for="chk_t2_1">Action card <code class="inline-code">audit</code> (<code class="inline-code">PA_Procurement_Audit_Testing</code>) added to Topic 2 canvas.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_t2_2">
+            <label class="checklist-label" for="chk_t2_2">Flow output <code class="inline-code">AuditSummary</code> mapped to custom topic variable <code class="inline-code">auditsummary</code>.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_t2_3">
+            <label class="checklist-label" for="chk_t2_3">Send a message node added displaying <code class="inline-code">{x} auditsummary</code> using variable picker.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_t2_4">
+            <label class="checklist-label" for="chk_t2_4">Topic 2 saved and marked as awaiting confirmed runtime test.</label>
+          </div>
+        </div>
+
+        <!-- GROUP 8: TOPIC 3 & FINDINGS -->
+        <div class="checklist-group">
+          <h4 class="checklist-group-title">8. Topic 3 Findings Management &amp; Excel</h4>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_t3_1">
+            <label class="checklist-label" for="chk_t3_1"><code>Audit_Findings_Register.xlsx</code> created with official <code class="inline-code">AuditFindings</code> table.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_t3_2">
+            <label class="checklist-label" for="chk_t3_2">Baseline finding FND-2026-001 reviewed for missing PO documentation.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_t3_3">
+            <label class="checklist-label" for="chk_t3_3">Ask a question nodes planned for Title, Description, Risk Rating, Root Cause, Action, Owner, Target Date.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_t3_4">
+            <label class="checklist-label" for="chk_t3_4">Direct Excel Online connector action mapped to table columns.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_t3_5">
+            <label class="checklist-label" for="chk_t3_5">Registration confirmation message configured conditionally on success.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_t3_6">
+            <label class="checklist-label" for="chk_t3_6">Topic 3 connector configuration marked transparently as Pending.</label>
+          </div>
+        </div>
+
+        <!-- GROUP 9: END-TO-END DEMO -->
+        <div class="checklist-group">
+          <h4 class="checklist-group-title">9. End-to-End Simulation &amp; Department Journeys</h4>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_e2e_1">
+            <label class="checklist-label" for="chk_e2e_1">Tested Policy Q&amp;A: Purchasing approval thresholds confirmed from matrix.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_e2e_2">
+            <label class="checklist-label" for="chk_e2e_2">Triggered Transaction Testing: Received formatted <code>auditsummary</code>.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_e2e_3">
+            <label class="checklist-label" for="chk_e2e_3">Verified that TXN-1008 was reported as duplicate invoice matching TXN-1001.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_e2e_4">
+            <label class="checklist-label" for="chk_e2e_4">Verified that TXN-1005 was reported as inactive vendor.</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_e2e_5">
+            <label class="checklist-label" for="chk_e2e_5">Finance user journey simulated (pre-payment invoice verification &amp; variance review).</label>
+          </div>
+          <div class="checklist-item">
+            <input type="checkbox" class="checklist-checkbox" id="chk_e2e_6">
+            <label class="checklist-label" for="chk_e2e_6">Internal Audit user journey simulated (independent control evaluation &amp; finding registration).</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- APPENDIX: SUPPORTING ASSETS & WORKSHOP REFERENCE                 -->
+    <!-- ================================================================= -->
+    <section class="guide-part" style="background-color: #faf9f8;">
+      <div class="part-header">
+        <div class="part-tag-row">
+          <span class="part-category">Appendix • Supporting Workshop Resources</span>
+          <span class="part-status-badge status-completed">All 5 Files Generated</span>
+        </div>
+        <h3 class="part-title">Workshop File Inventory &amp; Training Artifacts</h3>
+        <p class="part-subtitle">All supporting files are generated and available in your project workspace:</p>
+      </div>
+
+      <div class="table-responsive">
+        <table class="guide-table">
+          <thead>
+            <tr>
+              <th>File Name</th>
+              <th>Format</th>
+              <th>Document Ref / Table</th>
+              <th>Role in Training Workshop</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Finance_Internal_Audit_Assistant_Training_Guide.html</code></td>
+              <td>HTML / Interactive</td>
+              <td>This Digital Guide</td>
+              <td>Primary interactive training manual, step-by-step lab instructions, and architecture guide.</td>
+            </tr>
+            <tr>
+              <td><code>Procurement_Policy.pdf</code></td>
+              <td>PDF Document</td>
+              <td>POL-PROC-2026-V4</td>
+              <td>Grounded knowledge source for procurement rules, No-PO No-Pay rule, and sourcing thresholds.</td>
+            </tr>
+            <tr>
+              <td><code>Delegation_of_Authority_Matrix.pdf</code></td>
+              <td>PDF Document</td>
+              <td>DOA-FIN-2026-V2</td>
+              <td>Grounded knowledge source for 5-tier financial signing limits and Segregation of Duties.</td>
+            </tr>
+            <tr>
+              <td><code>Vendor_Onboarding_SOP.pdf</code></td>
+              <td>PDF Document</td>
+              <td>SOP-VEND-2026-V3</td>
+              <td>Grounded knowledge source for supplier vetting, bank call-back controls, and Inactive vendor status.</td>
+            </tr>
+            <tr>
+              <td><code>ProcurementTransactions.xlsx</code></td>
+              <td>Excel Workbook</td>
+              <td><code>ProcurementTransactions</code></td>
+              <td>Input transaction database queried by Power Automate flow during transaction audit testing.</td>
+            </tr>
+            <tr>
+              <td><code>Audit_Findings_Register.xlsx</code></td>
+              <td>Excel Workbook</td>
+              <td><code>AuditFindings</code></td>
+              <td>Output destination table for logging verified audit observations and corrective action plans.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="alert-box alert-note">
+        <strong>Workshop Completion &amp; Trainer Sign-Off:</strong><br>
+        This completes the official workshop training package for the <strong>Finance &amp; Internal Audit Assistant</strong>. All deliverables are synchronized, internally consistent, and ready for classroom delivery.
+      </div>
+    </section>
+  </main>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // 1. SCROLL PROGRESS BAR
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('progress-bar').style.width = scrolled + '%';
+      
+      // Update active nav link
+      const sections = document.querySelectorAll('.guide-part');
+      const navLinks = document.querySelectorAll('.sidebar-nav a');
+      let current = '';
+      
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        if (winScroll >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+      
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // 2. SEARCH FILTER IN SIDEBAR
+    document.getElementById('nav-search').addEventListener('input', function(e) {
+      const q = e.target.value.toLowerCase().trim();
+      const navItems = document.querySelectorAll('.sidebar-nav li:not(.sidebar-section-group)');
+      navItems.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        if (text.includes(q)) {
+          item.style.display = '';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+
+    // 3. ROLE FILTER TOGGLE (ALL, FINANCE, AUDIT)
+    const roleBtns = document.querySelectorAll('.role-btn');
+    roleBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        roleBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const role = btn.getAttribute('data-role');
+        
+        const financeCards = document.querySelectorAll('.role-card.finance, .badge-finance');
+        const auditCards = document.querySelectorAll('.role-card.audit, .badge-audit');
+        
+        if (role === 'all') {
+          financeCards.forEach(c => c.style.opacity = '1');
+          auditCards.forEach(c => c.style.opacity = '1');
+        } else if (role === 'finance') {
+          financeCards.forEach(c => c.style.opacity = '1');
+          auditCards.forEach(c => c.style.opacity = '0.35');
+        } else if (role === 'audit') {
+          financeCards.forEach(c => c.style.opacity = '0.35');
+          auditCards.forEach(c => c.style.opacity = '1');
+        }
+      });
+    });
+
+    // 4. COPY CODE BUTTON
+    function copyToClipboard(button, targetId) {
+      const target = document.getElementById(targetId);
+      if (!target) return;
+      const text = target.innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = button.innerText;
+        button.innerText = 'Copied!';
+        button.style.backgroundColor = '#107c41';
+        setTimeout(() => {
+          button.innerText = originalText;
+          button.style.backgroundColor = '';
+        }, 2000);
+      }).catch(err => {
+        console.error('Copy failed:', err);
+      });
+    }
+
+    // 5. INTERACTIVE CHECKLIST WITH LOCAL STORAGE
+    function initChecklist() {
+      const checkboxes = document.querySelectorAll('.checklist-checkbox');
+      const storageKey = 'finance_audit_copilot_checklist';
+      let state = {};
+      
+      try {
+        const saved = localStorage.getItem(storageKey);
+        if (saved) state = JSON.parse(saved);
+      } catch (e) {
+        console.warn('LocalStorage unavailable:', e);
+      }
+      
+      checkboxes.forEach((cb, idx) => {
+        const id = cb.id || 'check_' + idx;
+        cb.id = id;
+        if (state[id]) {
+          cb.checked = true;
+          const label = cb.closest('.checklist-item').querySelector('.checklist-label');
+          if (label) label.classList.add('checked');
+        }
+        
+        cb.addEventListener('change', () => {
+          state[id] = cb.checked;
+          const label = cb.closest('.checklist-item').querySelector('.checklist-label');
+          if (label) {
+            if (cb.checked) label.classList.add('checked');
+            else label.classList.remove('checked');
+          }
+          try {
+            localStorage.setItem(storageKey, JSON.stringify(state));
+          } catch (e) {}
+          updateChecklistStats();
+        });
+      });
+      
+      updateChecklistStats();
+    }
+
+    function updateChecklistStats() {
+      const total = document.querySelectorAll('.checklist-checkbox').length;
+      const completed = document.querySelectorAll('.checklist-checkbox:checked').length;
+      const statDisplay = document.getElementById('checklist-completion-stats');
+      if (statDisplay) {
+        const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+        statDisplay.innerText = `${completed} of ${total} tasks completed (${pct}%)`;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initChecklist();
+    });
+  </script>
+</body>
+</html>

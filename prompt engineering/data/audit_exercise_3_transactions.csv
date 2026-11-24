@@ -1,0 +1,16 @@
+Transaction_ID,Posting_Date,Posting_Time,Account_Code,Account_Description,Debit_Amount,Credit_Amount,Preparer_ID,Approver_ID,Vendor_or_Entity,Description,Payment_Method
+TXN-90401,2024-10-02,09:14:22,5010,Office Administrative Expense,"2,450.00",0.00,PREP-104,APPR-201,Quill Corp,Bulk toner & paper reams,ACH
+TXN-90402,2024-10-03,11:25:40,6020,IT Maintenance & Software,"14,500.00",0.00,PREP-108,APPR-205,Cisco Systems,Network switch support renewal,ACH
+TXN-90390,2024-10-04,14:10:12,6030,Cloud Computing Infrastructure,"38,450.00",0.00,PREP-108,APPR-205,Global Cloud Infrastructure,AWS hosting billing Inv #INV-88912,Wire
+TXN-90404,2024-10-05,16:45:00,5040,Facilities Rent & Utilities,"26,000.00",0.00,PREP-102,APPR-202,Hudson Commercial Realty,HQ Floor 4 monthly lease,Wire
+TXN-90412,2024-10-06,02:47:18,6090,Special Strategic Projects,"74,200.00",0.00,JSMITH,JSMITH,Apex Horizon Advisory Ltd,Consulting services phase II,Wire
+TXN-90406,2024-10-08,10:05:11,5020,Travel & Entertainment,"3,820.00",0.00,PREP-105,APPR-204,American Express Corp,Corporate card settlement cycle 10,ACH
+TXN-90430,2024-10-10,13:40:05,5080,Contract Logistics Services,"9,850.00",0.00,PREP-112,APPR-201,Vanguard Logistics Ltd,Expedited warehouse transfer batch A,ACH
+TXN-90431,2024-10-10,13:54:19,5080,Contract Logistics Services,"9,920.00",0.00,PREP-112,APPR-201,Vanguard Logistics Ltd,Expedited warehouse transfer batch B,ACH
+TXN-90409,2024-10-12,15:20:30,5010,Office Administrative Expense,"1,200.00",0.00,PREP-104,APPR-201,Staples Business Adv,Breakroom supplies,ACH
+TXN-90455,2024-10-15,17:15:00,6090,Special Strategic Projects,"100,000.00",0.00,PREP-109,APPR-203,Apex Strategic Advisory Ltd,Q3 Facilitation Services Retainer,Wire
+TXN-90466,2024-10-17,16:58:44,7050,Miscellaneous Operating,"45,000.00",0.00,PREP-102,APPR-202,Bermuda Holdings Special Purpose LLC,Emergency settlement agreement,Check
+TXN-90472,2024-10-19,11:05:32,6030,Cloud Computing Infrastructure,"38,450.00",0.00,PREP-108,APPR-205,Global Cloud Infrastructure,AWS hosting billing Inv #INV-88912,Wire
+TXN-90413,2024-10-21,10:30:15,5070,Marketing & Public Relations,"18,900.00",0.00,PREP-105,APPR-204,Ogilvy Brand Partners,Digital ad placement campaign,ACH
+TXN-90488,2024-10-24,19:12:00,6010,Equipment Maintenance,"29,800.00",0.00,APPR-201,APPR-201,Titan Machinery Repair,Press calibration & hydraulic seal,ACH
+TXN-90415,2024-10-26,14:22:18,5010,Office Administrative Expense,"3,150.00",0.00,PREP-104,APPR-201,FedEx Express Shipping,Monthly express document pouches,ACH

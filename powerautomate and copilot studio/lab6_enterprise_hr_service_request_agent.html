@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 2 - Lab 2: Enterprise HR Service Request Agent</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 20px; color: #333; }
+        h1, h2, h3, h4 { color: #005A9E; }
+        h1 { border-bottom: 2px solid #005A9E; padding-bottom: 10px; margin-top: 40px; }
+        h2 { margin-top: 35px; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+        h3 { margin-top: 25px; }
+        pre { background: #f4f4f4; padding: 15px; border-radius: 5px; overflow-x: auto; border: 1px solid #ddd; }
+        code { background: #f4f4f4; padding: 2px 5px; border-radius: 3px; font-family: Consolas, monospace; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #005A9E; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .note { background-color: #e7f3fe; border-left: 6px solid #2196F3; margin-bottom: 15px; padding: 15px; border-radius: 4px; }
+        .tip { background-color: #ddffdd; border-left: 6px solid #4CAF50; margin-bottom: 15px; padding: 15px; border-radius: 4px; }
+        .important { background-color: #fff3cd; border-left: 6px solid #ffc107; margin-bottom: 15px; padding: 15px; border-radius: 4px; }
+        blockquote { margin: 0; }
+    </style>
+</head>
+<body>
+    <h1>Module 2 – Lab 2</h1>
+<h2>Chapter 2 – Create and Configure the Enterprise HR Service Request Agent</h2>
+<p><strong>Estimated Duration:</strong> 20–25 Minutes</p>
+<h3>Chapter Overview</h3>
+<p>In this chapter, you will create an enterprise-ready HR Service Request Agent using Microsoft Copilot Studio. Instead of building a basic chatbot, you will configure the agent with a clear business purpose, enterprise instructions, and an HR knowledge base that enables Retrieval-Augmented Generation (RAG).</p>
+<p>By the end of this chapter, the agent will be able to:
+* Understand its role as an HR Assistant.
+* Answer HR-related questions using uploaded documents.
+* Know when to transition from answering questions to executing an HR service request through a custom topic.</p>
+<div class="tip"><strong>TIP:</strong> **Microsoft Learn Best Practice:** After creating an agent, configure its Instructions and Knowledge before adding Topics and Tools. The instructions define the agent's behavior, while knowledge grounds its responses in enterprise content.</div>
+
+<hr />
+<h3>Exercise 1 – Create the Agent</h3>
+<h4>Objective</h4>
+<p>Create a new Copilot Studio agent that will serve as the HR Service Request Assistant for Contoso Ltd.</p>
+<h4>Business Scenario</h4>
+<p>Contoso Ltd. wants to provide employees with a single AI assistant capable of answering HR questions and initiating HR service requests. Rather than navigating multiple portals or emailing HR, employees should interact with a conversational assistant that understands company policies and automates common processes.</p>
+<h4>Steps</h4>
+<ol>
+<li>Open Microsoft Copilot Studio.</li>
+<li>Select <strong>Agents</strong> from the left navigation pane.</li>
+<li>Click <strong>New Agent</strong>.</li>
+<li>Choose <strong>Skip to Configure</strong> (or create a blank agent, depending on your Copilot Studio experience).</li>
+</ol>
+<h4>Configure the Agent</h4>
+<ul>
+<li>
+<p><strong>Agent Name:</strong> HR Service Request Agent
+<strong>Why?</strong> The name should clearly represent the business capability of the agent. Avoid generic names such as Chatbot or Assistant.</p>
+</li>
+<li>
+<p><strong>Description:</strong> An enterprise HR assistant that answers employee questions using company knowledge and helps employees submit HR service requests through automated workflows.
+<strong>Why?</strong> The description helps administrators understand the purpose of the agent and supports maintainability in environments with multiple agents.</p>
+</li>
+</ul>
+<h4>Expected Result</h4>
+<p>A new agent is created and opens on the Overview page.</p>
+<div class="note"><strong>NOTE:</strong> **Trainer Note:** Explain that creating an agent is only the starting point. The agent has no business knowledge or behavior until you configure Instructions, Knowledge, Topics, and Tools.</div>
+
+<hr />
+<h3>Exercise 2 – Configure Agent Instructions</h3>
+<h4>Objective</h4>
+<p>Define the role, behavior, and boundaries of the HR Service Request Agent.</p>
+<h4>Why are Instructions Important?</h4>
+<p>The Instructions act as the agent's system prompt. They guide the agent on:
+* What role it should play.
+* What types of requests it should handle.
+* When to use knowledge sources.
+* When to invoke tools.
+* How to respond professionally.
+* What actions require user confirmation.</p>
+<p>Microsoft Learn recommends writing detailed instructions because the orchestrator uses them, together with knowledge, topics, and tools, to determine how the agent should behave.</p>
+<h4>Steps</h4>
+<ol>
+<li>On the Overview page, locate the <strong>Instructions</strong> section.</li>
+<li>Click <strong>Edit</strong>.</li>
+<li>Replace the default instructions with the enterprise instructions prepared for this lab.</li>
+</ol>
+<div class="note"><strong>NOTE:</strong> **Instructor Note:** Use the detailed instruction set created earlier in this course. It defines the HR assistant's role, knowledge usage, tool usage, confirmation requirements, and security boundaries.</div>
+
+<h4>Key Behaviors Defined</h4>
+<p>The instructions tell the agent to:
+* Act as the official HR Onboarding Assistant.
+* Use enterprise knowledge before answering.
+* Never invent company policies.
+* Use available tools when an action is required.
+* Ask for confirmation before executing actions.
+* Protect confidential employee information.
+* Escalate to HR when appropriate.
+* Maintain a professional and helpful tone.</p>
+<h4>Expected Result</h4>
+<p>The agent now understands its enterprise role and how it should respond to users.</p>
+<div class="tip"><strong>TIP:</strong> **Microsoft Learn Best Practice:** Keep instructions focused on behavior, not on storing business knowledge. Policies and procedures belong in Knowledge Sources, not in the instruction text.</div>
+
+<hr />
+<h3>Exercise 3 – Add Enterprise Knowledge</h3>
+<h4>Objective</h4>
+<p>Ground the agent using HR documentation so it can answer employee questions accurately.</p>
+<h4>Why Knowledge?</h4>
+<p>Large language models are powerful, but they should not invent company-specific information. By uploading HR documents, the agent uses Retrieval-Augmented Generation (RAG) to retrieve relevant content before generating a response.</p>
+<h4>Steps</h4>
+<ol>
+<li>Navigate to the <strong>Knowledge</strong> section.</li>
+<li>Click <strong>Add Knowledge</strong>.</li>
+<li>Select <strong>Files</strong>.</li>
+<li>Upload the following documents:<ul>
+<li><code>Employee_Handbook.pdf</code></li>
+<li><code>Leave_Policy.pdf</code></li>
+<li><code>IT_Onboarding_Guide.pdf</code></li>
+<li><code>HR_FAQ.pdf</code></li>
+</ul>
+</li>
+<li>Wait until all files show a <strong>Ready</strong> status.</li>
+</ol>
+<h4>Knowledge Architecture</h4>
+<pre><code class="language-text">Employee Question
+        │
+        ▼
+Copilot Studio Agent
+        │
+        ▼
+Search Uploaded HR Documents
+        │
+        ▼
+Retrieve Relevant Content
+        │
+        ▼
+Generate Grounded Response
+</code></pre>
+<h4>Why These Documents?</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Document</th>
+<th style="text-align: left;">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Employee Handbook</td>
+<td style="text-align: left;">Company policies, working hours, onboarding</td>
+</tr>
+<tr>
+<td style="text-align: left;">Leave Policy</td>
+<td style="text-align: left;">Leave entitlements and request process</td>
+</tr>
+<tr>
+<td style="text-align: left;">IT Onboarding Guide</td>
+<td style="text-align: left;">Laptop, accounts, password, VPN</td>
+</tr>
+<tr>
+<td style="text-align: left;">HR FAQ</td>
+<td style="text-align: left;">Payroll, HR contacts, common employee questions</td>
+</tr>
+</tbody>
+</table>
+<h4>Expected Result</h4>
+<p>The agent can answer HR questions using the uploaded documents.
+* <em>"What are the company's working hours?"</em>
+* <em>"How many annual leave days do employees receive?"</em>
+* <em>"When will I receive my laptop?"</em>
+* <em>"Who should I contact for payroll questions?"</em></p>
+<p>Explain that the responses come from the uploaded knowledge rather than the model's general knowledge.</p>
+<hr />
+<h3>Exercise 4 – Test Knowledge Grounding</h3>
+<h4>Objective</h4>
+<p>Verify that the agent retrieves answers from the HR documents.</p>
+<h4>Steps</h4>
+<p>Open the Test panel and ask several questions based on the uploaded documents.</p>
+<p><strong>Sample Questions</strong>
+* What are the company's working hours?
+* How do I apply for leave?
+* When will I receive my laptop?
+* What is the payroll schedule?</p>
+<h4>Validation Checklist</h4>
+<ul>
+<li>[x] The response is based on the uploaded documents.</li>
+<li>[x] The answer is clear and well structured.</li>
+<li>[x] The agent does not invent information that isn't available.</li>
+<li>[x] If the answer isn't found, the agent indicates that the information isn't available instead of guessing.</li>
+</ul>
+<hr />
+<h2>Chapter 3 – Create the HR Service Request Topic</h2>
+<p><strong>Estimated Duration:</strong> 20 Minutes</p>
+<h3>Objective</h3>
+<p>In this exercise, you will create a custom topic named <strong>HR Service Request</strong>. This topic will be responsible for handling HR requests that require an action rather than simply answering informational questions.
+The topic will collect the employee's request, validate the Employee ID, request confirmation before performing any action, and invoke a Power Automate Agent Flow to generate an HR ticket.</p>
+<h3>Business Scenario</h3>
+<p>Employees often require HR assistance that cannot be answered through documentation alone. Examples include payroll issues, leave disputes, onboarding problems, or policy clarification requests that require HR intervention.
+Instead of directing employees to email HR manually, the agent should collect the required information, obtain confirmation, and initiate the HR request automatically.</p>
+<h3>Expected Outcome</h3>
+<p>After completing this exercise, the agent will:
+* Validate the Employee ID.
+* Capture the HR request.
+* Display a summary of the request.
+* Ask for user confirmation.
+* Invoke a Power Automate Agent Flow.
+* Display the generated Ticket Number and request status.</p>
+<hr />
+<h3>Exercise 1 – Create the Topic</h3>
+<h4>Step 1: Open Topics</h4>
+<ol>
+<li>Open your Copilot Studio agent.</li>
+<li>Select <strong>Build</strong> from the left navigation pane.</li>
+<li>Select <strong>Topics</strong>.</li>
+<li>Click <strong>+ New Topic</strong>.</li>
+</ol>
+<h4>Step 2: Configure the Topic</h4>
+<ul>
+<li><strong>Topic Name:</strong> HR Service Request</li>
+<li><strong>Topic Description:</strong> Use this topic whenever an employee needs HR assistance that requires an action rather than only an informational answer. This includes payroll issues, leave requests, benefits, onboarding support, policy clarification, employee record updates, manager concerns, or any request that should be submitted to the HR team. Collect the required information, confirm the request with the employee, invoke the HR ticket creation tool, and provide the ticket number and current status.</li>
+</ul>
+<p>Click <strong>Create</strong>.</p>
+<hr />
+<h3>Exercise 2 – Create the Conversation Flow</h3>
+<h4>Step 1: Trigger</h4>
+<p>A Trigger node is automatically created when the topic is created. No configuration is required.</p>
+<h4>Step 2: Welcome Message</h4>
+<p>Add a Message node. Enter the following message.</p>
+<pre><code class="language-text">Hello! I can help you submit an HR service request.
+
+I'll collect a few details and create a request for the HR team.
+</code></pre>
+<h4>Step 3: Employee ID</h4>
+<p>Click <strong>+</strong> and select <strong>Ask a Question</strong>. Configure the node as follows.
+* <strong>Question:</strong> Please enter your Employee ID.
+* <strong>Identify:</strong> Select <code>EmployeeID</code> (This is the Regex Entity created in the previous exercise).
+* <strong>Save User Response As:</strong> <code>EmployeeID</code></p>
+<h4>Step 4: HR Request</h4>
+<p>Add another <strong>Ask a Question</strong> node.
+* <strong>Question:</strong> Please describe your HR request in detail.
+* <strong>Identify:</strong> Select <code>User's entire response</code>
+* <strong>Save User Response As:</strong> <code>EmployeeRequest</code></p>
+<h4>Step 5: Display Summary</h4>
+<p>Add a Message node. Insert the variables using the Insert Variable (<code>{x}</code>) option.</p>
+<pre><code class="language-text">I have captured your request.
+
+Employee ID:
+{EmployeeID}
+
+Request:
+{EmployeeRequest}
+</code></pre>
+<div class="important"><strong>IMPORTANT:</strong> **Important:** Insert variables using the `{x}` Variable Picker. Do not use `fx` expressions in this message.</div>
+
+<hr />
+<h3>Exercise 3 – Human Confirmation</h3>
+<h4>Step 1: Confirmation Question</h4>
+<p>Add another <strong>Ask a Question</strong> node.
+* <strong>Question:</strong> Would you like me to submit this HR request?
+* <strong>Response Type:</strong> Multiple Choice
+* <strong>Options:</strong> Yes, No
+* <strong>Save User Response As:</strong> <code>Confirmation</code></p>
+<h4>Step 2: Condition</h4>
+<p>Add a <strong>Condition</strong> node. Configure the condition as follows:
+* <code>Confirmation = Yes</code></p>
+<p>This creates two branches: <strong>Yes</strong> and <strong>No</strong>.</p>
+<hr />
+<h3>Exercise 4 – Configure the Yes Branch</h3>
+<h4>Step 1: Add Tool</h4>
+<p>Under the Yes branch, click <strong>+</strong> and select <strong>Tool</strong>. Choose <strong>Create HR Ticket</strong>.</p>
+<h4>Step 2: Map Inputs</h4>
+<p>Map the tool inputs as follows:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tool Input</th>
+<th style="text-align: left;">Topic Variable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>EmployeeID</code></td>
+<td style="text-align: left;"><code>EmployeeID</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>EmployeeRequest</code></td>
+<td style="text-align: left;"><code>EmployeeRequest</code></td>
+</tr>
+</tbody>
+</table>
+<h4>Step 3: Capture Outputs</h4>
+<p>Create the following output variables. These variables will store the values returned by the Power Automate Agent Flow.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Flow Output</th>
+<th style="text-align: left;">Topic Variable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>TicketNumber</code></td>
+<td style="text-align: left;"><code>TicketNumber</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Status</code></td>
+<td style="text-align: left;"><code>Status</code></td>
+</tr>
+</tbody>
+</table>
+<h4>Step 4: Success Message</h4>
+<p>Add a Message node after the Tool. Insert the variables using Insert Variable (<code>{x}</code>).</p>
+<pre><code class="language-text">Your HR service request has been submitted successfully.
+
+Employee ID:
+{EmployeeID}
+
+Ticket Number:
+{TicketNumber}
+
+Status:
+{Status}
+
+The HR team has been notified and will review your request shortly.
+</code></pre>
+<hr />
+<h3>Exercise 5 – Configure the No Branch</h3>
+<p>Under the No branch, add a Message node:</p>
+<pre><code class="language-text">Your HR request has not been submitted.
+
+If you would like to update your request or submit it later, please start a new conversation.
+</code></pre>
+<p>After the message, select <strong>End Current Topic</strong>.</p>
+<hr />
+<h3>Verify the Topic</h3>
+<p>Your completed topic should follow the structure below:</p>
+<pre><code class="language-text">Trigger
+   │
+Welcome Message
+   │
+Employee ID
+   │
+HR Request
+   │
+Summary
+   │
+Confirmation
+   │
+Condition
+ ┌───────────────┴───────────────┐
+ │                               │
+Yes                             No
+ │                               │
+Tool                     Message
+ │                               │
+Success Message          End Topic
+ │
+End Topic
+</code></pre>
+<h4>Verification</h4>
+<p>Test the topic using the following sample input:
+* <strong>Employee ID:</strong> <code>EMP12345</code>
+* <strong>HR Request:</strong> <code>My salary has not been credited this month.</code></p>
+<p><strong>Expected behavior:</strong>
+1. The Employee ID is validated using the Regex Entity.
+2. The HR request is captured.
+3. A summary of the request is displayed.
+4. The agent asks for confirmation.
+5. Selecting Yes invokes the Create HR Ticket tool.
+6. The agent displays the generated Ticket Number and Status.
+7. Selecting No ends the conversation without invoking the tool.</p>
+<hr />
+<h2>Chapter 4 – Create the HR Ticket Agent Flow (Power Automate)</h2>
+<p><strong>Estimated Duration:</strong> 20–25 Minutes</p>
+<h3>Objective</h3>
+<p>In this exercise, you will create a Power Automate Agent Flow that can be invoked by Microsoft Copilot Studio.
+The flow will:
+* Receive the Employee ID and HR request from the agent.
+* Generate a unique HR ticket number.
+* Send an email notification to the HR team.
+* Return the ticket number and status back to Copilot Studio.</p>
+<div class="note"><strong>NOTE:</strong> **Note:** This lab intentionally does not use SharePoint, Microsoft Lists, or Dataverse so it can be completed in environments with limited subscriptions.</div>
+
+<h3>Business Scenario</h3>
+<p>After an employee confirms their HR request, the conversational agent should initiate a business process. Instead of only displaying a message, the agent will invoke a Power Automate Agent Flow that generates a ticket number, notifies the HR team via email, and returns the ticket details to the employee.</p>
+<h3>Expected Outcome</h3>
+<p>After completing this exercise:
+* A reusable Agent Flow is created.
+* The flow accepts input from Copilot Studio.
+* A unique HR ticket number is generated.
+* An email notification is sent.
+* The flow returns the ticket number and status to the agent.</p>
+<hr />
+<h3>Exercise 1 – Create the Agent Flow</h3>
+<h4>Step 1 – Open Flows</h4>
+<ol>
+<li>Open Microsoft Copilot Studio.</li>
+<li>Select <strong>Flows</strong> from the left navigation pane.</li>
+<li>Click <strong>New Flow</strong>.</li>
+<li>Select <strong>Agent Flow</strong>.</li>
+</ol>
+<p>The designer opens with two predefined actions:
+* When an agent calls the flow
+* Respond to the agent</p>
+<p>These two actions are required for a flow to be used as an agent tool.</p>
+<h4>Step 2 – Rename the Flow</h4>
+<p>Rename the flow as: <code>Create HR Ticket</code>
+Save the flow.</p>
+<hr />
+<h3>Exercise 2 – Configure the Trigger</h3>
+<p>The trigger <strong>When an agent calls the flow</strong> is automatically added.</p>
+<h4>Add Input Parameters</h4>
+<p>Click <strong>+ Add an input</strong>. Create the following inputs.</p>
+<p><strong>Input 1</strong>
+| Property | Value |
+| :--- | :--- |
+| Name | <code>EmployeeID</code> |
+| Type | Text |</p>
+<p><strong>Input 2</strong>
+| Property | Value |
+| :--- | :--- |
+| Name | <code>EmployeeRequest</code> |
+| Type | Text |</p>
+<p>The trigger should now contain two input parameters.</p>
+<hr />
+<h3>Exercise 3 – Generate the Ticket Number</h3>
+<h4>Step 1 – Add Compose Action</h4>
+<ol>
+<li>Click <strong>+ New Step</strong>.</li>
+<li>Search for: <code>Compose</code></li>
+<li>Select: <strong>Data Operations → Compose</strong></li>
+<li>Rename the action: <code>Generate Ticket Number</code></li>
+</ol>
+<h4>Step 2 – Configure the Expression</h4>
+<p>Select the <strong>Expression</strong> tab. Enter the following expression:</p>
+<pre><code class="language-powerappsfl">concat('HR-', formatDateTime(utcNow(),'yyyyMMddHHmmss'))
+</code></pre>
+<p>Select <strong>OK</strong>.</p>
+<p><strong>Example Output:</strong> <code>HR-20260707101535</code>
+This value will be returned to Copilot Studio and included in the email notification.</p>
+<hr />
+<h3>Exercise 4 – Send Email Notification</h3>
+<h4>Step 1 – Add Outlook Action</h4>
+<ol>
+<li>Click <strong>+ New Step</strong>.</li>
+<li>Search for: <code>Office 365 Outlook</code></li>
+<li>Select: <strong>Send an email (V2)</strong></li>
+</ol>
+<h4>Step 2 – Configure the Email</h4>
+<ul>
+<li><strong>To:</strong> Enter the HR email address. (Example: <code>hr@contoso.com</code> or use your own email address for testing)</li>
+<li><strong>Subject:</strong> <code>New HR Service Request -</code> [Insert the output from Generate Ticket Number using Dynamic Content]</li>
+<li><strong>Body:</strong> Configure the email body as shown below.</li>
+</ul>
+<pre><code class="language-text">A new HR service request has been submitted.
+
+Employee ID:
+[Insert the EmployeeID dynamic content]
+
+Request:
+[Insert the EmployeeRequest dynamic content]
+
+Ticket Number:
+[Insert the output from Generate Ticket Number]
+
+Status:
+Open
+</code></pre>
+<p>The completed email should contain: Employee ID, HR Request, Generated Ticket Number, and Current Status.</p>
+<hr />
+<h3>Exercise 5 – Respond to the Agent</h3>
+<p>The <strong>Respond to the agent</strong> action is already available in the flow. This action returns information back to Copilot Studio after all previous actions have completed.</p>
+<h4>Step 1 – Add Output</h4>
+<ol>
+<li>Click <strong>Add an output</strong>.</li>
+<li>Configure:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Property</th>
+<th style="text-align: left;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Name</td>
+<td style="text-align: left;"><code>TicketNumber</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Type</td>
+<td style="text-align: left;">Text</td>
+</tr>
+<tr>
+<td style="text-align: left;">Value</td>
+<td style="text-align: left;">Output of Generate Ticket Number</td>
+</tr>
+</tbody>
+</table>
+<h4>Step 2 – Add Second Output</h4>
+<ol>
+<li>Click <strong>Add an output</strong> again.</li>
+<li>Configure:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Property</th>
+<th style="text-align: left;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Name</td>
+<td style="text-align: left;"><code>Status</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Type</td>
+<td style="text-align: left;">Text</td>
+</tr>
+<tr>
+<td style="text-align: left;">Value</td>
+<td style="text-align: left;"><code>Open</code></td>
+</tr>
+</tbody>
+</table>
+<p>The flow will now return two values: <code>TicketNumber</code> and <code>Status</code>.</p>
+<hr />
+<h3>Exercise 6 – Save and Publish</h3>
+<ol>
+<li>Click <strong>Save</strong>.</li>
+<li>Click <strong>Publish</strong>.</li>
+</ol>
+<p>Publishing the flow makes it available to Copilot Studio as an agent tool.</p>
+<div class="important"><strong>IMPORTANT:</strong> **Important:** Only published Agent Flows that include the *When an agent calls the flow* trigger and *Respond to the agent* action can be added to an agent as tools.</div>
+
+<hr />
+<h3>Flow Summary</h3>
+<p>Your completed flow should resemble the following structure:</p>
+<pre><code class="language-text">When an agent calls the flow
+        │
+        ▼
+EmployeeID
+EmployeeRequest
+        │
+        ▼
+Compose
+Generate Ticket Number
+        │
+        ▼
+Office 365 Outlook
+Send an email (V2)
+        │
+        ▼
+Respond to the agent
+</code></pre>
+<h4>Verification</h4>
+<p>Verify the following before proceeding:
+* [x] The flow contains the <em>When an agent calls the flow</em> trigger.
+* [x] Two input parameters are configured: <code>EmployeeID</code> and <code>EmployeeRequest</code>.
+* [x] The <em>Generate Ticket Number</em> Compose action produces a value beginning with <code>HR-</code>.
+* [x] The <em>Send an email (V2)</em> action uses dynamic content for: EmployeeID, EmployeeRequest, Ticket Number.
+* [x] The <em>Respond to the agent</em> action returns: <code>TicketNumber</code> and <code>Status</code>.
+* [x] The flow has been Saved and Published.</p>
+</body>
+</html>

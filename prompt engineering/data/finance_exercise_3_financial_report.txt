@@ -1,0 +1,37 @@
+MERIDIAN GLOBAL TECHNOLOGIES INC. - Q3 2024 FINANCIAL PERFORMANCE REPORT
+================================================================================
+Document Classification: Internal Financial Management Review
+Reporting Period: Three Months Ended September 30, 2024
+
+1. EXECUTIVE SUMMARY:
+Meridian Global Technologies closed Q3 2024 with total net revenues of $44.10M, representing an 8.5% shortfall against budgeted expectations of $48.20M (-$4.10M). Gross margins suffered substantial compression from 60.0% to 51.2% (down 880 bps), driven by unbudgeted cloud infrastructure overruns and supply-chain logistics surcharge premiums. Operating Income fell sharply to $2.40M compared to budgeted $8.10M (-70.4%), triggering debt covenant warning thresholds.
+
+2. FINANCIAL PERFORMANCE SUMMARY TABLE (USD in Millions):
+--------------------------------------------------------------------------------
+Metric                         Budget    Actual    Variance ($)  Variance (%)  Assessment
+--------------------------------------------------------------------------------
+Gross Revenue                 $48.20M   $44.10M     -$4.10M         -8.5%      Unfavorable
+Cost of Goods Sold (COGS)     $19.30M   $21.50M     +$2.20M        +11.4%      Unfavorable
+Gross Profit                  $28.90M   $22.60M     -$6.30M        -21.8%      Unfavorable
+Gross Margin %                  60.0%     51.2%    -880 bps        -14.7%      High Alert
+Research & Development (R&D)   $3.00M    $4.15M     +$1.15M        +38.3%      Unfavorable
+Sales & Marketing (S&M)       $11.20M    $9.85M     -$1.35M        -12.1%      Favorable (freeze)
+General & Admin (G&A)          $6.60M    $6.20M     -$0.40M         -6.1%      Favorable
+Operating Income (EBIT)        $8.10M    $2.40M     -$5.70M        -70.4%      Critical Deficit
+Operating Margin %              16.8%      5.4%   -1140 bps        -67.9%      Severe Deficit
+--------------------------------------------------------------------------------
+
+3. REGIONAL REVENUE DYNAMICS:
+- North America: $28.5M vs Budget $27.9M (+2.2%). Continued enterprise seat expansion.
+- EMEA: $11.2M vs Budget $12.1M (-7.4%). Macro softening in DACH region; EUR exchange devaluation.
+- APAC: $4.4M vs Budget $8.2M (-46.3%). Severe contraction following insolvency of regional master distributor (Cathay Cloud Services).
+
+4. COST & VARIANCE DRIVER NOTES:
+- Unplanned Cloud Infrastructure Overrun: AWS/GCP bills increased by $1.8M due to inefficient AI prototype deployments without architectural auto-scaling limits.
+- R&D Surge (+38.3%): $1.15M above plan due to urgent external contractor engagements for genAI compliance tooling.
+- Sales Freeze (-12.1%): S&M variance resulted from a general headcount freeze instituted in August.
+
+5. IDENTIFIED GAPS & MISSING MANAGEMENT DISCLOSURES:
+- Missing Bad Debt Reserve Disclosure: Cathay Cloud Services owes $1.8M in past-due receivables; report is silent on write-off or credit insurance.
+- Omission of Debt Covenants: Minimum Interest Coverage ratio is 2.5x; Q3 drop may cause technical breach.
+- No Q4 Forward Guidance: Absence of updated FY forecasts or remedial operational restructuring plans.

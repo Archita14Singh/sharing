@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 2 - Lab 1: Enterprise Customer Support AI Agent</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 20px; color: #333; }
+        h1, h2, h3, h4 { color: #005A9E; }
+        h1 { border-bottom: 2px solid #005A9E; padding-bottom: 10px; margin-top: 40px; }
+        h2 { margin-top: 35px; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+        h3 { margin-top: 25px; }
+        pre { background: #f4f4f4; padding: 15px; border-radius: 5px; overflow-x: auto; border: 1px solid #ddd; }
+        code { background: #f4f4f4; padding: 2px 5px; border-radius: 3px; font-family: Consolas, monospace; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #005A9E; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .note { background-color: #e7f3fe; border-left: 6px solid #2196F3; margin-bottom: 15px; padding: 15px; border-radius: 4px; }
+        .tip { background-color: #ddffdd; border-left: 6px solid #4CAF50; margin-bottom: 15px; padding: 15px; border-radius: 4px; }
+        .important { background-color: #fff3cd; border-left: 6px solid #ffc107; margin-bottom: 15px; padding: 15px; border-radius: 4px; }
+        blockquote { margin: 0; }
+    </style>
+</head>
+<body>
+    <h1>Day 2 - Lab 1: Enterprise Customer Support AI Agent</h1>
+
+    <h2>Lab Overview</h2>
+    
+    <h3>Business Scenario</h3>
+    <p>Contoso Electronics is a global electronics retailer that receives hundreds of customer support requests every day.</p>
+    <p>Customers frequently ask about:</p>
+    <ul>
+        <li>Warranty</li>
+        <li>Shipping</li>
+        <li>Refund Policy</li>
+        <li>Payment Methods</li>
+        <li>Business Hours</li>
+    </ul>
+    <p>Support engineers spend a significant amount of time answering repetitive questions. Some customer requests require actual business actions such as:</p>
+    <ul>
+        <li>Refund Requests</li>
+        <li>Escalation</li>
+        <li>Ticket Creation</li>
+    </ul>
+    <p>The organization wants to build an Enterprise AI Customer Support Agent using Microsoft Copilot Studio. The AI Agent should:</p>
+    <ul>
+        <li>Answer questions using enterprise knowledge</li>
+        <li>Collect customer information</li>
+        <li>Trigger business automation</li>
+        <li>Send confirmation emails</li>
+        <li>Generate Ticket IDs</li>
+        <li>Escalate complex issues</li>
+    </ul>
+
+    <h3>Business Objectives</h3>
+    <p>By automating tier-one customer support, Contoso Electronics aims to reduce support ticket volume, provide 24/7 assistance to customers, and allow human agents to focus on complex, high-value problem resolution.</p>
+
+    <h3>Learning Objectives</h3>
+    <p>In this lab, you will learn how to:</p>
+    <ul>
+        <li>Create an AI Agent using natural language generation.</li>
+        <li>Configure Agent Instructions to control AI behavior.</li>
+        <li>Configure Suggested Prompts for better user experience.</li>
+        <li>Implement Knowledge Sources for RAG (Retrieval-Augmented Generation).</li>
+        <li>Create custom Topics with Variables to collect user information.</li>
+        <li>Integrate Power Automate to execute business logic.</li>
+        <li>Return outputs from a Flow back to Copilot Studio.</li>
+        <li>Test and validate the end-to-end enterprise solution.</li>
+    </ul>
+
+    <h2>Lab Architecture</h2>
+    <p>The following architecture outlines the request flow from the customer to the backend services and back to the customer.</p>
+    <pre>
+Customer
+   &#8595;
+Copilot Studio
+   &#8595;
+Instructions
+   &#8595;
+Knowledge
+   &#8595;
+Topics
+   &#8595;
+Power Automate
+   &#8595;
+Outlook
+   &#8595;
+Respond to Agent
+   &#8595;
+Ticket ID
+   &#8595;
+Customer
+    </pre>
+    <p><strong>Component Purposes:</strong></p>
+    <ul>
+        <li><strong>Customer:</strong> The end-user interacting with the AI agent to get support or request a refund.</li>
+        <li><strong>Copilot Studio:</strong> The central orchestrator that processes natural language and manages the conversation flow.</li>
+        <li><strong>Instructions:</strong> The system prompt that dictates the agent's persona, constraints, and behavior.</li>
+        <li><strong>Knowledge:</strong> Enterprise documents used to ground the AI's responses, ensuring accuracy and preventing hallucinations.</li>
+        <li><strong>Topics:</strong> Custom conversational workflows used for specific business processes (e.g., Refund Request, Escalation).</li>
+        <li><strong>Power Automate:</strong> The automation engine that executes backend business logic.</li>
+        <li><strong>Outlook:</strong> The service used to send confirmation emails to the customer.</li>
+        <li><strong>Respond to Agent:</strong> The mechanism that sends data (like a generated Ticket ID) from Power Automate back to Copilot Studio.</li>
+        <li><strong>Ticket ID:</strong> A unique identifier returned to the customer for their records.</li>
+    </ul>
+
+    <hr>
+
+    <h2>Exercise 1: Create AI Agent</h2>
+    <p>Modern Copilot Studio accelerates the development process by allowing you to generate an initial agent structure using natural language. Instead of manually creating every component from scratch, the AI generates the foundation, which we will then refine to meet enterprise standards.</p>
+    
+    <h3>Task 1: Generate the Agent</h3>
+    <ol>
+        <li>Open Microsoft Copilot Studio.</li>
+        <li>Select <strong>Create an agent</strong>.</li>
+        <li>Use the following prompt to generate the agent:</li>
+    </ol>
+    <pre><code>Create an enterprise-grade AI Customer Support Agent for Contoso Electronics.
+
+The primary objective of this agent is to assist customers by answering product-related questions, warranty information, return and refund policies, shipping information, payment methods, delivery timelines, and general support questions.
+
+The agent should always use enterprise knowledge sources before responding. If sufficient information is unavailable, it should politely inform the customer instead of making assumptions.
+
+For refund requests, the agent should collect the customer's name, email address, order number, and issue description before initiating the refund process.
+
+If the customer requests a human representative or reports a critical issue, the agent should escalate the conversation through an automated workflow.
+
+Maintain a professional, friendly, and concise tone throughout the conversation.
+
+Generate suggested prompts, initial instructions, and recommended capabilities suitable for an enterprise support assistant.</code></pre>
+    <p>Copilot Studio will automatically generate the <strong>Agent Name</strong>, <strong>Description</strong>, <strong>Suggested Prompts</strong>, and <strong>Initial Instructions</strong>. The AI-generated content serves as a starting point and must be refined manually for enterprise readiness.</p>
+
+    <hr>
+
+    <h2>Exercise 2: Configure Agent Instructions</h2>
+    <p>Agent Instructions act as the system prompt for the AI. They are critical because they govern how the AI behaves, how it selects topics or tools, and the tone of its responses.</p>
+    
+    <h3>What are Agent Instructions?</h3>
+    <p>Instructions are natural language guidelines that the orchestrator uses to manage the conversation. They influence:</p>
+    <ul>
+        <li><strong>AI Behavior:</strong> What the agent is allowed (and not allowed) to do.</li>
+        <li><strong>Topic Selection:</strong> Helping the AI decide when to trigger a specific conversational workflow.</li>
+        <li><strong>Tool Selection:</strong> Knowing when to call a Power Automate flow or other actions.</li>
+        <li><strong>Response Style:</strong> Maintaining a consistent corporate voice.</li>
+    </ul>
+
+    <h3>Task 1: Update Instructions</h3>
+    <ol>
+        <li>Navigate to the <strong>Overview</strong> page of your agent.</li>
+        <li>Edit the <strong>Instructions</strong> section.</li>
+        <li>Replace the generated instructions with the finalized enterprise instructions provided during the lab.</li>
+    </ol>
+    <div class="note"><strong>NOTE:</strong> **Trainer Note:** Ensure participants understand that instructions are the primary way to constrain and direct the generative AI's behavior within Copilot Studio.</div>
+
+    <hr>
+
+    <h2>Exercise 3: Configure Suggested Prompts</h2>
+    <p>Suggested Prompts appear when the user first opens the chat. They guide the user on what the agent can do and improve the overall user experience by providing one-click interactions.</p>
+    
+    <h3>Task 1: Add Suggested Prompts</h3>
+    <ol>
+        <li>Navigate to the <strong>Overview</strong> page.</li>
+        <li>Locate the <strong>Suggested Prompts</strong> section.</li>
+        <li>Create <strong>only</strong> the following prompts. Do not add any others.</li>
+    </ol>
+    <table>
+        <tr>
+            <th>Title</th>
+            <th>Prompt</th>
+        </tr>
+        <tr>
+            <td>Refund Policy</td>
+            <td>What is your refund policy?</td>
+        </tr>
+        <tr>
+            <td>Product Warranty</td>
+            <td>What is the warranty period for laptops?</td>
+        </tr>
+        <tr>
+            <td>Request Refund</td>
+            <td>I want to request a refund.</td>
+        </tr>
+        <tr>
+            <td>Shipping Information</td>
+            <td>What are your shipping options?</td>
+        </tr>
+        <tr>
+            <td>Contact Support</td>
+            <td>I need to speak with customer support.</td>
+        </tr>
+    </table>
+
+    <hr>
+
+    <h2>Exercise 4: Configure Knowledge Source</h2>
+    <p>Knowledge Sources allow the AI to answer questions dynamically by searching through enterprise documents, rather than relying on manually created FAQ topics.</p>
+    
+    <h3>Knowledge vs. Topics</h3>
+    <ul>
+        <li><strong>Knowledge</strong> is used for informational queries. The AI searches the documents and uses Generative AI to formulate a contextual response.</li>
+        <li><strong>Topics</strong> are used for structured business processes (like collecting data to process a refund).</li>
+    </ul>
+
+    <h3>Task 1: Upload Knowledge</h3>
+    <ol>
+        <li>Navigate to the <strong>Knowledge</strong> section in Copilot Studio.</li>
+        <li>Upload the file: <code>Contoso Customer Support Policy.pdf</code>.</li>
+    </ol>
+    <div class="tip"><strong>TIP:</strong> By using knowledge, the AI searches enterprise documents instead of relying on rigid decision trees, significantly reducing maintenance overhead for FAQs.</div>
+
+    <h3>Task 2: Test Knowledge</h3>
+    <p>In the Test pane, ask the following questions to verify the knowledge is working:</p>
+    <ul>
+        <li>"What is your refund policy?"</li>
+        <li>"Tell me about the warranty."</li>
+        <li>"What are the shipping options?"</li>
+        <li>"What payment methods do you accept?"</li>
+    </ul>
+
+    <hr>
+
+    <h2>Exercise 5: Create Refund Request Topic</h2>
+    <p>For scenarios requiring action or data collection, we use Topics instead of Knowledge.</p>
+    
+    <h3>Task 1: Create the Topic</h3>
+    <ol>
+        <li>Navigate to <strong>Topics</strong> and create a new topic.</li>
+        <li>Name the topic: <strong>Refund Request</strong>.</li>
+        <li>Add the following <strong>Trigger phrases</strong>:
+            <ul>
+                <li>I want a refund</li>
+                <li>Refund request</li>
+                <li>Refund my order</li>
+                <li>Return my product</li>
+                <li>Money back</li>
+                <li>Return request</li>
+            </ul>
+        </li>
+    </ol>
+
+    <h3>Task 2: Add Questions (Variables)</h3>
+    <p>Create questions to collect the following information, saving the responses into the specified variables:</p>
+    <ol>
+        <li><strong>Question:</strong> "What is your name?" &#8594; <strong>Variable:</strong> <code>CustomerName</code></li>
+        <li><strong>Question:</strong> "What is your email address?" &#8594; <strong>Variable:</strong> <code>CustomerEmail</code></li>
+        <li><strong>Question:</strong> "What is your order number?" &#8594; <strong>Variable:</strong> <code>OrderNumber</code></li>
+        <li><strong>Question:</strong> "Please describe the issue." &#8594; <strong>Variable:</strong> <code>IssueDescription</code></li>
+    </ol>
+    <p>Do not create confirmation messages yet. The Topic will continue after we integrate Power Automate.</p>
+
+    <hr>
+
+    <h2>Exercise 6: Create Power Automate Flow</h2>
+    <p>We will create a flow to process the refund request. The flow will contain only four actions.</p>
+    
+    <h3>Task 1: Create the Flow</h3>
+    <ol>
+        <li>In your Topic, add an action to call a flow and select <strong>Create a flow</strong>.</li>
+        <li>Ensure your flow has the following structure:
+            <br>
+            <code>When an Agent calls the Flow &#8595; Compose &#8595; Send Email (V2) &#8595; Respond to Agent</code>
+        </li>
+    </ol>
+
+    <h3>Task 2: Configure the Trigger</h3>
+    <p>In the <strong>When an Agent calls the Flow</strong> trigger, create the following inputs:</p>
+    <ul>
+        <li><code>name</code> (Text)</li>
+        <li><code>email</code> (Text)</li>
+        <li><code>orderno</code> (Text)</li>
+        <li><code>issue</code> (Text)</li>
+    </ul>
+
+    <h3>Task 3: Configure Compose Action</h3>
+    <p>We use a Compose action here because we are simply generating a static string value based on an expression, which is more efficient than initializing and setting variables for single-use data.</p>
+    <ol>
+        <li>Add a <strong>Data Operation - Compose</strong> action.</li>
+        <li>Rename it to: <strong>Generate Ticket ID</strong>.</li>
+        <li>In the Inputs field, enter the following expression:</li>
+    </ol>
+    <pre><code>concat(
+'TKT-',
+formatDateTime(utcNow(),'yyyyMMdd'),
+'-',
+rand(1000,9999)
+)</code></pre>
+
+    <h3>Task 4: Configure Send Email (V2)</h3>
+    <p>A confirmation email improves the customer experience by providing a record of their request.</p>
+    <ol>
+        <li>Add the <strong>Office 365 Outlook - Send an email (V2)</strong> action.</li>
+        <li><strong>To:</strong> Select the <code>email</code> dynamic content from the trigger.</li>
+        <li><strong>Subject:</strong> Enter "Refund Request Received - " and append the output of the <strong>Generate Ticket ID</strong> action.</li>
+        <li><strong>Body:</strong> Write a simple text email confirming the details using the dynamic content from the trigger. Do not use HTML formatting.</li>
+    </ol>
+
+    <h3>Task 5: Configure Respond to Agent</h3>
+    <p>Power Automate generated the Ticket ID. The Respond to Agent action returns it to Copilot Studio.</p>
+    <ol>
+        <li>In the <strong>Respond to Agent</strong> action, add an output.</li>
+        <li><strong>Name:</strong> <code>TicketID</code></li>
+        <li><strong>Type:</strong> Text</li>
+        <li><strong>Value:</strong> Select the output of the <strong>Generate Ticket ID</strong> Compose action.</li>
+    </ol>
+    <div class="important"><strong>IMPORTANT:</strong> If the <code>TicketID</code> is missing inside Copilot Studio later, you must refresh the Action node in the topic after publishing the Flow.</div>
+    <ol start="5">
+        <li>Save and <strong>Publish</strong> the flow.</li>
+    </ol>
+
+    <hr>
+
+    <h2>Exercise 7: Connect Flow to Topic</h2>
+    
+    <h3>Task 1: Map Variables</h3>
+    <ol>
+        <li>Return to your <strong>Refund Request</strong> topic in Copilot Studio.</li>
+        <li>Select the Power Automate flow you just created.</li>
+        <li>Map the topic variables to the flow inputs:
+            <ul>
+                <li><code>CustomerName</code> &#8594; <code>name</code></li>
+                <li><code>CustomerEmail</code> &#8594; <code>email</code></li>
+                <li><code>OrderNumber</code> &#8594; <code>orderno</code></li>
+                <li><code>IssueDescription</code> &#8594; <code>issue</code></li>
+            </ul>
+        </li>
+    </ol>
+
+    <h3>Task 2: Final Confirmation Message</h3>
+    <ol>
+        <li>After the flow action, add a <strong>Message</strong> node.</li>
+        <li>Use the <code>TicketID</code> received from the flow to craft the confirmation message:</li>
+    </ol>
+    <pre><code>Your refund request has been submitted successfully.
+
+Ticket ID: {TicketID}
+
+A confirmation email has been sent to your registered email address.
+
+Our support team will contact you within 24 hours.</code></pre>
+    <ol start="3">
+        <li>Save the topic.</li>
+    </ol>
+
+    <hr>
+
+    <h2>Exercise 8: Create Human Escalation Topic</h2>
+    <p>Reusing business logic (like Power Automate flows) is an enterprise best practice. It centralizes functionality and reduces maintenance.</p>
+    
+    <h3>Task 1: Create the Escalation Topic</h3>
+    <ol>
+        <li>Create a new topic named: <strong>Human Escalation</strong>.</li>
+        <li>Add the following <strong>Trigger phrases</strong>:
+            <ul>
+                <li>Talk to a human</li>
+                <li>Speak to an agent</li>
+                <li>Escalate this issue</li>
+                <li>I need customer support</li>
+                <li>Connect me to support</li>
+            </ul>
+        </li>
+    </ol>
+
+    <h3>Task 2: Collect Details and Call Flow</h3>
+    <ol>
+        <li>Ask questions to collect the <strong>Issue Description</strong> and the user's <strong>Email</strong>.</li>
+        <li>Call the <strong>same</strong> Power Automate flow created in Exercise 6. Do not create another flow.</li>
+        <li>Pass the collected variables (you can pass placeholder data for name and order number if needed).</li>
+        <li>Add a message confirming the escalation using the returned <code>TicketID</code>.</li>
+    </ol>
+
+    <hr>
+
+    <h2>Exercise 9: Testing and Validation</h2>
+    <p>Use the Test pane in Copilot Studio to validate your solution.</p>
+    <ol>
+        <li><strong>Knowledge:</strong> Ask a policy question and ensure it references the uploaded document.</li>
+        <li><strong>Refund Request:</strong> Type "I want a refund" and verify it asks all four questions.</li>
+        <li><strong>Human Escalation:</strong> Type "Talk to a human" and verify the alternative topic triggers.</li>
+        <li><strong>Flow execution & Email:</strong> Check your inbox to confirm the email was received.</li>
+        <li><strong>Ticket ID generation:</strong> Ensure a unique <code>TKT-YYYYMMDD-XXXX</code> ticket ID is displayed in the chat.</li>
+    </ol>
+
+    <hr>
+
+    <h2>Troubleshooting</h2>
+    <ul>
+        <li><strong>Flow not visible in Copilot Studio:</strong> Ensure the flow has been Saved and Published in Power Automate.</li>
+        <li><strong>TicketID missing in Copilot Studio:</strong> Ensure the "Respond to Agent" action in the flow is properly configured to output the variable.</li>
+        <li><strong>Outputs not updating:</strong> The Action node in the topic must be refreshed or re-added after making changes to the Flow.</li>
+        <li><strong>SharePoint unavailable due to licensing:</strong> This lab uses an Outlook-only implementation to bypass SharePoint or Dataverse licensing requirements.</li>
+        <li><strong>Inefficient FAQ management:</strong> Ensure you are using Knowledge sources instead of creating individual Topics for FAQs.</li>
+        <li><strong>Redundant workflows:</strong> Avoid creating multiple Flows for similar tasks; reuse one Flow where possible.</li>
+    </ul>
+
+    <hr>
+
+    <h2>Enterprise Discussion</h2>
+    <p>Consider the following questions regarding enterprise architecture:</p>
+    <ul>
+        <li>Why should FAQs use Knowledge instead of Topics?</li>
+        <li>Why should business processes use Topics?</li>
+        <li>Why was Compose used instead of Variables in the flow?</li>
+        <li>Why should the same Flow be reused across multiple topics?</li>
+        <li>How could this solution later integrate with Dataverse, SharePoint, Microsoft Teams or ServiceNow in production?</li>
+    </ul>
+
+    <hr>
+
+    <h2>Knowledge Check</h2>
+    <ol>
+        <li>What is the primary purpose of Agent Instructions?</li>
+        <li>Why is it better to use Knowledge Sources for informational queries rather than creating Topics?</li>
+        <li>In Power Automate, what action must be used to send data back to Copilot Studio?</li>
+    </ol>
+
+    <hr>
+
+    <h2>Summary</h2>
+    <p>In this lab, you successfully built an Enterprise AI Customer Support Agent. You configured natural language generation, implemented enterprise instructions, added document-based Knowledge for dynamic answers, and constructed structured conversational Topics. Finally, you integrated the agent with Power Automate to execute backend business logic and return generated data to the user.</p>
+
+    <hr>
+
+    <h2>Microsoft Learn References</h2>
+    <ul>
+        <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/nlu-generative-answers">Use generative answers in Copilot Studio</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-create-edit-topics">Create and edit topics</a></li>
+        <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-flow">Use Power Automate flows in Copilot Studio</a></li>
+    </ul>
+</body>
+</html>

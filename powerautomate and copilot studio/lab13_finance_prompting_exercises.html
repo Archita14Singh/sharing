@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 13: AI Prompting in Finance - Hands-On Client Workbook</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 20px; color: #333; }
+        h1, h2, h3, h4 { color: #005A9E; }
+        h1 { border-bottom: 2px solid #005A9E; padding-bottom: 10px; margin-top: 40px; }
+        h2 { margin-top: 35px; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+        h3 { margin-top: 25px; }
+        pre { background: #f4f4f4; padding: 15px; border-radius: 5px; overflow-x: auto; border: 1px solid #ddd; }
+        code { background: #f4f4f4; padding: 2px 5px; border-radius: 3px; font-family: Consolas, monospace; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #005A9E; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .note { background-color: #e7f3fe; border-left: 6px solid #2196F3; margin-bottom: 15px; padding: 15px; border-radius: 4px; }
+        .tip { background-color: #ddffdd; border-left: 6px solid #4CAF50; margin-bottom: 15px; padding: 15px; border-radius: 4px; }
+        .important { background-color: #fff3cd; border-left: 6px solid #ffc107; margin-bottom: 15px; padding: 15px; border-radius: 4px; }
+        blockquote { margin: 0; }
+    </style>
+</head>
+<body>
+    <h1>Lab 13: AI Prompting in Finance – Hands-On Client Workbook</h1>
+    
+    <p>This workbook contains four practical exercises designed to help finance professionals master advanced AI prompting techniques. By following these step-by-step scenarios, you will learn how to guide AI to act as a specialized consultant, auditor, and data scientist.</p>
+
+    <hr>
+
+    <h2>Exercise 1 – Finance Transformation Consultant</h2>
+    
+    <p><strong>Objective:</strong> Learn how to use "Role-Play" and "Discovery" prompting to analyze and modernize an Accounts Payable process using the Microsoft AI ecosystem.</p>
+    <p><strong>Scenario:</strong> Your company processes approximately 20,000 vendor invoices every month. The CFO wants to reduce manual work and improve efficiency using Microsoft AI solutions.</p>
+
+    <h3>Step 1: The Discovery Prompt</h3>
+    <p><em>Copy and paste the following prompt into your AI assistant. Do not give it the business details yet; force it to ask you the right questions.</em></p>
+    <div class="note">
+        <strong>Prompt:</strong> "You are a Senior Finance Transformation Consultant specializing in Microsoft Copilot, Copilot Studio, Power Platform, and ERP modernization. Our organization wants to modernize its Accounts Payable process using AI. Before recommending any solution, ask me any questions you need to better understand our current process. Once you have sufficient information, analyze the process and recommend improvement opportunities."
+    </div>
+
+    <h3>Step 2: Provide the Business Context</h3>
+    <p><em>When the AI asks for details, reply with the following realistic business constraints:</em></p>
+    <div class="note">
+        <strong>Prompt:</strong> "We use SAP S/4HANA. Invoices arrive through email. Around 20,000 invoices are processed monthly. Invoice approval currently requires three levels of approval. Duplicate invoices occasionally occur. Payment delays are common during month-end."
+    </div>
+
+    <h3>Step 3: Evaluate the Output</h3>
+    <p><em>Review the AI's response. Did it successfully:</em></p>
+    <ul>
+        <li>Summarize your current process?</li>
+        <li>Identify the main bottlenecks?</li>
+        <li>Highlight any missing information?</li>
+        <li>Avoid making unsupported assumptions?</li>
+    </ul>
+
+    <h3>Step 4: The Technology Mapping Prompt</h3>
+    <p><em>Now, ask the AI to map specific technologies to your process.</em></p>
+    <div class="note">
+        <strong>Prompt:</strong> "Based on the current process, identify which activities can be automated using: Microsoft 365 Copilot, Microsoft Copilot Studio, Power Automate, AI Builder, and Azure AI Document Intelligence. Explain why each Microsoft product is suitable."
+    </div>
+
+    <h3>Step 5: Process Redesign Prompt</h3>
+    <p><em>Ask the AI to design the future state workflow.</em></p>
+    <div class="note">
+        <strong>Prompt:</strong> "Create a future-state ('To-Be') process. Show the workflow step by step. Highlight where human approval is still required and where AI should assist. Estimate qualitative benefits such as reduced processing time, improved accuracy, and better compliance."
+    </div>
+
+    <div class="tip">
+        <strong>🌟 Advanced Challenge:</strong> "If you were presenting this proposal to the CFO, create a five-slide executive presentation with speaker notes and key recommendations."
+    </div>
+
+    <hr>
+
+    <h2>Exercise 2 – Internal Audit Assistant</h2>
+    
+    <p><strong>Objective:</strong> Use AI to plan a risk-based audit by acting as a Lead Internal Auditor.</p>
+    <p><strong>Scenario:</strong> The organization is preparing for its annual internal audit of the Procure-to-Pay process.</p>
+
+    <h3>Step 1: The Planning Prompt</h3>
+    <p><em>Set the AI's persona and initiate the planning phase.</em></p>
+    <div class="note">
+        <strong>Prompt:</strong> "You are a Lead Internal Auditor with experience in finance, internal controls, and SOX compliance. I need your assistance in planning a risk-based audit for the Procure-to-Pay process. Before preparing the audit plan, ask me for any information that is necessary."
+    </div>
+
+    <h3>Step 2: Provide the Audit Context</h3>
+    <p><em>Feed the AI the specifics of your control environment.</em></p>
+    <div class="note">
+        <strong>Prompt:</strong> "Our ERP is Oracle ERP. Purchase orders are mandatory. Invoices are manually matched. Payments require manager approval. Vendor onboarding is handled by Procurement."
+    </div>
+
+    <h3>Step 3: Evaluate the Output</h3>
+    <p><em>Check if the AI generated:</em></p>
+    <ul>
+        <li>A clear audit scope.</li>
+        <li>Identified risks.</li>
+        <li>Clarifying questions for missing evidence.</li>
+    </ul>
+
+    <h3>Step 4: The Audit Program Prompt</h3>
+    <p><em>Instruct the AI to build the actual audit program.</em></p>
+    <div class="note">
+        <strong>Prompt:</strong> "Prepare a detailed audit program. Include: Audit objectives, Control testing procedures, Evidence required, Sample size recommendations, Possible audit observations, Risk rating, and Recommendations."
+    </div>
+
+    <div class="tip">
+        <strong>🌟 Advanced Challenge:</strong> "Generate an audit working paper template based on this program that can be reused by junior auditors."
+    </div>
+
+    <hr>
+
+    <h2>Exercise 3 – CFO Strategy Session</h2>
+    
+    <p><strong>Objective:</strong> Learn "Multi-Persona" prompting to simulate an Executive Finance Committee discussion and generate a board briefing.</p>
+    <p><strong>Scenario:</strong> The quarterly financial review meeting is tomorrow, and you need to prepare the strategy.</p>
+
+    <h3>Step 1: The Multi-Persona Prompt</h3>
+    <p><em>Create a virtual boardroom to debate financial strategy.</em></p>
+    <div class="note">
+        <strong>Prompt:</strong> "Act as an Executive Finance Committee consisting of: the CFO, FP&A Director, Treasury Head, Internal Auditor, and Risk Manager. Before making recommendations, ask me for the company's financial situation, objectives, and current challenges."
+    </div>
+
+    <h3>Step 2: Provide the Financial Situation</h3>
+    <p><em>Input the quarterly results.</em></p>
+    <div class="note">
+        <strong>Prompt:</strong> "Revenue increased by 6%. Operating expenses increased by 15%. Cash flow has decreased. Inventory levels are high. Management wants to expand internationally."
+    </div>
+
+    <h3>Step 3: Evaluate the Output</h3>
+    <p><em>Did the AI successfully simulate the boardroom?</em></p>
+    <ul>
+        <li>Did each persona offer a different, role-specific viewpoint?</li>
+        <li>Were key risks identified?</li>
+        <li>Did the committee ask for missing data?</li>
+    </ul>
+
+    <h3>Step 4: The Board Briefing Prompt</h3>
+    <p><em>Consolidate the debate into a formal document.</em></p>
+    <div class="note">
+        <strong>Prompt:</strong> "Now prepare an executive board briefing. Include an Executive Summary, Key Risks, Financial Opportunities, Recommended Actions, and a 90-Day Action Plan."
+    </div>
+
+    <div class="tip">
+        <strong>🌟 Advanced Challenge:</strong> "Convert this board briefing into a professional presentation suitable for the Board of Directors."
+    </div>
+
+    <hr>
+
+    <h2>Exercise 4 – No-Code Machine Learning for Finance</h2>
+    
+    <p><strong>Objective:</strong> Learn how to use AI to build predictive models and applications for finance without writing a single line of code.</p>
+    <p><strong>Scenario:</strong> Your finance team has historical loan application data and wants to predict loan defaults.</p>
+
+    <h3>Step 1: The Data Scientist Persona Prompt</h3>
+    <p><em>Instruct the AI to analyze raw data.</em></p>
+    <div class="note">
+        <strong>Prompt:</strong> "You are a Senior Data Scientist and Financial Analytics Consultant. I will upload a structured dataset. Before building any model, examine the dataset and tell me: What business problem it appears to solve, whether it is a classification, regression, clustering, or forecasting problem, which columns should be the target variable, any data quality issues, and what additional information is needed before proceeding."
+    </div>
+
+    <h3>Step 2: Provide the Data</h3>
+    <p><em>Action for Participant:</em> Upload a sample CSV dataset (e.g., historical loan data) and hit enter.</p>
+    <div class="important">
+        <strong>Trainer Note:</strong> If you don't have a dataset, you can tell the AI: <em>"Generate a mock 20-row CSV dataset of historical loan applications to use for this exercise."</em>
+    </div>
+
+    <h3>Step 3: Model Recommendation Prompt</h3>
+    <p><em>Ask the AI to design the machine learning approach.</em></p>
+    <div class="note">
+        <strong>Prompt:</strong> "Proceed with model development. Recommend the most suitable machine learning algorithms for this dataset. Compare them based on their strengths, limitations, and suitability for the business problem. Generate production-ready Python code to train each model and evaluate them using appropriate performance metrics."
+    </div>
+
+    <h3>Step 4: The Application Generation Prompt</h3>
+    <p><em>Ask the AI to build a user interface for your finance team.</em></p>
+    <div class="note">
+        <strong>Prompt:</strong> "Based on the best-performing model, generate a complete Streamlit application that allows business users to: Upload new data, run predictions, view prediction confidence, display feature importance, show evaluation metrics, and export prediction results. Also generate a requirements.txt, folder structure, and a README with setup instructions."
+    </div>
+
+    <div class="tip">
+        <strong>🌟 Advanced Challenge:</strong> "Review the generated solution as if you were conducting a code review. Identify opportunities to improve model performance, data preprocessing, explainability, scalability, security, and production readiness. Then generate an improved version of the solution."
+    </div>
+
+</body>
+</html>

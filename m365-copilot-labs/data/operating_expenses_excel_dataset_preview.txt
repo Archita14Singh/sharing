@@ -1,0 +1,55 @@
+OPERATING EXPENSES EXCEL DATASET (LAB 5) - 51 RECORDS
+================================================================================
+Date       | Department  | Category           | Budget  | Actual  | Status         | Vendor
+--------------------------------------------------------------------------------
+2026-08-01 | Finance     | Software           | $6000   | $6000   | Paid           | NetSuite Oracle
+2026-08-02 | Finance     | Office Supplies    | $1200   | $1150   | Paid           | Apex Office Supplies
+2026-08-03 | Finance     | Professional Services | $12000  | $11800  | Paid           | Ernst & Young Advisory
+2026-08-05 | HR          | Training           | $5000   | $5000   | Paid           | LinkedIn Learning
+2026-08-06 | HR          | Office Supplies    | $1400   | $1380   | Paid           | Staples Advantage
+2026-08-07 | HR          | Consulting         | $7000   | $7200   | Paid           | Korn Ferry International
+2026-08-08 | IT          | Software           | $15000  | $14900  | Paid           | Datacore Systems Inc
+2026-08-09 | IT          | Hardware           | $8000   | $7850   | Paid           | Harbor IT Hardware
+2026-08-11 | IT          | Consulting         | $10000  | $10500  | Paid           | Accenture Tech Advisory
+2026-08-12 | Operations  | Facilities         | $4500   | $4400   | Paid           | Crestview Facilities Mgmt
+2026-08-13 | Operations  | Consulting         | $6500   | $16500  | Paid           | Silverline Management Consulting
+2026-08-14 | Sales       | Travel             | $2800   | $2800   | Paid           | Delta Air Lines
+2026-08-14 | Sales       | Travel             | $2800   | $2800   | Paid           | Delta Air Lines
+2026-08-15 | Sales       | Software           | $4000   | $4000   | Paid           | Salesforce.com
+2026-08-16 | Sales       | Meals              | $1200   | $2450   | Paid           | Bistro Moderne NYC
+2026-08-18 | Finance     | Travel             | $2200   | $2100   | Paid           | United Airlines
+2026-08-19 | Finance     | Professional Services | $8500   | $8500   | Paid           | Pinnacle Legal Partners
+2026-08-20 | HR          | Travel             | $2400   | $2350   | Paid           | American Airlines
+2026-08-22 | IT          | Software           | $12000  | $28500  | Under Review   | Amazon Web Services
+2026-08-23 | IT          | Telecommunications | $3200   | $3100   | Paid           | Skyline Telecom Network
+2026-08-25 | Operations  | Freight            | $4200   | $4100   | Paid           | Summit Logistics LLC
+2026-08-26 | Operations  | Consulting         | $7000   | $18000  | Under Review   | Silverline Management Consulting
+2026-08-27 | Sales       | Travel             | $3100   | $3050   | Paid           | Marriott Marquis NY
+2026-08-28 | Sales       | Advertising        | $9000   | $8900   | Paid           | Google Ads Global
+2026-08-30 | Finance     | Software           | $4500   | $4500   | Paid           | Bloomberg Finance L.P.
+2026-09-01 | Finance     | Software           | $6000   | $6000   | Paid           | NetSuite Oracle
+2026-09-02 | IT          | Software           | $5000   | $34500  | Pending Approval | CloudMatrix Solutions
+2026-09-03 | Finance     | Office Supplies    | $1100   | $1080   | Paid           | Apex Office Supplies
+2026-09-04 | HR          | Training           | $6000   | $1200   | Paid           | ExecDevelopment Corp
+2026-09-05 | HR          | Office Supplies    | $1200   | $6400   | Paid           | Amazon Business
+2026-09-06 | IT          | Hardware           | $7500   | $7400   | Paid           | Harbor IT Hardware
+2026-09-08 | IT          | Consulting         | $10000  | $10200  | Paid           | Accenture Tech Advisory
+2026-09-09 | Operations  | Facilities         | $8500   | $16200  | Disputed       | Crestview Facilities Mgmt
+2026-09-10 | Operations  | Maintenance        | $3200   | $3100   | Paid           | Vanguard Industrial Gases
+2026-09-12 | Operations  | Consulting         | $6500   | $17200  | Paid           | Silverline Management Consulting
+2026-09-14 | Sales       | Travel             | $3200   | $3150   | Paid           | Delta Air Lines
+2026-09-15 | Sales       | Software           | $4000   | $4000   | Paid           | Salesforce.com
+2026-09-16 | Sales       | Client Entertainment | $1500   | $4800   | Pending Approval | Le Bernardin NYC
+2026-09-18 | Operations  | Consulting         | $12000  | $24500  | Pending Approval | Apex Strategy Group
+2026-09-19 | Operations  | Consulting         | $12000  | $24500  | Pending Approval | Apex Strategy Group
+2026-09-20 | Finance     | Travel             | $2100   | $2050   | Paid           | United Airlines
+2026-09-21 | Finance     | Professional Services | $11500  | $11500  | Paid           | Ernst & Young Advisory
+2026-09-22 | HR          | Recruitment        | $8000   | $8000   | Paid           | Spencer Stuart Executive
+2026-09-23 | HR          | Office Supplies    | $1000   | $5800   | Paid           | Amazon Business
+2026-09-24 | IT          | Software           | $14000  | $14000  | Paid           | Microsoft 365 Copilot
+2026-09-25 | IT          | Security Services  | $9000   | $21500  | Paid           | CyberShield Security LLC
+2026-09-26 | Operations  | Freight            | $4500   | $4400   | Paid           | Summit Logistics LLC
+2026-09-27 | Operations  | Waste Disposal     | $2100   | $2050   | Paid           | EcoClean Solutions
+2026-09-28 | Sales       | Travel             | $2900   | $2900   | Paid           | American Airlines
+2026-09-29 | Sales       | Conferences        | $6000   | $5800   | Paid           | Global Tech Summit Vegas
+2026-09-30 | Finance     | Audit Fees         | $15000  | $15000  | Paid           | PwC External Audit

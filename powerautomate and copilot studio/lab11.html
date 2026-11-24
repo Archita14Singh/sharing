@@ -1,0 +1,2202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 11: Comprehensive AI Automation Workflows</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 20px; color: #333; }
+        h1, h2, h3, h4 { color: #005A9E; }
+        h1 { border-bottom: 2px solid #005A9E; padding-bottom: 10px; margin-top: 40px; }
+        h2 { margin-top: 35px; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+        h3 { margin-top: 25px; }
+        pre { background: #f4f4f4; padding: 15px; border-radius: 5px; overflow-x: auto; border: 1px solid #ddd; }
+        code { background: #f4f4f4; padding: 2px 5px; border-radius: 3px; font-family: Consolas, monospace; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #005A9E; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .note { background-color: #e7f3fe; border-left: 6px solid #2196F3; margin-bottom: 15px; padding: 15px; border-radius: 4px; }
+        .tip { background-color: #ddffdd; border-left: 6px solid #4CAF50; margin-bottom: 15px; padding: 15px; border-radius: 4px; }
+        .important { background-color: #fff3cd; border-left: 6px solid #ffc107; margin-bottom: 15px; padding: 15px; border-radius: 4px; }
+        blockquote { margin: 0; }
+    </style>
+</head>
+<body>
+    <h1>Lab 11: Comprehensive AI Automation Workflows</h1>
+
+    <h2>Lab 1: AI-Powered Meeting Summarization using Azure OpenAI & Power Automate</h2>
+    
+    <h3>Lab Overview</h3>
+    
+    <h4>Business Scenario</h4>
+    <p>Contoso Ltd. is a multinational consulting organization that manages multiple client engagements simultaneously. Project teams conduct several meetings every day to discuss project progress, risks, technical challenges, and customer requirements. After each meeting, the meeting organizer shares the Minutes of Meeting (MoM) with all stakeholders through Microsoft Outlook.</p>
+    <p>As the organization continues to grow, project managers spend a significant amount of time reading lengthy meeting minutes, identifying key decisions, preparing summaries, and communicating action items to project teams through Microsoft Teams. This manual process delays decision-making and increases the possibility of missing important information.</p>
+    <p>To improve operational efficiency and collaboration, Contoso wants to implement an AI-powered automation solution using Azure OpenAI and Microsoft Power Automate. Whenever a meeting minutes email is received in Outlook, an automated workflow should:</p>
+    <ul>
+        <li>Detect meeting-related emails.</li>
+        <li>Generate a concise meeting summary using Azure OpenAI.</li>
+        <li>Extract key decisions, action items, risks, and next steps.</li>
+        <li>Publish the AI-generated summary to a Microsoft Teams channel.</li>
+    </ul>
+    <p>This solution demonstrates a common enterprise AI integration pattern where business events trigger AI-powered workflows to automate routine tasks and improve collaboration.</p>
+
+    <h4>Solution Architecture</h4>
+    <pre><code>                   Meeting Minutes Email
+                             │
+                             ▼
+              Outlook (When a new email arrives)
+                             │
+                             ▼
+                    Subject Validation
+               (Meeting / Minutes / MoM)
+                             │
+                             ▼
+                  Convert HTML to Plain Text
+                             │
+                             ▼
+               Azure OpenAI (HTTP REST API)
+                             │
+                             ▼
+              AI Generated Meeting Summary
+                             │
+                             ▼
+                    Compose AI Response
+                             │
+                             ▼
+              Microsoft Teams Channel Post</code></pre>
+
+    <h4>Estimated Duration</h4>
+    <p>60–75 Minutes</p>
+
+    <h4>Prerequisites</h4>
+    <p>Before starting this lab, ensure the following resources are available.</p>
+    <table>
+        <tr>
+            <th>Resource</th>
+            <th>Requirement</th>
+        </tr>
+        <tr>
+            <td>Azure Subscription</td>
+            <td>Required</td>
+        </tr>
+        <tr>
+            <td>Azure OpenAI Service Access</td>
+            <td>Required</td>
+        </tr>
+        <tr>
+            <td>Azure OpenAI Model Deployment</td>
+            <td>Required</td>
+        </tr>
+        <tr>
+            <td>Azure OpenAI API Key</td>
+            <td>Required</td>
+        </tr>
+        <tr>
+            <td>Azure OpenAI Endpoint</td>
+            <td>Required</td>
+        </tr>
+        <tr>
+            <td>Microsoft 365 Account</td>
+            <td>Required</td>
+        </tr>
+        <tr>
+            <td>Power Automate License</td>
+            <td>Required</td>
+        </tr>
+        <tr>
+            <td>Microsoft Teams</td>
+            <td>Required</td>
+        </tr>
+        <tr>
+            <td>Outlook Mailbox</td>
+            <td>Required</td>
+        </tr>
+    </table>
+    <div class="note"><strong>Note:</strong> Azure OpenAI requires approved access. Ensure your Azure subscription has permission to create Azure OpenAI resources.</div>
+
+    <h3>Exercise 1 – Create an Azure OpenAI Resource</h3>
+    <p>If you already have an Azure OpenAI resource and model deployment available, you may skip to Exercise 2.</p>
+
+    <h4>Step 1.1 – Sign in to the Azure Portal</h4>
+    <ol>
+        <li>Open your preferred web browser.</li>
+        <li>Navigate to <code>https://portal.azure.com</code>.</li>
+        <li>Sign in using your Azure account.</li>
+        <li>Wait until the Azure portal home page loads successfully.</li>
+    </ol>
+
+    <h4>Step 1.2 – Create a Resource Group (Optional)</h4>
+    <p>If you already have a Resource Group, you may reuse it.</p>
+    <ol>
+        <li>In the Azure portal, select <strong>Resource groups</strong> from the left navigation pane.</li>
+        <li>Select <strong>+ Create</strong>.</li>
+    </ol>
+    <p>Configure the Resource Group using the following values.</p>
+    <table>
+        <tr>
+            <th>Property</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Subscription</td>
+            <td>Your Azure Subscription</td>
+        </tr>
+        <tr>
+            <td>Resource Group</td>
+            <td>AI-Enterprise-Labs-RG</td>
+        </tr>
+        <tr>
+            <td>Region</td>
+            <td>East US (or a supported Azure OpenAI region)</td>
+        </tr>
+    </table>
+    <ol>
+        <li>Select <strong>Review + Create</strong>.</li>
+        <li>After validation completes, select <strong>Create</strong>.</li>
+        <li>Wait until the deployment is completed successfully.</li>
+    </ol>
+
+    <h4>Step 1.3 – Create an Azure OpenAI Resource</h4>
+    <ol>
+        <li>In the Azure portal search bar, type <strong>Azure OpenAI</strong>.</li>
+        <li>Select <strong>Azure OpenAI</strong> from the search results.</li>
+        <li>Select <strong>+ Create</strong>.</li>
+    </ol>
+    <p>The <em>Create Azure OpenAI</em> page opens.</p>
+    <p>Configure the resource using the following settings.</p>
+    <table>
+        <tr>
+            <th>Property</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Subscription</td>
+            <td>Your Azure Subscription</td>
+        </tr>
+        <tr>
+            <td>Resource Group</td>
+            <td>AI-Enterprise-Labs-RG</td>
+        </tr>
+        <tr>
+            <td>Region</td>
+            <td>A supported Azure OpenAI region (for example, East US or Sweden Central)</td>
+        </tr>
+        <tr>
+            <td>Name</td>
+            <td>aoai-meeting-lab</td>
+        </tr>
+        <tr>
+            <td>Pricing Tier</td>
+            <td>Standard</td>
+        </tr>
+    </table>
+    <div class="important"><strong>Important:</strong> The region must support Azure OpenAI. If your preferred region is unavailable, choose another supported region available for your subscription.</div>
+    <ol>
+        <li>Select <strong>Next</strong> through the remaining tabs, leaving the default settings unless your organization requires different configurations.</li>
+        <li>Select <strong>Review + Create</strong>.</li>
+        <li>After validation completes successfully, select <strong>Create</strong>.</li>
+    </ol>
+    <p>Provisioning typically takes a few minutes. Wait until the deployment status changes to Succeeded before proceeding.</p>
+
+    <h4>Step 1.4 – Open the Azure OpenAI Resource</h4>
+    <p>Once deployment is complete:</p>
+    <ol>
+        <li>Select <strong>Go to Resource</strong>.</li>
+        <li>Review the <strong>Overview</strong> page.</li>
+        <li>Verify that the resource status is Running.</li>
+        <li>Familiarize yourself with the navigation menu, including:
+            <ul>
+                <li>Overview</li>
+                <li>Activity Log</li>
+                <li>Keys and Endpoint</li>
+                <li>Networking</li>
+                <li>Identity</li>
+            </ul>
+        </li>
+    </ol>
+    <p>You will use the <em>Keys and Endpoint</em> section later in this lab.</p>
+
+    <h3>Exercise 2 – Deploy a GPT Model</h3>
+    <p>After creating the Azure OpenAI resource, you must deploy a language model before it can process prompts.</p>
+
+    <h4>Step 2.1 – Open Azure AI Foundry</h4>
+    <ol>
+        <li>From the Azure OpenAI resource, select <strong>Go to Azure AI Foundry</strong> (or Azure AI Studio, depending on your tenant experience).</li>
+        <li>Wait for the project to load.</li>
+    </ol>
+
+    <h4>Step 2.2 – Navigate to Deployments</h4>
+    <p>In the left navigation pane:</p>
+    <ol>
+        <li>Select <strong>Deployments</strong>.</li>
+        <li>Select <strong>+ Create deployment</strong>.</li>
+    </ol>
+
+    <h4>Step 2.3 – Configure the Deployment</h4>
+    <p>Configure the deployment using the following values.</p>
+    <table>
+        <tr>
+            <th>Property</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Model</td>
+            <td>GPT-5.1 (or the model available in your environment)</td>
+        </tr>
+        <tr>
+            <td>Deployment Name</td>
+            <td>meeting-summary-gpt</td>
+        </tr>
+        <tr>
+            <td>Deployment Type</td>
+            <td>Standard</td>
+        </tr>
+    </table>
+    <div class="note"><strong>Note:</strong> The deployment name is important because it is referenced in API requests. Record the deployment name for use later in the lab.</div>
+    <p>Select <strong>Deploy</strong>.</p>
+    <p>The deployment process may take several minutes.</p>
+
+    <h4>Step 2.4 – Verify the Deployment</h4>
+    <p>After deployment completes:</p>
+    <ol>
+        <li>Return to the <strong>Deployments</strong> page.</li>
+        <li>Confirm that the deployment status is Succeeded.</li>
+        <li>Verify that the deployment name is listed as meeting-summary-gpt (or the name you selected).</li>
+    </ol>
+    <p>Do not continue until the deployment has completed successfully.</p>
+
+    <h3>Exercise 3 – Retrieve the Azure OpenAI Endpoint and API Key</h3>
+    <p>The Power Automate HTTP action requires an endpoint URL and an API key to authenticate with Azure OpenAI.</p>
+
+    <h4>Step 3.1 – Open Keys and Endpoint</h4>
+    <ol>
+        <li>Return to the Azure OpenAI resource in the Azure portal.</li>
+        <li>In the left navigation pane, select <strong>Keys and Endpoint</strong>.</li>
+    </ol>
+    <p>The page displays:</p>
+    <ul>
+        <li>Endpoint URL</li>
+        <li>Key 1</li>
+        <li>Key 2</li>
+    </ul>
+
+    <h4>Step 3.2 – Copy the Required Values</h4>
+    <p>Record the following information for use later in the lab.</p>
+    <table>
+        <tr>
+            <th>Property</th>
+            <th>Example</th>
+        </tr>
+        <tr>
+            <td>Endpoint</td>
+            <td><code>https://aoai-meeting-lab.openai.azure.com/</code></td>
+        </tr>
+        <tr>
+            <td>API Key</td>
+            <td>Key 1</td>
+        </tr>
+        <tr>
+            <td>Deployment Name</td>
+            <td>meeting-summary-gpt</td>
+        </tr>
+    </table>
+    <div class="important"><strong>Security Note:</strong> Treat API keys as confidential. In production environments, store secrets securely using Azure Key Vault or environment variables instead of embedding them directly in workflows.</div>
+
+    <h4>Step 3.3 – Verify Connectivity</h4>
+    <p>To verify that your Azure OpenAI resource is ready:</p>
+    <ul>
+        <li>Confirm that the resource status is Running.</li>
+        <li>Confirm that the deployment status is Succeeded.</li>
+        <li>Ensure you have copied:
+            <ul>
+                <li>Endpoint</li>
+                <li>API Key</li>
+                <li>Deployment Name</li>
+            </ul>
+        </li>
+    </ul>
+    <p>These values will be used in the HTTP action configured in the next part of the lab.</p>
+
+    <hr>
+
+    <h2>Lab 1 – Part 2</h2>
+    
+    <h3>Exercise 4 – Create the Automated Cloud Flow</h3>
+    <p>In this exercise, you will create an automated cloud flow that monitors the Outlook inbox for new meeting-related emails.</p>
+
+    <h4>Step 4.1 – Open Microsoft Power Automate</h4>
+    <ol>
+        <li>Open your web browser.</li>
+        <li>Navigate to <code>https://make.powerautomate.com</code>.</li>
+        <li>Sign in using the same Microsoft 365 account associated with your Outlook mailbox.</li>
+        <li>Wait until the Power Automate home page loads.</li>
+    </ol>
+
+    <h4>Step 4.2 – Create a New Automated Cloud Flow</h4>
+    <ol>
+        <li>From the left navigation pane, select <strong>Create</strong>.</li>
+        <li>Under Start from blank, select <strong>Automated cloud flow</strong>.</li>
+    </ol>
+    <p>The <em>Build an automated cloud flow</em> dialog box appears.</p>
+    <p>Configure the flow using the following values:</p>
+    <table>
+        <tr>
+            <th>Property</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Flow Name</td>
+            <td>AI-Powered Meeting Summarization</td>
+        </tr>
+        <tr>
+            <td>Choose your flow's trigger</td>
+            <td>When a new email arrives (V3)</td>
+        </tr>
+    </table>
+    <p>Search for: <strong>When a new email arrives (V3)</strong></p>
+    <p>Connector: <strong>Office 365 Outlook</strong></p>
+    <p>Select <strong>Create</strong>.</p>
+    <p>The Power Automate designer opens with the Outlook trigger added automatically.</p>
+
+    <h3>Exercise 5 – Configure the Outlook Trigger</h3>
+    <p>The Outlook trigger monitors the Inbox and starts the flow whenever a new email is received.</p>
+
+    <h4>Step 5.1 – Configure Trigger Properties</h4>
+    <p>Configure the trigger using the following values.</p>
+    <table>
+        <tr>
+            <th>Property</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Folder</td>
+            <td>Inbox</td>
+        </tr>
+        <tr>
+            <td>Include Attachments</td>
+            <td>No</td>
+        </tr>
+        <tr>
+            <td>Only with Attachments</td>
+            <td>No</td>
+        </tr>
+        <tr>
+            <td>Importance</td>
+            <td>Any</td>
+        </tr>
+    </table>
+    <p>Leave all remaining settings with their default values.</p>
+    <p>Select <strong>Save</strong>.</p>
+
+    <h4>Step 5.2 – Verify the Trigger</h4>
+    <p>Review the trigger configuration and confirm:</p>
+    <ul>
+        <li>The connector is Office 365 Outlook.</li>
+        <li>The trigger name is When a new email arrives (V3).</li>
+        <li>The monitored folder is Inbox.</li>
+    </ul>
+
+    <h3>Exercise 6 – Filter Meeting Emails</h3>
+    <p>Not every email received should be processed by Azure OpenAI. In this exercise, you'll configure a condition so that only meeting-related emails continue through the workflow.</p>
+
+    <h4>Step 6.1 – Add a Condition Action</h4>
+    <ol>
+        <li>Select <strong>+ New Step</strong>.</li>
+        <li>Search for <strong>Condition</strong>.</li>
+        <li>Select the <strong>Condition</strong> control action.</li>
+    </ol>
+
+    <h4>Step 6.2 – Configure the Condition</h4>
+    <p>Configure the first condition.</p>
+    <table>
+        <tr>
+            <th>Left Value</th>
+            <th>Operator</th>
+            <th>Right Value</th>
+        </tr>
+        <tr>
+            <td>Subject (Dynamic Content)</td>
+            <td>contains</td>
+            <td>Meeting</td>
+        </tr>
+    </table>
+    <p>Select <strong>+ Add Row</strong>.</p>
+    <p>Configure the second condition.</p>
+    <table>
+        <tr>
+            <th>Left Value</th>
+            <th>Operator</th>
+            <th>Right Value</th>
+        </tr>
+        <tr>
+            <td>Subject (Dynamic Content)</td>
+            <td>contains</td>
+            <td>MoM</td>
+        </tr>
+    </table>
+    <p>Change the condition grouping to <strong>OR</strong>.</p>
+    <p>This ensures that emails containing either Meeting or MoM in the subject proceed to the next step.</p>
+    <p>The flow now has two branches:</p>
+    <ul>
+        <li><strong>If Yes</strong> – Continue with AI processing.</li>
+        <li><strong>If No</strong> – End the flow.</li>
+    </ul>
+    <p>No additional actions are required in the If No branch.</p>
+
+    <h3>Exercise 7 – Convert the Email Body from HTML to Plain Text</h3>
+    <p>Most Outlook emails are formatted as HTML. Before sending the content to Azure OpenAI, convert it to plain text to improve prompt quality.</p>
+
+    <h4>Step 7.1 – Add the HTML to Text Action</h4>
+    <p>Within the <strong>If Yes</strong> branch:</p>
+    <ol>
+        <li>Select <strong>Add an action</strong>.</li>
+        <li>Search for <strong>HTML to text</strong>.</li>
+        <li>Select <strong>HTML to text</strong> from the Content Conversion connector.</li>
+    </ol>
+
+    <h4>Step 7.2 – Configure the Action</h4>
+    <p>Configure the action using the following value.</p>
+    <table>
+        <tr>
+            <th>Property</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Content</td>
+            <td>Body (Dynamic Content from Outlook Trigger)</td>
+        </tr>
+    </table>
+    <p>The action removes HTML tags and returns readable text suitable for AI processing.</p>
+    <p>Select <strong>Save</strong>.</p>
+
+    <h3>Exercise 8 – Configure the Azure OpenAI HTTP Action</h3>
+    <p>In this exercise, you will call the Azure OpenAI Responses API using the HTTP action.</p>
+    <div class="note"><strong>Note:</strong> The HTTP action is a Premium connector in Power Automate.</div>
+
+    <h4>Step 8.1 – Add the HTTP Action</h4>
+    <ol>
+        <li>Select <strong>Add an action</strong>.</li>
+        <li>Search for <strong>HTTP</strong>.</li>
+        <li>Select the <strong>HTTP</strong> action (Premium).</li>
+    </ol>
+
+    <h4>Step 8.2 – Configure the Request</h4>
+    <p>Configure the request as follows.</p>
+    <ul>
+        <li><strong>Method:</strong> POST</li>
+        <li><strong>URI:</strong> <code>https://&lt;your-resource-name&gt;.openai.azure.com/openai/responses?api-version=2025-04-01-preview</code></li>
+    </ul>
+    <p>Example:</p>
+    <pre><code>https://aoai-meeting-lab.openai.azure.com/openai/responses?api-version=2025-04-01-preview</code></pre>
+    <p>Replace <code>&lt;your-resource-name&gt;</code> with the endpoint copied in Exercise 3.</p>
+
+    <h4>Step 8.3 – Configure the Headers</h4>
+    <p>Add the following headers.</p>
+    <table>
+        <tr>
+            <th>Header</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Content-Type</td>
+            <td>application/json</td>
+        </tr>
+        <tr>
+            <td>api-key</td>
+            <td>Your Azure OpenAI API Key</td>
+        </tr>
+    </table>
+    <p>Verify there are no extra spaces before or after the API key.</p>
+
+    <h3>Exercise 9 – Configure the Request Body</h3>
+    <p>The request body defines the prompt that Azure OpenAI will process.</p>
+    <p>Copy and paste the following JSON into the Body field of the HTTP action.</p>
+    <pre><code>{
+  "model": "meeting-summary-gpt",
+  "input": "You are an Enterprise AI Meeting Assistant.\n\nAnalyze the meeting minutes below and generate a professional summary using the following sections:\n\n1. Executive Summary\n2. Key Decisions\n3. Action Items (include owners if mentioned)\n4. Risks or Blockers\n5. Next Steps\n\nRules:\n- Use concise bullet points.\n- Do not invent information.\n- If a section has no information, write 'Not specified'.\n- Return only the formatted summary.\n\nMeeting Minutes:\n\n@{body('Html_to_text')}"
+}</code></pre>
+    <div class="important"><strong>Important:</strong> Ensure the model value matches your Azure OpenAI deployment name, not just the underlying model name.</div>
+
+    <h4>Step 9.1 – Save the Flow</h4>
+    <p>Select <strong>Save</strong>.</p>
+    <p>Power Automate validates the HTTP configuration.</p>
+    <p>If validation succeeds, proceed to the next exercise.</p>
+
+    <h3>Exercise 10 – Verify the HTTP Action</h3>
+    <p>Before continuing, review the HTTP action configuration.</p>
+    <table>
+        <tr>
+            <th>Property</th>
+            <th>Expected Value</th>
+        </tr>
+        <tr>
+            <td>Method</td>
+            <td>POST</td>
+        </tr>
+        <tr>
+            <td>URI</td>
+            <td>Azure OpenAI Responses API Endpoint</td>
+        </tr>
+        <tr>
+            <td>Authentication</td>
+            <td>API Key</td>
+        </tr>
+        <tr>
+            <td>Content-Type</td>
+            <td>application/json</td>
+        </tr>
+        <tr>
+            <td>Request Body</td>
+            <td>Valid JSON</td>
+        </tr>
+        <tr>
+            <td>Model</td>
+            <td>Azure OpenAI Deployment Name</td>
+        </tr>
+    </table>
+    <p>Check that:</p>
+    <ul>
+        <li>The endpoint URL is correct.</li>
+        <li>The API key is valid.</li>
+        <li>The deployment name matches the deployed model.</li>
+        <li>The JSON body contains no syntax errors.</li>
+    </ul>
+    <p>Correct any issues before proceeding.</p>
+
+    <h3>Exercise 11 – Extract the AI Response</h3>
+    <p>The HTTP action returns a JSON response. Use a Compose action to extract the generated summary.</p>
+
+    <h4>Step 11.1 – Add a Compose Action</h4>
+    <ol>
+        <li>Select <strong>Add an action</strong>.</li>
+        <li>Search for <strong>Compose</strong>.</li>
+        <li>Select <strong>Compose</strong> from the Data Operations connector.</li>
+    </ol>
+
+    <h4>Step 11.2 – Configure the Compose Action</h4>
+    <p>In the Inputs field:</p>
+    <ol>
+        <li>Select the <strong>Expression</strong> tab.</li>
+        <li>Enter the appropriate expression based on your API response.</li>
+    </ol>
+    <p>For environments where the Responses API returns output_text:</p>
+    <pre><code>body('HTTP')?['output_text']</code></pre>
+    <p>If your tenant returns the nested output/content/text structure instead, use the corresponding expression after verifying the response from a test run.</p>
+    <p>Select <strong>OK</strong>.</p>
+    <p>Save the flow.</p>
+
+    <h3>Verify the Flow</h3>
+    <p>At this point, your flow should include the following actions:</p>
+    <pre><code>When a new email arrives (V3)
+            │
+            ▼
+        Condition
+     (Meeting / MoM)
+            │
+      ┌─────┴─────┐
+      │           │
+    If Yes      If No
+      │
+      ▼
+ HTML to text
+      │
+      ▼
+     HTTP
+      │
+      ▼
+   Compose</code></pre>
+
+    <hr>
+
+    <h2>Lab 1 – Part 3</h2>
+
+    <h3>Exercise 12 – Post the AI Summary to Microsoft Teams</h3>
+    <p>After Azure OpenAI generates the meeting summary, the final step is to automatically publish it to a Microsoft Teams channel so that project stakeholders can review the meeting outcomes without manually reading the email.</p>
+
+    <h4>Step 12.1 – Add the Microsoft Teams Action</h4>
+    <ol>
+        <li>In the <strong>If Yes</strong> branch, below the Compose action, select <strong>+ Add an action</strong>.</li>
+        <li>In the search box, type <strong>Microsoft Teams</strong>.</li>
+        <li>From the available actions, select: <strong>Post message in a chat or channel (V3)</strong></li>
+    </ol>
+    <div class="note"><strong>Note:</strong> Depending on your Microsoft 365 tenant, the action name may appear as Post message in a chat or channel. The configuration remains the same.</div>
+
+    <h4>Step 12.2 – Configure the Teams Action</h4>
+    <p>Configure the action using the following values.</p>
+    <table>
+        <tr>
+            <th>Property</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Post As</td>
+            <td>Flow bot</td>
+        </tr>
+        <tr>
+            <td>Post In</td>
+            <td>Channel</td>
+        </tr>
+        <tr>
+            <td>Team</td>
+            <td>Select your Microsoft Team</td>
+        </tr>
+        <tr>
+            <td>Channel</td>
+            <td>General (or your preferred channel)</td>
+        </tr>
+    </table>
+
+    <h4>Step 12.3 – Configure the Message</h4>
+    <p>In the Message field, enter the following content.</p>
+    <pre><code>🤖 AI Meeting Summary
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+📧 Subject:
+@{triggerOutputs()?['body/subject']}
+
+📅 Received:
+@{triggerOutputs()?['body/dateTimeReceived']}
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+@{outputs('Compose')}
+
+━━━━━━━━━━━━━━━━━━━━━━
+
+Generated automatically using Azure OpenAI & Power Automate</code></pre>
+    <p>Note: Use Dynamic Content for the Subject and Received fields. Insert the output from the Compose action for the AI-generated summary.</p>
+    <p>Select <strong>Save</strong>.</p>
+
+    <h3>Exercise 13 – Save and Validate the Flow</h3>
+    <p>Before testing, verify that the flow has been saved successfully.</p>
+
+    <h4>Step 13.1 – Save the Flow</h4>
+    <ol>
+        <li>Select <strong>Save</strong> from the upper-right corner of the Power Automate designer.</li>
+        <li>Wait until the message <em>Your flow is ready to go</em> appears.</li>
+    </ol>
+    <p>If any validation errors are displayed, resolve them before continuing.</p>
+
+    <h4>Step 13.2 – Review the Flow</h4>
+    <p>Confirm that the flow contains the following actions in sequence:</p>
+    <pre><code>When a new email arrives (V3)
+        │
+        ▼
+Condition (Meeting / MoM)
+        │
+   ┌────┴────┐
+   │         │
+ If Yes    If No
+   │
+   ▼
+HTML to Text
+   │
+   ▼
+HTTP (Azure OpenAI)
+   │
+   ▼
+Compose
+   │
+   ▼
+Post message in Microsoft Teams</code></pre>
+
+    <h3>Exercise 14 – Test the Flow</h3>
+    <p>In this exercise, you will test the complete automation by sending a sample meeting minutes email.</p>
+
+    <h4>Step 14.1 – Start Testing</h4>
+    <ol>
+        <li>Select <strong>Test</strong> from the upper-right corner.</li>
+        <li>Choose <strong>Manually</strong>.</li>
+        <li>Select <strong>Save & Test</strong>.</li>
+        <li>Leave the flow waiting for a trigger.</li>
+    </ol>
+
+    <h4>Step 14.2 – Send a Test Email</h4>
+    <p>Using Outlook, send an email to the mailbox associated with your flow. Use the following details.</p>
+    <p><strong>Subject:</strong> Minutes of Meeting - AI Automation Project</p>
+    <p><strong>Body:</strong></p>
+    <pre><code>Project: AI Automation Initiative
+
+Date: 10 July 2026
+
+Attendees
+Raj Sharma
+Priya Patel
+Amit Singh
+Neha Gupta
+
+Discussion
+The team reviewed the current progress of the AI-powered document automation solution.
+The Azure OpenAI integration has been completed successfully.
+Power Automate flow development is approximately 90% complete.
+The SharePoint integration is planned for the next sprint.
+The team discussed improving prompt engineering to generate more structured meeting summaries.
+
+Key Decisions
+Deploy the solution in the development environment this week.
+Begin User Acceptance Testing next Monday.
+
+Action Items
+Raj will complete API testing.
+Priya will prepare the deployment documentation.
+Amit will configure Microsoft Teams notifications.
+Neha will validate prompt responses.
+
+Risks
+The Azure OpenAI quota may need to be increased before production deployment.
+
+Next Meeting
+15 July 2026</code></pre>
+    <p>Send the email.</p>
+
+    <h3>Exercise 15 – Monitor Flow Execution</h3>
+    <ol>
+        <li>Return to Power Automate.</li>
+        <li>Open <strong>My Flows</strong>.</li>
+        <li>Select <strong>AI-Powered Meeting Summarization</strong>.</li>
+        <li>Select the latest run.</li>
+    </ol>
+    <p>Review each action. Expected status:</p>
+    <table>
+        <tr>
+            <th>Action</th>
+            <th>Expected Status</th>
+        </tr>
+        <tr>
+            <td>Outlook Trigger</td>
+            <td>✔ Succeeded</td>
+        </tr>
+        <tr>
+            <td>Condition</td>
+            <td>✔ Succeeded</td>
+        </tr>
+        <tr>
+            <td>HTML to Text</td>
+            <td>✔ Succeeded</td>
+        </tr>
+        <tr>
+            <td>HTTP</td>
+            <td>✔ Succeeded</td>
+        </tr>
+        <tr>
+            <td>Compose</td>
+            <td>✔ Succeeded</td>
+        </tr>
+        <tr>
+            <td>Teams</td>
+            <td>✔ Succeeded</td>
+        </tr>
+    </table>
+    <p>If an action fails, select it to review the error details.</p>
+
+    <h3>Exercise 16 – Verify the Results</h3>
+    <ol>
+        <li>Open Microsoft Teams.</li>
+        <li>Navigate to the configured Team and Channel.</li>
+    </ol>
+    <p>A new message similar to the following should appear.</p>
+    <pre><code>🤖 AI Meeting Summary
+
+Subject
+Minutes of Meeting - AI Automation Project
+
+Executive Summary
+• Reviewed progress of the AI automation solution.
+• Azure OpenAI integration completed.
+• Power Automate implementation nearing completion.
+
+Key Decisions
+• Deploy solution to Development environment.
+• Begin User Acceptance Testing next Monday.
+
+Action Items
+• Raj – Complete API testing.
+• Priya – Prepare deployment documentation.
+• Amit – Configure Teams notifications.
+• Neha – Validate prompt responses.
+
+Risks
+• Azure OpenAI quota may require an increase before production.
+
+Next Steps
+• Complete remaining Power Automate tasks.
+• Prepare for SharePoint integration.</code></pre>
+    <p>The exact wording may vary depending on the Azure OpenAI model version and prompt execution.</p>
+
+    <h3>Exercise 17 – Troubleshooting</h3>
+    <p>If the flow does not execute successfully, review the following common issues.</p>
+    
+    <h4>HTTP 401 – Unauthorized</h4>
+    <p><strong>Cause:</strong> Incorrect or expired API key.</p>
+    <p><strong>Resolution:</strong> Verify the API key in the Azure portal. Update the api-key header in the HTTP action. Save and retest the flow.</p>
+
+    <h4>HTTP 404 – Resource Not Found</h4>
+    <p><strong>Cause:</strong> Incorrect endpoint URL or deployment name.</p>
+    <p><strong>Resolution:</strong> Confirm the endpoint under Keys and Endpoint. Ensure the deployment name matches the value used in the JSON request body.</p>
+
+    <h4>HTTP 400 – Bad Request</h4>
+    <p><strong>Cause:</strong> Invalid JSON syntax or incorrect request body.</p>
+    <p><strong>Resolution:</strong> Validate the JSON. Ensure all quotation marks and commas are correctly placed. Confirm the model value references the deployment name.</p>
+
+    <h4>Teams Action Failed</h4>
+    <p><strong>Cause:</strong> The selected Team or Channel no longer exists, or the account lacks permission.</p>
+    <p><strong>Resolution:</strong> Verify the Team and Channel names. Confirm that the signed-in account is a member of the Team.</p>
+
+    <h4>Flow Does Not Trigger</h4>
+    <p><strong>Cause:</strong> The email does not satisfy the configured condition.</p>
+    <p><strong>Resolution:</strong> Ensure the subject contains Meeting or MoM. Verify that the email is delivered to the monitored Inbox folder.</p>
+
+    <h3>Enterprise Best Practices</h3>
+    <ul>
+        <li>Store API keys securely using Azure Key Vault or Environment Variables instead of embedding them directly in the flow.</li>
+        <li>Validate and sanitize input before sending it to Azure OpenAI.</li>
+        <li>Limit AI processing to relevant emails to reduce token consumption and operational costs.</li>
+        <li>Implement error handling and notifications for failed flow executions.</li>
+        <li>Use meaningful deployment names and maintain separate environments for development, testing, and production.</li>
+        <li>Review AI-generated outputs before using them in critical business processes.</li>
+    </ul>
+
+    <hr>
+
+    <h2>Optional Lab 2: Enterprise Knowledge Search & Document Summarization using SharePoint and Azure OpenAI</h2>
+    
+    <h3>Lab Overview</h3>
+    
+    <h4>Business Scenario</h4>
+    <p>Contoso Ltd. maintains thousands of business documents, including project proposals, technical specifications, policies, contracts, and meeting notes within Microsoft SharePoint. As the volume of documents increases, employees spend considerable time opening files and reading through lengthy content to locate relevant information.</p>
+    <p>To improve knowledge discovery and productivity, Contoso wants to automate document summarization using Azure OpenAI. Whenever a new document is uploaded to a SharePoint document library, Power Automate should automatically retrieve the document content, generate a concise AI-powered summary, and store the summary back in SharePoint. Optionally, a notification containing the summary can also be posted to Microsoft Teams.</p>
+    <p>This solution demonstrates an enterprise AI integration pattern combining SharePoint, Power Automate, Azure OpenAI, and Microsoft Teams.</p>
+
+    <h4>Solution Architecture</h4>
+    <pre>
+User Uploads Document
+          │
+          ▼
+SharePoint Document Library
+          │
+          ▼
+Power Automate Trigger
+(When a file is created - properties only)
+          │
+          ▼
+Get File Content
+          │
+          ▼
+Convert File Content to Text
+          │
+          ▼
+Azure OpenAI (HTTP)
+          │
+          ▼
+Parse JSON
+          │
+          ▼
+Update SharePoint Metadata
+          │
+          ▼
+(Optional)
+Microsoft Teams Notification
+    </pre>
+
+    <h4>Estimated Duration</h4>
+    <p>60–75 Minutes</p>
+
+    <h4>Prerequisites</h4>
+    <table>
+        <tr>
+            <th>Resource</th>
+            <th>Requirement</th>
+        </tr>
+        <tr>
+            <td>Azure Subscription</td>
+            <td>Required</td>
+        </tr>
+        <tr>
+            <td>Azure OpenAI Resource</td>
+            <td>Required</td>
+        </tr>
+        <tr>
+            <td>GPT Deployment</td>
+            <td>Required</td>
+        </tr>
+        <tr>
+            <td>Power Automate</td>
+            <td>Required</td>
+        </tr>
+        <tr>
+            <td>SharePoint Online</td>
+            <td>Required</td>
+        </tr>
+        <tr>
+            <td>Microsoft Teams</td>
+            <td>Optional</td>
+        </tr>
+    </table>
+
+    <h3>Optional Setup – Create SharePoint Resources</h3>
+    <div class="note"><strong>Note:</strong> If your SharePoint site and document library already exist, you may skip this section.</div>
+
+    <h4>Exercise 1 – Create a SharePoint Team Site</h4>
+    <h5>Step 1.1</h5>
+    <ol>
+        <li>Open Microsoft 365.</li>
+        <li>Launch SharePoint.</li>
+        <li>Select <strong>Create Site</strong>.</li>
+        <li>Select <strong>Team Site</strong>.</li>
+    </ol>
+    
+    <h5>Step 1.2</h5>
+    <p>Configure the site.</p>
+    <table>
+        <tr>
+            <th>Property</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Site Name</td>
+            <td>Enterprise Knowledge Hub</td>
+        </tr>
+        <tr>
+            <td>Site Address</td>
+            <td>enterpriseknowledge</td>
+        </tr>
+        <tr>
+            <td>Privacy</td>
+            <td>Private</td>
+        </tr>
+        <tr>
+            <td>Language</td>
+            <td>English</td>
+        </tr>
+    </table>
+    <ol>
+        <li>Select <strong>Next</strong>.</li>
+        <li>Add members if required.</li>
+        <li>Select <strong>Finish</strong>.</li>
+        <li>Wait until the SharePoint site is created.</li>
+    </ol>
+
+    <h4>Exercise 2 – Create a Document Library</h4>
+    <ol>
+        <li>Open the SharePoint site.</li>
+        <li>Select <strong>Site Contents</strong>.</li>
+        <li>Select <strong>New</strong>.</li>
+        <li>Choose <strong>Document Library</strong>.</li>
+    </ol>
+    <p>Configure the library.</p>
+    <table>
+        <tr>
+            <th>Property</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Name</td>
+            <td>Enterprise Documents</td>
+        </tr>
+        <tr>
+            <td>Description</td>
+            <td>AI Document Repository</td>
+        </tr>
+    </table>
+    <p>Select <strong>Create</strong>.</p>
+
+    <h4>Exercise 3 – Create Summary Column</h4>
+    <p>The AI-generated summary will be stored in a SharePoint column.</p>
+    <ol>
+        <li>Open <strong>Enterprise Documents</strong>.</li>
+        <li>Select <strong>Add Column</strong>.</li>
+        <li>Select <strong>Multiple lines of text</strong>.</li>
+    </ol>
+    <p>Configure.</p>
+    <table>
+        <tr>
+            <th>Property</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Column Name</td>
+            <td>AI Summary</td>
+        </tr>
+        <tr>
+            <td>Number of Lines</td>
+            <td>10</td>
+        </tr>
+        <tr>
+            <td>Rich Text</td>
+            <td>No</td>
+        </tr>
+    </table>
+    <p>Select <strong>Save</strong>.</p>
+
+    <h4>Exercise 4 – Upload Sample Documents</h4>
+    <p>Upload two or three PDF or Word documents to the document library.</p>
+    <p>Example:</p>
+    <ul>
+        <li>Employee Handbook</li>
+        <li>Leave Policy</li>
+        <li>Project Proposal</li>
+    </ul>
+    <p>These documents will be used to test the workflow.</p>
+
+    <h3>Exercise 5 – Create the Automated Cloud Flow</h3>
+    <h4>Step 5.1</h4>
+    <p>Open <strong>Power Automate</strong>.</p>
+    <p>Select <strong>Create</strong> &#8594; <strong>Automated Cloud Flow</strong>.</p>
+
+    <h4>Step 5.2</h4>
+    <p>Configure.</p>
+    <table>
+        <tr>
+            <th>Property</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Flow Name</td>
+            <td>AI Document Summarization</td>
+        </tr>
+        <tr>
+            <td>Trigger</td>
+            <td>When a file is created (properties only)</td>
+        </tr>
+        <tr>
+            <td>Connector</td>
+            <td>SharePoint</td>
+        </tr>
+    </table>
+    <p>Select <strong>Create</strong>.</p>
+
+    <h3>Exercise 6 – Configure SharePoint Trigger</h3>
+    <p>Configure the trigger.</p>
+    <table>
+        <tr>
+            <th>Property</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Site Address</td>
+            <td>Enterprise Knowledge Hub</td>
+        </tr>
+        <tr>
+            <td>Library Name</td>
+            <td>Enterprise Documents</td>
+        </tr>
+    </table>
+    <p>Save the flow.</p>
+    <p>Whenever a new document is uploaded, the workflow starts automatically.</p>
+
+    <h3>Exercise 7 – Get File Content</h3>
+    <p>The trigger provides file properties only. Add another action to retrieve the actual document content.</p>
+    <ol>
+        <li>Select <strong>+ New Step</strong>.</li>
+        <li>Search: <strong>Get file content</strong></li>
+        <li>Connector: <strong>SharePoint</strong></li>
+    </ol>
+    <p>Configure.</p>
+    <table>
+        <tr>
+            <th>Property</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Site Address</td>
+            <td>Enterprise Knowledge Hub</td>
+        </tr>
+        <tr>
+            <td>File Identifier</td>
+            <td>Identifier (Dynamic Content)</td>
+        </tr>
+    </table>
+    <p>Save the flow.</p>
+
+    <h3>Exercise 8 – Convert File Content</h3>
+    <p>If the uploaded file is a supported text-based document, use the Content Conversion connector or a document processing action available in your tenant to extract readable text before sending it to Azure OpenAI.</p>
+    <div class="note"><strong>Note:</strong> Native Power Automate does not extract text from all file types (for example, scanned PDFs). For those scenarios, services such as Azure AI Document Intelligence or AI Builder are typically used.</div>
+    <p>Configure the conversion action using the file content returned from the previous step.</p>
+
+    <h3>Exercise 9 – Configure Azure OpenAI</h3>
+    <p>Add <strong>HTTP</strong>.</p>
+    <p>Configure.</p>
+    <ul>
+        <li><strong>Method:</strong> POST</li>
+        <li><strong>URI:</strong> <code>https://&lt;resource-name&gt;.openai.azure.com/openai/responses?api-version=2025-04-01-preview</code></li>
+    </ul>
+    <p>Headers</p>
+    <table>
+        <tr>
+            <th>Header</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Content-Type</td>
+            <td>application/json</td>
+        </tr>
+        <tr>
+            <td>api-key</td>
+            <td>Azure OpenAI API Key</td>
+        </tr>
+    </table>
+    <p>Request Body</p>
+    <pre><code>{
+  "model": "meeting-summary-gpt",
+  "input": "You are an Enterprise Knowledge Assistant.\n\nRead the following document and create:\n\n1. Executive Summary\n2. Important Topics\n3. Business Impact\n4. Recommended Actions\n\nReturn the summary in professional bullet points.\n\nDocument:\n\n@{outputs('Extract_Text')}"
+}</code></pre>
+    <p>Replace <code>@{outputs('Extract_Text')}</code> with the output of your text extraction action.</p>
+    <p>Save the flow.</p>
+
+    <h3>Exercise 10 – Parse the Response</h3>
+    <ol>
+        <li>Add: <strong>Parse JSON</strong>.</li>
+        <li>Content: Body from HTTP Action.</li>
+        <li>Generate the schema by copying a sample response from a successful HTTP test run.</li>
+        <li>Then add a <strong>Compose</strong> action to reference the generated summary (or the <code>output_text</code> field, depending on the response structure).</li>
+    </ol>
+
+    <h3>Exercise 11 – Update SharePoint Metadata</h3>
+    <ol>
+        <li>Search: <strong>Update file properties</strong>.</li>
+    </ol>
+    <p>Configure.</p>
+    <table>
+        <tr>
+            <th>Property</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Site Address</td>
+            <td>Enterprise Knowledge Hub</td>
+        </tr>
+        <tr>
+            <td>Library</td>
+            <td>Enterprise Documents</td>
+        </tr>
+        <tr>
+            <td>ID</td>
+            <td>ID (Dynamic Content)</td>
+        </tr>
+        <tr>
+            <td>AI Summary</td>
+            <td>Output from Compose</td>
+        </tr>
+    </table>
+    <p>Select <strong>Save</strong>.</p>
+    <p>The AI-generated summary is now stored directly in the SharePoint document metadata.</p>
+
+    <h3>Exercise 12 – Optional Teams Notification</h3>
+    <p>To notify users when a document has been summarized:</p>
+    <p>Add the Microsoft Teams action: <strong>Post message in a chat or channel</strong></p>
+    <p>Configure.</p>
+    <table>
+        <tr>
+            <th>Property</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Team</td>
+            <td>Enterprise AI Team</td>
+        </tr>
+        <tr>
+            <td>Channel</td>
+            <td>General</td>
+        </tr>
+    </table>
+    <p>Message:</p>
+    <pre><code>📄 Document Summarized
+
+Document Name:
+@{triggerOutputs()?['body/{FilenameWithExtension}']}
+
+━━━━━━━━━━━━━━━━━━━━
+
+@{outputs('Compose')}
+
+━━━━━━━━━━━━━━━━━━━━
+
+Summary generated using Azure OpenAI.</code></pre>
+
+    <h3>Exercise 13 – Test the Flow</h3>
+    <ol>
+        <li>Upload a Word or PDF document to the Enterprise Documents library.</li>
+        <li>Wait for the flow to trigger automatically.</li>
+        <li>Monitor the run history in Power Automate.</li>
+    </ol>
+    <p>Verify that each action succeeds:</p>
+    <ul>
+        <li>SharePoint Trigger</li>
+        <li>Get File Content</li>
+        <li>Text Extraction</li>
+        <li>HTTP</li>
+        <li>Parse JSON</li>
+        <li>Update File Properties</li>
+        <li>(Optional) Teams Notification</li>
+    </ul>
+    
+    <h4>Expected Results</h4>
+    <p>Open the uploaded document in SharePoint.</p>
+    <p>The AI Summary column should contain a structured summary similar to:</p>
+    <pre><code>Executive Summary
+
+• This document describes the employee leave policy.
+
+Important Topics
+
+• Annual Leave
+• Sick Leave
+• Leave Approval Process
+
+Business Impact
+
+• Ensures compliance with HR policies.
+
+Recommended Actions
+
+• Share policy with new employees.</code></pre>
+    <p>If Teams notification is enabled, the same summary should appear in the configured Microsoft Teams channel.</p>
+
+    <h3>Troubleshooting</h3>
+    <table>
+        <tr>
+            <th>Issue</th>
+            <th>Resolution</th>
+        </tr>
+        <tr>
+            <td>Flow does not trigger</td>
+            <td>Verify the correct SharePoint site and document library are selected.</td>
+        </tr>
+        <tr>
+            <td>HTTP 401</td>
+            <td>Check the Azure OpenAI API key.</td>
+        </tr>
+        <tr>
+            <td>HTTP 404</td>
+            <td>Verify the endpoint and deployment name.</td>
+        </tr>
+        <tr>
+            <td>Empty summary</td>
+            <td>Confirm that text extraction returned document content.</td>
+        </tr>
+        <tr>
+            <td>SharePoint update fails</td>
+            <td>Ensure the AI Summary column exists and accepts multiple lines of text.</td>
+        </tr>
+    </table>
+
+    <h3>Enterprise Best Practices</h3>
+    <ul>
+        <li>Store Azure OpenAI credentials in Azure Key Vault or Environment Variables.</li>
+        <li>Limit document size before sending content to Azure OpenAI to manage token usage.</li>
+        <li>Use Azure AI Document Intelligence for scanned PDFs or image-based documents.</li>
+        <li>Add approval or review steps for business-critical documents before publishing summaries.</li>
+        <li>Monitor flow runs and configure alerts for failed executions.</li>
+    </ul>
+
+    <hr>
+
+    <h2>Optional Lab 3: AI Customer Feedback Analysis using Dataverse and Azure OpenAI</h2>
+    
+    <h3>Lab Overview</h3>
+    
+    <h4>Business Scenario</h4>
+    <p>Contoso Ltd. receives customer feedback daily through multiple channels such as Microsoft Forms, Power Apps, customer service portals, and support teams. This feedback is stored in Microsoft Dataverse for reporting and follow-up.</p>
+    <p>Currently, customer support managers manually review every feedback entry to determine customer sentiment, identify recurring issues, prioritize critical complaints, and recommend appropriate actions. As the number of feedback records increases, this manual process becomes time-consuming and inconsistent.</p>
+    <p>To improve efficiency, Contoso wants to integrate Azure OpenAI with Microsoft Dataverse using Power Automate. Whenever a new customer feedback record is created, the workflow should automatically analyze the feedback, determine the customer sentiment, identify key concerns, assign a business priority, recommend next steps, and update the Dataverse record with the AI-generated insights.</p>
+    <p>This solution demonstrates an enterprise AI integration pattern combining Dataverse, Power Automate, Azure OpenAI, and business process automation.</p>
+
+    <h4>Solution Architecture</h4>
+    <pre>
+Customer submits feedback
+            │
+            ▼
+     Microsoft Dataverse
+            │
+            ▼
+Power Automate Trigger
+(When a row is added)
+            │
+            ▼
+Azure OpenAI (HTTP)
+            │
+            ▼
+Parse JSON
+            │
+            ▼
+Update Dataverse Row
+            │
+            ▼
+(Optional)
+Microsoft Teams Notification
+    </pre>
+
+    <h4>Estimated Duration</h4>
+    <p>60 Minutes</p>
+
+    <h4>Prerequisites</h4>
+    <table>
+        <tr>
+            <th>Resource</th>
+            <th>Requirement</th>
+        </tr>
+        <tr>
+            <td>Azure Subscription</td>
+            <td>Required</td>
+        </tr>
+        <tr>
+            <td>Azure OpenAI Resource</td>
+            <td>Required</td>
+        </tr>
+        <tr>
+            <td>GPT Deployment</td>
+            <td>Required</td>
+        </tr>
+        <tr>
+            <td>Power Automate</td>
+            <td>Required</td>
+        </tr>
+        <tr>
+            <td>Microsoft Dataverse</td>
+            <td>Required</td>
+        </tr>
+        <tr>
+            <td>Microsoft Teams</td>
+            <td>Optional</td>
+        </tr>
+    </table>
+
+    <h3>Optional Setup – Create the Dataverse Table</h3>
+    <div class="note"><strong>Note:</strong> If your Dataverse environment already contains a customer feedback table, you may skip this section.</div>
+
+    <h4>Exercise 1 – Create a Dataverse Table</h4>
+    <h5>Step 1.1 – Open Power Apps</h5>
+    <ol>
+        <li>Navigate to <code>https://make.powerapps.com</code>.</li>
+        <li>Sign in using your Microsoft 365 account.</li>
+        <li>Select the appropriate Dataverse environment.</li>
+    </ol>
+    
+    <h5>Step 1.2 – Create a New Table</h5>
+    <p>From the left navigation menu:</p>
+    <p><strong>Dataverse</strong> &#8594; <strong>Tables</strong> &#8594; <strong>+ New Table</strong></p>
+    <p>Configure the table.</p>
+    <table>
+        <tr>
+            <th>Property</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Display Name</td>
+            <td>Customer Feedback</td>
+        </tr>
+        <tr>
+            <td>Primary Name Column</td>
+            <td>Customer Name</td>
+        </tr>
+    </table>
+    <p>Select <strong>Create</strong>.</p>
+
+    <h5>Step 1.3 – Create Additional Columns</h5>
+    <p>Add the following columns.</p>
+    <table>
+        <tr>
+            <th>Column Name</th>
+            <th>Data Type</th>
+        </tr>
+        <tr>
+            <td>Feedback</td>
+            <td>Multiple Lines of Text</td>
+        </tr>
+        <tr>
+            <td>Sentiment</td>
+            <td>Text</td>
+        </tr>
+        <tr>
+            <td>Business Priority</td>
+            <td>Choice</td>
+        </tr>
+        <tr>
+            <td>AI Summary</td>
+            <td>Multiple Lines of Text</td>
+        </tr>
+        <tr>
+            <td>Recommended Action</td>
+            <td>Multiple Lines of Text</td>
+        </tr>
+        <tr>
+            <td>AI Processed</td>
+            <td>Yes/No</td>
+        </tr>
+    </table>
+    <p>Save the table.</p>
+
+    <h5>Step 1.4 – Add Sample Record</h5>
+    <p>Create a sample record.</p>
+    <table>
+        <tr>
+            <th>Field</th>
+            <th>Sample Value</th>
+        </tr>
+        <tr>
+            <td>Customer Name</td>
+            <td>Fabrikam Ltd.</td>
+        </tr>
+        <tr>
+            <td>Feedback</td>
+            <td>We appreciate the new AI automation features. However, report generation is very slow and occasionally fails during peak business hours.</td>
+        </tr>
+        <tr>
+            <td>AI Processed</td>
+            <td>No</td>
+        </tr>
+    </table>
+    <p>Save the record.</p>
+
+    <h3>Exercise 2 – Create an Automated Cloud Flow</h3>
+    <ol>
+        <li>Open <strong>Power Automate</strong> &#8594; <strong>Create</strong> &#8594; <strong>Automated Cloud Flow</strong>.</li>
+    </ol>
+    <p>Configure.</p>
+    <table>
+        <tr>
+            <th>Property</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Flow Name</td>
+            <td>AI Customer Feedback Analysis</td>
+        </tr>
+        <tr>
+            <td>Trigger</td>
+            <td>When a row is added, modified or deleted</td>
+        </tr>
+        <tr>
+            <td>Connector</td>
+            <td>Microsoft Dataverse</td>
+        </tr>
+    </table>
+    <p>Select <strong>Create</strong>.</p>
+
+    <h3>Exercise 3 – Configure the Trigger</h3>
+    <p>Configure the Dataverse trigger.</p>
+    <table>
+        <tr>
+            <th>Property</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Change Type</td>
+            <td>Added</td>
+        </tr>
+        <tr>
+            <td>Table Name</td>
+            <td>Customer Feedback</td>
+        </tr>
+        <tr>
+            <td>Scope</td>
+            <td>Organization</td>
+        </tr>
+    </table>
+    <p>Select <strong>Save</strong>.</p>
+    <p>The flow will now start whenever a new feedback record is created.</p>
+
+    <h3>Exercise 4 – Configure Azure OpenAI</h3>
+    <ol>
+        <li>Select <strong>+ New Step</strong>.</li>
+        <li>Search: <strong>HTTP</strong></li>
+    </ol>
+    <p>Configure.</p>
+    <ul>
+        <li><strong>Method:</strong> POST</li>
+        <li><strong>URI:</strong> <code>https://&lt;your-resource&gt;.openai.azure.com/openai/responses?api-version=2025-04-01-preview</code></li>
+    </ul>
+    <p>Configure Headers</p>
+    <table>
+        <tr>
+            <th>Header</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Content-Type</td>
+            <td>application/json</td>
+        </tr>
+        <tr>
+            <td>api-key</td>
+            <td>Azure OpenAI API Key</td>
+        </tr>
+    </table>
+
+    <h3>Exercise 5 – Configure the Request Body</h3>
+    <p>Copy the following JSON into the Body field.</p>
+    <pre><code>{
+  "model": "customer-feedback-gpt",
+  "input": "You are an Enterprise Customer Experience Analyst.\n\nAnalyze the customer feedback below.\n\nReturn the response using the following sections:\n\n1. Overall Sentiment (Positive, Neutral, Negative)\n2. Executive Summary\n3. Key Customer Concerns\n4. Business Priority (High, Medium, Low)\n5. Recommended Action\n\nRules:\n- Use concise professional language.\n- Do not invent information.\n- Base the analysis only on the supplied feedback.\n\nCustomer Feedback:\n\n@{triggerOutputs()?['body/Feedback']}"
+}</code></pre>
+    <p>Replace the model value with your Azure OpenAI deployment name.</p>
+    <p>Save the flow.</p>
+
+    <h3>Exercise 6 – Parse the AI Response</h3>
+    <ol>
+        <li>Add a <strong>Parse JSON</strong> action.</li>
+        <li>Select the <strong>Body</strong> output from the HTTP action.</li>
+        <li>Generate the schema using a successful sample response.</li>
+    </ol>
+    <p>This exposes the AI response as structured dynamic content for later actions.</p>
+
+    <h3>Exercise 7 – Update the Dataverse Record</h3>
+    <p>Add the <strong>Update a row</strong> action from the Microsoft Dataverse connector.</p>
+    <p>Configure the action.</p>
+    <table>
+        <tr>
+            <th>Property</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Table Name</td>
+            <td>Customer Feedback</td>
+        </tr>
+        <tr>
+            <td>Row ID</td>
+            <td>Row ID (Dynamic Content)</td>
+        </tr>
+    </table>
+    <p>Map the AI-generated outputs to the corresponding Dataverse columns.</p>
+    <table>
+        <tr>
+            <th>Dataverse Column</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Sentiment</td>
+            <td>AI Sentiment</td>
+        </tr>
+        <tr>
+            <td>Business Priority</td>
+            <td>AI Business Priority</td>
+        </tr>
+        <tr>
+            <td>AI Summary</td>
+            <td>AI Executive Summary</td>
+        </tr>
+        <tr>
+            <td>Recommended Action</td>
+            <td>AI Recommended Action</td>
+        </tr>
+        <tr>
+            <td>AI Processed</td>
+            <td>Yes</td>
+        </tr>
+    </table>
+    <p>Select <strong>Save</strong>.</p>
+
+    <h3>Optional Exercise 8 – Notify the Customer Support Team</h3>
+    <p>To notify the support team when a high-priority issue is detected:</p>
+    <ol>
+        <li>Add a <strong>Condition</strong> action.</li>
+        <li>Configure the condition:
+            <table>
+                <tr>
+                    <th>Left Value</th>
+                    <th>Operator</th>
+                    <th>Right Value</th>
+                </tr>
+                <tr>
+                    <td>Business Priority</td>
+                    <td>equals</td>
+                    <td>High</td>
+                </tr>
+            </table>
+        </li>
+    </ol>
+    <p>In the <strong>If Yes</strong> branch:</p>
+    <ul>
+        <li>Add <strong>Post message in a chat or channel</strong> (Microsoft Teams).</li>
+        <li>Configure:
+            <table>
+                <tr>
+                    <th>Property</th>
+                    <th>Value</th>
+                </tr>
+                <tr>
+                    <td>Team</td>
+                    <td>Customer Support</td>
+                </tr>
+                <tr>
+                    <td>Channel</td>
+                    <td>High Priority Cases</td>
+                </tr>
+            </table>
+        </li>
+    </ul>
+    <p>Message:</p>
+    <pre><code>🚨 High Priority Customer Feedback
+
+Customer:
+@{triggerOutputs()?['body/Customer Name']}
+
+Sentiment:
+@{outputs('Parse_JSON')?['sentiment']}
+
+Summary:
+@{outputs('Parse_JSON')?['summary']}
+
+Recommended Action:
+@{outputs('Parse_JSON')?['recommendedAction']}</code></pre>
+    <p>Save the flow.</p>
+
+    <h3>Exercise 9 – Test the Flow</h3>
+    <ol>
+        <li>Create a new record in the Customer Feedback Dataverse table.</li>
+    </ol>
+    <p>Example:</p>
+    <table>
+        <tr>
+            <th>Field</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Customer Name</td>
+            <td>Alpine Ski House</td>
+        </tr>
+        <tr>
+            <td>Feedback</td>
+            <td>The AI chatbot is helpful, but response times have increased significantly after the latest update. Customers are reporting delays during business hours.</td>
+        </tr>
+    </table>
+    <p>Save the record.</p>
+    <p>Return to Power Automate and monitor the run history.</p>
+    <p>Expected status:</p>
+    <ul>
+        <li>Dataverse Trigger – ✔ Succeeded</li>
+        <li>HTTP – ✔ Succeeded</li>
+        <li>Parse JSON – ✔ Succeeded</li>
+        <li>Update Row – ✔ Succeeded</li>
+        <li>Teams Notification (if configured) – ✔ Succeeded</li>
+    </ul>
+
+    <h4>Expected Results</h4>
+    <p>Open the Dataverse record. The AI-generated fields should resemble the following.</p>
+    <pre><code>Overall Sentiment
+
+Negative
+
+Executive Summary
+
+The customer appreciates the chatbot functionality but reports slow response times after the latest update, affecting customer experience.
+
+Key Customer Concerns
+
+• Increased response times
+• Performance degradation during business hours
+
+Business Priority
+
+High
+
+Recommended Action
+
+Investigate application performance during peak hours and communicate the planned resolution to affected customers.</code></pre>
+
+    <h3>Troubleshooting</h3>
+    <table>
+        <tr>
+            <th>Issue</th>
+            <th>Resolution</th>
+        </tr>
+        <tr>
+            <td>Flow does not trigger</td>
+            <td>Verify the trigger is configured for Change Type = Added and the correct table.</td>
+        </tr>
+        <tr>
+            <td>HTTP 401</td>
+            <td>Check the Azure OpenAI API key.</td>
+        </tr>
+        <tr>
+            <td>HTTP 404</td>
+            <td>Verify the endpoint URL and deployment name.</td>
+        </tr>
+        <tr>
+            <td>Parse JSON fails</td>
+            <td>Regenerate the schema using a valid sample response.</td>
+        </tr>
+        <tr>
+            <td>Dataverse update fails</td>
+            <td>Confirm the Row ID is mapped correctly and the target columns exist.</td>
+        </tr>
+        <tr>
+            <td>Teams message not posted</td>
+            <td>Ensure the condition evaluates to High and the account has access to the Team and Channel.</td>
+        </tr>
+    </table>
+
+    <h3>Enterprise Best Practices</h3>
+    <ul>
+        <li>Use environment variables or Azure Key Vault to store Azure OpenAI credentials.</li>
+        <li>Validate customer input before sending it to Azure OpenAI.</li>
+        <li>Configure retry policies for transient HTTP failures.</li>
+        <li>Log failed flow runs for auditing and monitoring.</li>
+        <li>Review AI-generated recommendations before using them in automated customer communications.</li>
+        <li>Separate development, test, and production environments for Dataverse and Power Automate.</li>
+    </ul>
+
+    <hr>
+
+    <h2>Optional Lab 4: Secure Azure OpenAI Integration using Azure Key Vault</h2>
+    
+    <h3>Lab Overview</h3>
+    
+    <h4>Business Scenario</h4>
+    <p>Contoso Ltd. has implemented several Power Automate workflows that use Azure OpenAI. Initially, API keys were stored directly within the HTTP action. During a security audit, the IT security team identified this as a security risk because sensitive credentials were exposed within the flow.</p>
+    <p>To align with enterprise security standards, Contoso decides to store Azure OpenAI API keys securely in Azure Key Vault. During flow execution, Power Automate retrieves the secret from Azure Key Vault before invoking Azure OpenAI, eliminating the need to hardcode credentials.</p>
+    <p>This lab demonstrates how Azure Key Vault enhances security when integrating Azure OpenAI with Power Automate.</p>
+
+    <h4>Solution Architecture</h4>
+    <pre>
+Azure Key Vault
+      │
+      ▼
+Retrieve API Key
+      │
+      ▼
+Power Automate
+      │
+      ▼
+Azure OpenAI HTTP API
+      │
+      ▼
+AI Response
+    </pre>
+
+    <h4>Estimated Duration</h4>
+    <p>45–60 Minutes</p>
+
+    <h4>Prerequisites</h4>
+    <table>
+        <tr>
+            <th>Resource</th>
+            <th>Requirement</th>
+        </tr>
+        <tr>
+            <td>Azure Subscription</td>
+            <td>Required</td>
+        </tr>
+        <tr>
+            <td>Azure OpenAI Resource</td>
+            <td>Required</td>
+        </tr>
+        <tr>
+            <td>Azure Key Vault</td>
+            <td>Required</td>
+        </tr>
+        <tr>
+            <td>Power Automate</td>
+            <td>Required</td>
+        </tr>
+    </table>
+
+    <h3>Optional Setup – Create Azure Key Vault</h3>
+    
+    <h4>Exercise 1 – Create a Key Vault</h4>
+    <ol>
+        <li>Sign in to the Azure Portal.</li>
+        <li>Select <strong>Create a resource</strong>.</li>
+        <li>Search for <strong>Key Vault</strong>.</li>
+        <li>Select <strong>Create</strong>.</li>
+    </ol>
+    <p>Configure the resource.</p>
+    <table>
+        <tr>
+            <th>Property</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Subscription</td>
+            <td>Your Azure Subscription</td>
+        </tr>
+        <tr>
+            <td>Resource Group</td>
+            <td>AI-Enterprise-Labs-RG</td>
+        </tr>
+        <tr>
+            <td>Key Vault Name</td>
+            <td>kv-ai-labs</td>
+        </tr>
+        <tr>
+            <td>Region</td>
+            <td>Same region as Azure OpenAI</td>
+        </tr>
+        <tr>
+            <td>Pricing Tier</td>
+            <td>Standard</td>
+        </tr>
+    </table>
+    <p>Select <strong>Review + Create</strong>, then <strong>Create</strong>.</p>
+
+    <h4>Exercise 2 – Store the Azure OpenAI API Key</h4>
+    <ol>
+        <li>Open the newly created Key Vault.</li>
+        <li>Select <strong>Secrets</strong>.</li>
+        <li>Select <strong>+ Generate/Import</strong>.</li>
+    </ol>
+    <p>Configure:</p>
+    <table>
+        <tr>
+            <th>Property</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Upload Option</td>
+            <td>Manual</td>
+        </tr>
+        <tr>
+            <td>Name</td>
+            <td>AzureOpenAI-Key</td>
+        </tr>
+        <tr>
+            <td>Secret Value</td>
+            <td>Paste Azure OpenAI API Key</td>
+        </tr>
+    </table>
+    <p>Select <strong>Create</strong>.</p>
+
+    <h4>Exercise 3 – Create the Power Automate Flow</h4>
+    <p>Create an <strong>Instant Cloud Flow</strong> (or use an existing flow).</p>
+    <p>Add the trigger: <strong>Manually trigger a flow</strong></p>
+
+    <h4>Exercise 4 – Retrieve the Secret</h4>
+    <p>Add a new action: <strong>Get Secret</strong></p>
+    <p>Connector: <strong>Azure Key Vault</strong></p>
+    <p>Configure:</p>
+    <table>
+        <tr>
+            <th>Property</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Key Vault Name</td>
+            <td>kv-ai-labs</td>
+        </tr>
+        <tr>
+            <td>Secret Name</td>
+            <td>AzureOpenAI-Key</td>
+        </tr>
+    </table>
+    <p>The flow retrieves the API key securely at runtime.</p>
+
+    <h4>Exercise 5 – Configure Azure OpenAI HTTP Action</h4>
+    <p>Add the <strong>HTTP</strong> action.</p>
+    <p>Configure:</p>
+    <ul>
+        <li><strong>Method:</strong> POST</li>
+        <li><strong>URI:</strong> <code>https://&lt;resource-name&gt;.openai.azure.com/openai/responses?api-version=2025-04-01-preview</code></li>
+    </ul>
+    <p>Headers</p>
+    <table>
+        <tr>
+            <th>Header</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Content-Type</td>
+            <td>application/json</td>
+        </tr>
+        <tr>
+            <td>api-key</td>
+            <td>Value returned by Get Secret</td>
+        </tr>
+    </table>
+    <p>Body</p>
+    <pre><code>{
+  "model": "meeting-summary-gpt",
+  "input": "Explain the benefits of storing secrets in Azure Key Vault."
+}</code></pre>
+    <p>Save the flow.</p>
+
+    <h4>Exercise 6 – Test the Flow</h4>
+    <ol>
+        <li>Select <strong>Test</strong>.</li>
+        <li>Run the flow manually.</li>
+    </ol>
+    <p>Verify:</p>
+    <ul>
+        <li>Key Vault secret retrieved successfully.</li>
+        <li>HTTP action returns 200 OK.</li>
+        <li>AI response generated successfully.</li>
+    </ul>
+
+    <h4>Expected Results</h4>
+    <p>The flow should retrieve the API key from Azure Key Vault and use it to authenticate with Azure OpenAI without exposing the key in the flow definition.</p>
+
+    <h3>Troubleshooting</h3>
+    <table>
+        <tr>
+            <th>Issue</th>
+            <th>Resolution</th>
+        </tr>
+        <tr>
+            <td>Secret not found</td>
+            <td>Verify the secret name in Key Vault.</td>
+        </tr>
+        <tr>
+            <td>Unauthorized</td>
+            <td>Confirm the stored API key is valid.</td>
+        </tr>
+        <tr>
+            <td>Key Vault access denied</td>
+            <td>Ensure the account or managed identity has permission to read secrets.</td>
+        </tr>
+        <tr>
+            <td>HTTP 401</td>
+            <td>Verify the retrieved secret is mapped to the api-key header.</td>
+        </tr>
+    </table>
+
+    <h3>Enterprise Best Practices</h3>
+    <ul>
+        <li>Store all API keys and connection strings in Azure Key Vault.</li>
+        <li>Use Managed Identity where supported to avoid storing credentials.</li>
+        <li>Rotate secrets regularly.</li>
+        <li>Apply least-privilege access using Azure RBAC or Key Vault access policies.</li>
+        <li>Monitor secret access using Azure Monitor and Activity Logs.</li>
+    </ul>
+
+    <hr>
+
+    <h2>Optional Lab 5: Enterprise AI Governance Workflow</h2>
+    
+    <h3>Lab Overview</h3>
+    
+    <h4>Business Scenario</h4>
+    <p>Contoso Ltd. uses Azure OpenAI to generate business content such as meeting summaries, customer communications, and knowledge articles. Before AI-generated content is shared with employees or customers, it must be reviewed to ensure it is accurate, appropriate, and compliant with organizational policies.</p>
+    <p>To support responsible AI practices, Contoso wants to build a governance workflow using Power Automate. AI-generated content is submitted for approval, and only approved content is published. Rejected content is returned for further review, and all approval decisions are recorded for auditing.</p>
+
+    <h4>Solution Architecture</h4>
+    <pre>
+Business Event
+      │
+      ▼
+Power Automate
+      │
+      ▼
+Azure OpenAI
+      │
+      ▼
+Approval Process
+      │
+ ┌────┴────┐
+ │         │
+Approved  Rejected
+ │         │
+ ▼         ▼
+Publish   Notify Author
+ │
+ ▼
+Audit Log
+    </pre>
+
+    <h4>Estimated Duration</h4>
+    <p>60 Minutes</p>
+
+    <h4>Prerequisites</h4>
+    <table>
+        <tr>
+            <th>Resource</th>
+            <th>Requirement</th>
+        </tr>
+        <tr>
+            <td>Azure OpenAI</td>
+            <td>Required</td>
+        </tr>
+        <tr>
+            <td>Power Automate</td>
+            <td>Required</td>
+        </tr>
+        <tr>
+            <td>Microsoft Teams</td>
+            <td>Optional</td>
+        </tr>
+        <tr>
+            <td>SharePoint</td>
+            <td>Optional</td>
+        </tr>
+    </table>
+
+    <h3>Exercise 1 – Create the Flow</h3>
+    <ol>
+        <li>Open Power Automate.</li>
+        <li>Select <strong>Create</strong>.</li>
+        <li>Select <strong>Instant Cloud Flow</strong>.</li>
+        <li>Name the flow: <strong>AI Governance Workflow</strong></li>
+        <li>Trigger: <strong>Manually trigger a flow</strong></li>
+    </ol>
+
+    <h3>Exercise 2 – Initialize Input</h3>
+    <p>Add a <strong>Text Input</strong> to the manual trigger.</p>
+    <p>Name: <strong>AI Content</strong></p>
+    <p>This allows the user to enter text for AI processing.</p>
+
+    <h3>Exercise 3 – Invoke Azure OpenAI</h3>
+    <p>Add the <strong>HTTP</strong> action.</p>
+    <p>Configure the request to send the input text to Azure OpenAI.</p>
+    <p>Example prompt:</p>
+    <pre><code>{
+  "model": "meeting-summary-gpt",
+  "input": "Review the following business content for clarity, professionalism, and compliance:\n\n@{triggerBody()['text']}"
+}</code></pre>
+
+    <h3>Exercise 4 – Parse JSON</h3>
+    <p>Add <strong>Parse JSON</strong>.</p>
+    <p>Generate the schema from a successful HTTP response.</p>
+
+    <h3>Exercise 5 – Create an Approval</h3>
+    <p>Add the action: <strong>Start and wait for an approval</strong></p>
+    <p>Approval type: <strong>Approve/Reject – First to respond</strong></p>
+    <p>Configure:</p>
+    <table>
+        <tr>
+            <th>Property</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Title</td>
+            <td>AI Content Review</td>
+        </tr>
+        <tr>
+            <td>Assigned To</td>
+            <td>Reviewer email</td>
+        </tr>
+        <tr>
+            <td>Details</td>
+            <td>AI-generated content from Parse JSON</td>
+        </tr>
+    </table>
+    <p>Save the flow.</p>
+
+    <h3>Exercise 6 – Configure the Approval Outcome</h3>
+    <p>Add a <strong>Condition</strong>.</p>
+    <table>
+        <tr>
+            <th>Left Value</th>
+            <th>Operator</th>
+            <th>Right Value</th>
+        </tr>
+        <tr>
+            <td>Outcome</td>
+            <td>equals</td>
+            <td>Approve</td>
+        </tr>
+    </table>
+    
+    <h4>If Approved</h4>
+    <p>(Optional) Add <strong>Create item</strong> (SharePoint) or <strong>Post message in a chat or channel</strong> (Microsoft Teams).</p>
+    <p>Example Teams message:</p>
+    <pre><code>✅ AI Content Approved
+
+@{outputs('Parse_JSON')?['output_text']}</code></pre>
+    
+    <h4>If Rejected</h4>
+    <p>Add <strong>Send an email (V2)</strong>.</p>
+    <p>Subject:</p>
+    <p><strong>AI Content Requires Review</strong></p>
+    <p>Body:</p>
+    <p>The submitted AI-generated content was rejected during the approval process.</p>
+    <p>Please review and resubmit the content.</p>
+
+    <h3>Exercise 7 – Record Audit Information (Optional)</h3>
+    <p>If SharePoint is available:</p>
+    <ol>
+        <li>Create a list named <strong>AI Audit Log</strong>.</li>
+        <li>Add columns:
+            <table>
+                <tr>
+                    <th>Column</th>
+                    <th>Type</th>
+                </tr>
+                <tr>
+                    <td>Content Title</td>
+                    <td>Single line of text</td>
+                </tr>
+                <tr>
+                    <td>Approval Status</td>
+                    <td>Choice</td>
+                </tr>
+                <tr>
+                    <td>Reviewer</td>
+                    <td>Single line of text</td>
+                </tr>
+                <tr>
+                    <td>Approval Date</td>
+                    <td>Date and Time</td>
+                </tr>
+            </table>
+        </li>
+    </ol>
+    <p>Use the <strong>Create item</strong> action to record:</p>
+    <ul>
+        <li>Content title</li>
+        <li>Approval outcome</li>
+        <li>Reviewer</li>
+        <li>Date and time</li>
+    </ul>
+    <p>This provides a simple audit trail for governance.</p>
+
+    <h3>Exercise 8 – Test the Workflow</h3>
+    <ol>
+        <li>Run the flow manually.</li>
+        <li>Enter sample business content.</li>
+        <li>Wait for the approval request.</li>
+        <li>Approve or reject the content.</li>
+    </ol>
+    <p>Verify that:</p>
+    <ul>
+        <li>The approval outcome is processed correctly.</li>
+        <li>Approved content is published (if configured).</li>
+        <li>Rejected content sends a notification.</li>
+        <li>Audit information is recorded (if configured).</li>
+    </ul>
+    
+    <h4>Expected Results</h4>
+    <p>When approved:</p>
+    <ul>
+        <li>AI-generated content is published to the configured destination.</li>
+        <li>The approval decision is recorded.</li>
+    </ul>
+    <p>When rejected:</p>
+    <ul>
+        <li>The author is notified.</li>
+        <li>No publication occurs.</li>
+        <li>The audit log records the rejection.</li>
+    </ul>
+
+    <h3>Troubleshooting</h3>
+    <table>
+        <tr>
+            <th>Issue</th>
+            <th>Resolution</th>
+        </tr>
+        <tr>
+            <td>Approval email not received</td>
+            <td>Verify the reviewer email address and Microsoft 365 connectivity.</td>
+        </tr>
+        <tr>
+            <td>Condition not evaluating</td>
+            <td>Confirm the approval outcome value is Approve.</td>
+        </tr>
+        <tr>
+            <td>Teams post fails</td>
+            <td>Verify the Team and Channel configuration.</td>
+        </tr>
+        <tr>
+            <td>SharePoint logging fails</td>
+            <td>Ensure the list exists and required columns are mapped correctly.</td>
+        </tr>
+    </table>
+
+    <h3>Enterprise Best Practices</h3>
+    <ul>
+        <li>Include a human approval step for high-impact AI-generated content.</li>
+        <li>Maintain audit logs for compliance and traceability.</li>
+        <li>Restrict approval permissions to authorized reviewers.</li>
+        <li>Monitor Power Automate runs and configure failure notifications.</li>
+        <li>Review prompts and AI outputs periodically to ensure alignment with organizational policies.</li>
+    </ul>
+</body>
+</html>

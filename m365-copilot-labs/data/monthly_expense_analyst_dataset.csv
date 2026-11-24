@@ -1,0 +1,45 @@
+Month,Department,Expense_Category,Budget,Actual_Spend,Vendor,Transaction_Count
+July,Finance,Software,18000,17850,NetSuite Oracle,1
+July,Finance,Travel,6500,6200,Delta Air Lines,5
+July,Finance,Professional Services,35000,34200,Ernst & Young Advisory,2
+July,Finance,Office Supplies,3000,2900,Apex Office Supplies,14
+July,HR,Training,15000,14200,LinkedIn Learning,1
+July,HR,Consulting,20000,19500,Korn Ferry International,2
+July,HR,Office Supplies,4000,4150,Staples Business Advantage,18
+July,IT,Software,45000,44800,Datacore Systems Inc,3
+July,IT,Travel,8000,7850,United Airlines,6
+July,IT,Consulting,30000,31200,Accenture Tech Advisory,2
+July,Operations,Consulting,20000,48500,Silverline Management Consulting,4
+July,Operations,Travel,12000,11800,American Airlines,9
+July,Operations,Office Supplies,5000,5200,Apex Office Supplies,22
+July,Sales,Travel,15000,24800,Delta Air Lines,16
+July,Sales,Software,12000,11900,Salesforce.com,1
+July,Sales,Training,8000,7600,Sandler Sales Institute,3
+August,Finance,Software,18000,18000,NetSuite Oracle,1
+August,Finance,Travel,6500,5900,Delta Air Lines,4
+August,Finance,Professional Services,35000,36000,Ernst & Young Advisory,2
+August,Finance,Training,12000,1500,AICPA Professional Edu,1
+August,HR,Training,15000,15500,LinkedIn Learning,1
+August,HR,Consulting,20000,21000,Korn Ferry International,2
+August,HR,Travel,7000,6800,United Airlines,5
+August,IT,Software,45000,98400,Datacore Systems Inc,6
+August,IT,Travel,8000,8100,United Airlines,6
+August,IT,Consulting,30000,32500,Accenture Tech Advisory,2
+August,Operations,Consulting,20000,52000,Silverline Management Consulting,5
+August,Operations,Travel,12000,12400,American Airlines,10
+August,Operations,Software,10000,9800,SAP Ariba Cloud,1
+August,Sales,Travel,15000,24800,Delta Air Lines,16
+August,Sales,Software,12000,12000,Salesforce.com,1
+August,Sales,Office Supplies,4000,4200,Staples Business Advantage,19
+September,Finance,Software,18000,18200,NetSuite Oracle,1
+September,Finance,Professional Services,35000,38500,Ernst & Young Advisory,3
+September,Finance,Travel,6500,6100,Delta Air Lines,4
+September,HR,Office Supplies,4000,18400,Amazon Business Marketplace,142
+September,HR,Consulting,20000,19800,Korn Ferry International,2
+September,IT,Software,45000,84200,Datacore Systems Inc,5
+September,IT,Travel,8000,8400,United Airlines,7
+September,IT,Professional Services,25000,48000,CyberShield Security LLC,2
+September,Operations,Consulting,20000,49000,Silverline Management Consulting,4
+September,Operations,Travel,12000,13100,American Airlines,11
+September,Sales,Travel,15000,29500,Delta Air Lines,21
+September,Sales,Software,12000,12000,Salesforce.com,1

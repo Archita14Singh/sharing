@@ -1,0 +1,24 @@
+INTERNAL AUDIT PLANNING BRIEF - EXPENSE REIMBURSEMENT AUDIT
+Engagement: Q4 Internal Audit of Employee Travel, Entertainment, and Operational Expenses
+Audit Entity: Apex Global Enterprises - All Corporate Divisions
+Target Review Period: Fiscal Year 2026 (YTD) | Total Spend: $8.4 Million across 12,400 expense reports
+Audit Team Lead: Sarah Jenkins, CIA, CFE (Senior Audit Manager)
+
+AUDIT BACKGROUND & OBJECTIVES
+Apex Global Enterprises utilizes an automated corporate expense management system (Concur integrated with SAP ERP). Over the past three quarters, executive leadership observed an 18% overall rise in travel and entertainment (T&E) expenditures, despite a 10% corporate reduction in commercial travel post-pandemic. Preliminary whistle-blower reports indicated that several business development and field sales managers may have submitted duplicate claims or circumvented individual spending caps.
+
+The objective of this internal audit engagement is to evaluate the design and operating effectiveness of internal controls governing employee expense reimbursements, assess compliance with Corporate Travel Policy FIN-POL-202, identify red flags for fraudulent claims, and formulate remediation recommendations.
+
+KEY AREAS OF AUDIT INQUIRY:
+1. Segregation of duties and manager approval hierarchies (Do managers approve claims for individuals who subsequently approve the manager's claims - "reciprocal approval"?).
+2. Receipt validation mechanisms (How are itemized receipts authenticated vs credit card summaries?).
+3. Electronic duplicate detection controls (Does the system match merchant name, dollar amount, and transaction date across both corporate cards and personal out-of-pocket reimbursements?).
+4. Split purchasing and structuring (Are claims subdivided into transactions under $50 or $100 to avoid mandatory itemized receipt rules?).
+5. Non-business expenditures (Personal luxury items, weekend dining, family travel claimed as client meetings).
+
+AUDIT EVIDENCE ARTIFACTS AVAILABLE FOR TESTING:
+- Concur Expense Report Extract (CSV containing 12,400 claims with timestamp, employee ID, cost center, merchant, amount, category).
+- Corporate AMEX Monthly Transaction Feed.
+- Employee Badge Access & Travel Booking Records (Navan/Egencia PNR logs).
+- Corporate Travel Policy FIN-POL-202 (v4.1).
+- Delegation of Authority Approval Limit Matrix.

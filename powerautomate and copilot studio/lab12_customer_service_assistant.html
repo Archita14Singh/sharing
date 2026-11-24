@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day 5 – Lab 2: Build a Customer Service Assistant using Microsoft Copilot Studio</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 20px; color: #333; }
+        h1, h2, h3, h4 { color: #005A9E; }
+        h1 { border-bottom: 2px solid #005A9E; padding-bottom: 10px; margin-top: 40px; }
+        h2 { margin-top: 35px; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+        h3 { margin-top: 25px; }
+        pre { background: #f4f4f4; padding: 15px; border-radius: 5px; overflow-x: auto; border: 1px solid #ddd; }
+        code { background: #f4f4f4; padding: 2px 5px; border-radius: 3px; font-family: Consolas, monospace; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #005A9E; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .note { background-color: #e7f3fe; border-left: 6px solid #2196F3; margin-bottom: 15px; padding: 15px; border-radius: 4px; }
+        .tip { background-color: #ddffdd; border-left: 6px solid #4CAF50; margin-bottom: 15px; padding: 15px; border-radius: 4px; }
+        .important { background-color: #fff3cd; border-left: 6px solid #ffc107; margin-bottom: 15px; padding: 15px; border-radius: 4px; }
+        blockquote { margin: 0; }
+    </style>
+</head>
+<body>
+    <h1>Day 5 – Lab 2: Build a Customer Service Assistant using Microsoft Copilot Studio</h1>
+
+    <h2>Lab Overview</h2>
+    
+    <h3>Business Scenario</h3>
+    <p>Northwind Traders is a growing e-commerce company that sells premium electronic gadgets and accessories. Every day, their customer support team receives hundreds of inquiries regarding order statuses, product returns, and refund policies.</p>
+    <p>Most of these requests are repetitive and require human agents to manually check databases or refer customers to public policy pages. This manual process increases response times and impacts customer satisfaction during peak seasons.</p>
+    <p>To improve operational efficiency and provide faster 24/7 support, Northwind Traders plans to build an intelligent Customer Service Assistant using Microsoft Copilot Studio.</p>
+    
+    <p>The AI assistant should:</p>
+    <ul>
+        <li>Answer common customer questions regarding refund and return policies using public web knowledge (Generative Answers).</li>
+        <li>Help customers check the status of their orders securely.</li>
+        <li>Collect necessary details like Order Number and Email Address through guided conversations.</li>
+        <li>Trigger a Power Automate workflow to retrieve real-time order data.</li>
+        <li>Return the status to the customer gracefully in the chat interface.</li>
+    </ul>
+
+    <p>The solution must demonstrate how generative AI (Knowledge) and structured logic (Topics & Automations) can work together to automate common customer service scenarios.</p>
+
+    <h3>Solution Architecture</h3>
+    <pre><code>                    Customer
+
+                       │
+
+                       ▼
+
+             Microsoft Copilot Studio
+
+        ┌──────────────┼──────────────┐
+        │              │              │
+        ▼              ▼              ▼
+
+  Agent Instructions  Knowledge     Topics
+
+                          │
+
+        ┌─────────────────┴─────────────────┐
+        │                                   │
+
+        ▼                                   ▼
+
+  Generative Answers             Order Status Topic
+
+  (Public Website)                  (Power Automate)
+
+                                            │
+
+                                            ▼
+
+                                      Power Automate
+
+                                            │
+
+                               ┌────────────┴────────────┐
+                               │                         │
+                               ▼                         ▼
+                        Fetch Order Data            Respond to Copilot</code></pre>
+
+    <h3>Learning Objectives</h3>
+    <p>After completing this lab, you will be able to:</p>
+    <ul>
+        <li>Create an enterprise customer service agent using Microsoft Copilot Studio.</li>
+        <li>Configure Generative Answers using public websites as a Knowledge Source.</li>
+        <li>Create structured conversational Topics for custom business processes.</li>
+        <li>Pass inputs from Copilot Studio to a Power Automate flow.</li>
+        <li>Return dynamic values from Power Automate back to Copilot Studio.</li>
+        <li>Test and publish the completed solution.</li>
+    </ul>
+
+    <h3>Estimated Duration</h3>
+    <p>90–120 Minutes</p>
+
+    <h3>Prerequisites</h3>
+    <p>Before starting this lab, ensure the following requirements are met:</p>
+    <ul>
+        <li>Microsoft Copilot Studio access</li>
+        <li>Power Automate access</li>
+        <li>Microsoft 365 account</li>
+        <li>Basic understanding of conversational AI</li>
+        <li>Basic understanding of Power Platform</li>
+    </ul>
+
+    <hr>
+
+    <h2>Exercise 1 – Create the Customer Service Assistant</h2>
+    
+    <h3>Exercise Overview</h3>
+    <p>In this exercise, you will create the agent and configure its primary instructions. Copilot Studio allows us to generate an initial agent using natural language, significantly reducing development time while letting us refine the final solution to meet enterprise requirements.</p>
+
+    <h4>Task 1 – Create a New Agent</h4>
+    <ol>
+        <li>Open <strong>Microsoft Copilot Studio</strong>.</li>
+        <li>Select <strong>Create</strong> from the left navigation pane.</li>
+        <li>Select <strong>New agent</strong>.</li>
+    </ol>
+
+    <h4>Task 2 – Generate the Agent</h4>
+    <p>Use the following prompt to generate the initial agent:</p>
+    <pre><code>Create an AI Customer Service Assistant for Northwind Traders.
+
+The assistant should help customers with order tracking, return requests, and general product inquiries.
+
+It should answer general policy questions using generative answers and enterprise knowledge.
+
+For order tracking, it should collect the customer's Order Number and Email Address before triggering a workflow to check the status in the backend.
+
+Maintain a polite, helpful, and empathetic tone, suitable for premium customer service.
+
+Generate suggested prompts and instructions suitable for a customer service scenario.</code></pre>
+
+    <h4>Task 3 – Configure Agent Instructions</h4>
+    <ol>
+        <li>Navigate to the <strong>Overview</strong> page of your new agent.</li>
+        <li>Locate the <strong>Instructions</strong> section.</li>
+        <li>Replace any generated instructions with the following enterprise guidelines to ensure it behaves correctly:</li>
+    </ol>
+    <pre><code>You are the Northwind Traders Customer Service Assistant.
+
+Your responsibilities are:
+• Answer customer questions about returns, refunds, and shipping policies using the configured knowledge sources.
+• Help customers check their order status.
+• Never make up order details or policies. If the knowledge base does not contain the answer, politely state that you do not have that information.
+• Ask for one piece of information at a time when collecting details.
+• Always remain polite, empathetic, and professional.
+• When users ask about their order status, immediately invoke the Order Status topic.</code></pre>
+
+    <div class="tip"><strong>Trainer Note:</strong> Just like the Employee Assistant, Agent Instructions set the "System Prompt." They govern the personality, boundaries, and how the AI routes user intents to Knowledge or Topics.</div>
+
+    <hr>
+
+    <h2>Exercise 2 – Configure Knowledge Sources (Generative Answers)</h2>
+
+    <h3>Exercise Overview</h3>
+    <p>Knowledge Sources enable the AI to answer informational questions using enterprise documents or websites. For this lab, rather than uploading PDFs, we will configure Copilot Studio to use a public website to answer policy questions.</p>
+    
+    <p><strong>Knowledge vs. Topics:</strong></p>
+    <ul>
+        <li><strong>Knowledge Sources:</strong> Used for unstructured queries, such as "What is your refund policy?" or "How many days do I have to return an item?"</li>
+        <li><strong>Topics:</strong> Used for structured processes that require collecting parameters, like tracking an order.</li>
+    </ul>
+
+    <h4>Task 1 – Add a Web Knowledge Source</h4>
+    <ol>
+        <li>Open your agent and navigate to the <strong>Knowledge</strong> tab.</li>
+        <li>Select <strong>Add Knowledge</strong>.</li>
+        <li>Choose <strong>Public websites</strong>.</li>
+        <li>Enter the following URL to simulate the retail policy store: <code>https://learn.microsoft.com/en-us/microsoft-store/</code></li>
+        <li>Select <strong>Add</strong>.</li>
+        <li>Wait a few moments until the indexing status shows as complete.</li>
+    </ol>
+
+    <h4>Task 2 – Test Generative Answers</h4>
+    <p>Open the Test pane (top right) and ask the following questions:</p>
+    <ul>
+        <li><em>"What is the return policy?"</em></li>
+        <li><em>"How long do refunds take to process?"</em></li>
+        <li><em>"Can I cancel my order before it ships?"</em></li>
+    </ul>
+    <div class="note"><strong>Validation:</strong> The agent should dynamically generate responses based on the public Microsoft Store policy site. It should include citation links (like [1], [2]) pointing directly to the source page.</div>
+
+    <hr>
+
+    <h2>Exercise 3 – Create the Order Status Topic</h2>
+
+    <h3>Exercise Overview</h3>
+    <p>When a customer wants to check their order, the agent needs to ask for specific information (Order Number and Email) and then trigger a workflow to fetch the status. In this exercise, you will create that structured conversational flow.</p>
+
+    <h4>Conversation Flow</h4>
+    <pre><code>Customer
+
+↓
+
+Order Status Topic Triggered
+
+↓
+
+Collect Order Number
+
+↓
+
+Collect Email Address
+
+↓
+
+Call Power Automate Flow
+
+↓
+
+Return Status to Copilot
+
+↓
+
+Display Final Message to Customer</code></pre>
+
+    <h4>Task 1 – Create the Topic</h4>
+    <ol>
+        <li>Select <strong>Topics</strong> from the left menu.</li>
+        <li>Select <strong>Add a Topic</strong> > <strong>Blank Topic</strong>.</li>
+    </ol>
+    <table>
+        <tr>
+            <th>Property</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Topic Name</td>
+            <td>Check Order Status</td>
+        </tr>
+        <tr>
+            <td>Description</td>
+            <td>Collects the customer's order number and email to retrieve the shipping status.</td>
+        </tr>
+    </table>
+
+    <h4>Task 2 – Configure Trigger Phrases</h4>
+    <p>Add the following trigger phrases to train the AI's natural language understanding:</p>
+    <ul>
+        <li>Where is my order?</li>
+        <li>Check order status</li>
+        <li>Track my package</li>
+        <li>Has my item shipped?</li>
+        <li>Order update</li>
+    </ul>
+
+    <h4>Task 3 – Build the Conversation Flow</h4>
+    
+    <p><strong>Node 1 – Message</strong></p>
+    <ul>
+        <li><strong>Node Type:</strong> Message</li>
+        <li><strong>Message:</strong> <em>"I can definitely help you track your order. Let's get a few details first."</em></li>
+    </ul>
+    
+    <p><strong>Node 2 – Ask a Question</strong></p>
+    <ul>
+        <li><strong>Purpose:</strong> Collect Order Number</li>
+        <li><strong>Question:</strong> <em>"What is your Order Number? (e.g., ORD-12345)"</em></li>
+        <li><strong>Identify:</strong> Entire Response</li>
+        <li><strong>Save response as:</strong> <code>varOrderNumber</code></li>
+    </ul>
+
+    <p><strong>Node 3 – Ask a Question</strong></p>
+    <ul>
+        <li><strong>Purpose:</strong> Collect Customer Email</li>
+        <li><strong>Question:</strong> <em>"What email address did you use when placing the order?"</em></li>
+        <li><strong>Identify:</strong> Email</li>
+        <li><strong>Save response as:</strong> <code>varCustomerEmail</code></li>
+    </ul>
+
+    <p><strong>Node 4 – Message</strong></p>
+    <ul>
+        <li><strong>Node Type:</strong> Message</li>
+        <li><strong>Message:</strong> <em>"Thank you! Let me check our system for order {varOrderNumber} associated with {varCustomerEmail}..."</em></li>
+    </ul>
+    
+    <div class="tip"><strong>Trainer Note:</strong> Leave this topic open. We will add a Power Automate flow action in the next exercise.</div>
+
+    <hr>
+
+    <h2>Exercise 4 – Create the Order Status Retrieval Flow</h2>
+
+    <h3>Exercise Overview</h3>
+    <p>In a production scenario, you would query Dataverse, an SQL database, or an ERP system (like Dynamics 365) to fetch the order details. For this lab, we will use a Power Automate flow with conditional logic to simulate database responses based on the provided Order Number.</p>
+
+    <h4>Flow Architecture</h4>
+    <pre><code>Copilot Studio
+
+↓
+
+When Copilot Calls a Flow 
+(Inputs: OrderNumber, CustomerEmail)
+
+↓
+
+Condition (Does OrderNumber end with 1?)
+
+↓
+┌───────────────┴───────────────┐
+│                               │
+▼                               ▼
+Yes Branch                      No Branch
+│                               │
+▼                               ▼
+Compose (Shipped Message)       Compose (Processing Message)
+│                               │
+└───────────────┬───────────────┘
+                │
+                ▼
+         Respond to Copilot
+         (Output: OrderStatusMessage)</code></pre>
+
+    <h4>Task 1 – Create the Flow from Copilot Studio</h4>
+    <ol>
+        <li>Inside the <strong>Check Order Status</strong> topic, below the last message node, click the <strong>+</strong> icon to add a new node.</li>
+        <li>Select <strong>Call an action</strong>.</li>
+        <li>Select <strong>Create a flow</strong>.</li>
+        <li>Power Automate will open in a new tab. Rename the flow (top left) to: <code>Retrieve_Order_Status</code></li>
+    </ol>
+
+    <h4>Task 2 – Configure Flow Inputs</h4>
+    <p>In the <strong>When Copilot calls a flow</strong> trigger, add the following text inputs:</p>
+    <ul>
+        <li><code>OrderNumber</code> (Text)</li>
+        <li><code>CustomerEmail</code> (Text)</li>
+    </ul>
+
+    <h4>Task 3 – Add Conditional Simulation Logic</h4>
+    <ol>
+        <li>Click <strong>+ New step</strong> and add a <strong>Condition</strong> action.</li>
+        <li>Set the condition to check the simulated order status:</li>
+    </ol>
+    <table>
+        <tr>
+            <th>Left Value</th>
+            <th>Operator</th>
+            <th>Right Value</th>
+        </tr>
+        <tr>
+            <td>OrderNumber (from dynamic content)</td>
+            <td>ends with</td>
+            <td>1</td>
+        </tr>
+    </table>
+    
+    <p><strong>If Yes Branch (Simulate 'Shipped' Status):</strong></p>
+    <ol>
+        <li>Add a <strong>Compose</strong> action.</li>
+        <li>Rename it to: <code>Shipped Response Message</code></li>
+        <li>Content: <br><em>"Great news! Your order @{triggerBody()['text']} has shipped and will arrive in 2-3 business days. The tracking carrier is FedEx. A notification will be sent to @{triggerBody()['text_1']}."</em></li>
+    </ol>
+    
+    <p><strong>If No Branch (Simulate 'Processing' Status):</strong></p>
+    <ol>
+        <li>Add a <strong>Compose</strong> action.</li>
+        <li>Rename it to: <code>Processing Response Message</code></li>
+        <li>Content: <br><em>"Your order @{triggerBody()['text']} is currently processing in our warehouse. You will receive an email update at @{triggerBody()['text_1']} as soon as it ships."</em></li>
+    </ol>
+
+    <h4>Task 4 – Return Values to Copilot</h4>
+    <p>We need to send the resulting text back to Copilot Studio.</p>
+    <ol>
+        <li>In the <strong>Respond to Copilot</strong> action at the bottom of the flow, add a new output.</li>
+        <li>Type: <strong>Text</strong></li>
+        <li>Name: <code>OrderStatusMessage</code></li>
+        <li>Value: For this value, we need an expression to output the correct Compose action based on the condition. Click into the Value field, go to the <strong>Expression</strong> tab, and paste the following formula:</li>
+    </ol>
+    <pre><code>if(equals(body('Condition'), true), outputs('Shipped_Response_Message'), outputs('Processing_Response_Message'))</code></pre>
+    <div class="note"><strong>Note:</strong> Ensure the names in the <code>outputs()</code> functions match the exact names of your Compose actions with underscores replacing spaces.</div>
+    
+    <p>Save the Flow. Wait for it to confirm saving, and then return to the Copilot Studio tab.</p>
+
+    <hr>
+
+    <h2>Exercise 5 – Connect the Flow to the Topic</h2>
+
+    <h3>Exercise Overview</h3>
+    <p>After creating the flow, we must connect it to the topic so that the conversational inputs are passed to Power Automate, and the returned status is displayed back to the customer.</p>
+
+    <h4>Task 1 – Map Inputs</h4>
+    <ol>
+        <li>Back in your <strong>Check Order Status</strong> topic, click the <strong>+</strong> icon under your last message.</li>
+        <li>Select <strong>Call an action</strong>.</li>
+        <li>Select the newly created <strong>Retrieve_Order_Status</strong> flow.</li>
+        <li>Map the topic variables to the flow inputs:</li>
+    </ol>
+    <table>
+        <tr>
+            <th>Flow Input</th>
+            <th>Copilot Variable</th>
+        </tr>
+        <tr>
+            <td>OrderNumber</td>
+            <td>varOrderNumber</td>
+        </tr>
+        <tr>
+            <td>CustomerEmail</td>
+            <td>varCustomerEmail</td>
+        </tr>
+    </table>
+
+    <h4>Task 2 – Display Confirmation</h4>
+    <ol>
+        <li>The flow will automatically generate an output variable named <code>OrderStatusMessage</code>.</li>
+        <li>Add a <strong>Message</strong> node immediately after the Action node.</li>
+        <li>Insert the variable into the message: <code>{OrderStatusMessage}</code></li>
+        <li>Add a final <strong>Message</strong> node: <em>"Is there anything else I can help you with today? I can answer questions regarding returns or policy information."</em></li>
+        <li>Click <strong>Save</strong> in the top right corner.</li>
+    </ol>
+
+    <hr>
+
+    <h2>Exercise 6 – Publish and Test</h2>
+
+    <h3>Task 1 – Test the Order Status Retrieval</h3>
+    <ol>
+        <li>Open the Test pane and click the <strong>Refresh</strong> icon at the top to clear any previous conversation.</li>
+        <li>Type: <em>"Can you track my package?"</em></li>
+        <li>The agent should ask for your Order Number. Enter: <strong>ORD-991</strong></li>
+        <li>The agent should ask for your Email. Enter: <strong>test@example.com</strong></li>
+        <li><strong>Verify:</strong> Because the order number ends in "1", the flow should trigger the Yes condition and return the "Shipped" message.</li>
+        <li>Click Refresh again.</li>
+        <li>Type: <em>"Check order status"</em></li>
+        <li>Enter Order Number: <strong>ORD-992</strong></li>
+        <li>Enter Email: <strong>demo@contoso.com</strong></li>
+        <li><strong>Verify:</strong> Because the order number does not end in "1", the flow should trigger the No condition and return the "Processing" message.</li>
+    </ol>
+
+    <h3>Task 2 – Test Knowledge Hand-offs</h3>
+    <p>To ensure the agent switches smoothly between Topics and Knowledge:</p>
+    <ol>
+        <li>Ask: <em>"If my item hasn't shipped, can I cancel it for a refund?"</em></li>
+        <li><strong>Verify:</strong> The agent should seamlessly query the public Knowledge Source and provide policy information regarding refunds.</li>
+    </ol>
+
+    <h3>Task 3 – Publish the Agent</h3>
+    <ol>
+        <li>Select <strong>Publish</strong> from the left navigation menu.</li>
+        <li>Click the large <strong>Publish</strong> button.</li>
+        <li>Wait until publishing completes successfully.</li>
+        <li>Your agent is now live and ready to be deployed to channels like a corporate website or Microsoft Teams!</li>
+    </ol>
+
+    <h3>Validation Checklist</h3>
+    <table>
+        <tr>
+            <th>Validation Item</th>
+            <th>Status</th>
+        </tr>
+        <tr>
+            <td>Customer Service Agent Created</td>
+            <td>☐</td>
+        </tr>
+        <tr>
+            <td>Instructions Configured</td>
+            <td>☐</td>
+        </tr>
+        <tr>
+            <td>Web Knowledge Source Configured</td>
+            <td>☐</td>
+        </tr>
+        <tr>
+            <td>Order Status Topic Created</td>
+            <td>☐</td>
+        </tr>
+        <tr>
+            <td>Order Status Power Automate Flow Created</td>
+            <td>☐</td>
+        </tr>
+        <tr>
+            <td>Knowledge Base Tested Successfully</td>
+            <td>☐</td>
+        </tr>
+        <tr>
+            <td>Order Flow Tested Successfully (Shipped & Processing)</td>
+            <td>☐</td>
+        </tr>
+        <tr>
+            <td>Agent Published</td>
+            <td>☐</td>
+        </tr>
+    </table>
+
+    <div class="tip"><strong>Congratulations!</strong> You have successfully built a robust Customer Service Assistant leveraging Copilot Studio's Generative AI capabilities and automated Data Retrieval through Power Automate.</div>
+
+    <hr>
+    
+    <h2>Now let's see how to create a simple agent using Microsoft Foundry</h2>
+    <h3>Exercise 4 – Create a Microsoft Foundry Agent</h3>
+    
+    <h4>Exercise Overview</h4>
+    <p>In the previous lab, you built an Enterprise Employee Assistant using Microsoft Copilot Studio to manage conversations, knowledge, and business workflows.</p>
+    <p>Microsoft Foundry also provides the capability to create AI Agents. Unlike Copilot Studio agents, Foundry agents are primarily designed to leverage AI models for reasoning, analysis, summarization, and content generation.</p>
+    <p>In this exercise, you will create a simple AI agent to explore the agent capabilities available in Microsoft Foundry. The agent will analyze IT support incidents and generate structured recommendations. This complements the Copilot Studio solution by demonstrating how AI reasoning can be separated from business workflows.</p>
+
+    <h4>Learning Objectives</h4>
+    <p>After completing this exercise, you will be able to:</p>
+    <ul>
+        <li>Create an AI Agent in Microsoft Foundry.</li>
+        <li>Configure basic agent properties.</li>
+        <li>Define agent instructions.</li>
+        <li>Select a deployed AI model.</li>
+        <li>Test the agent using enterprise scenarios.</li>
+    </ul>
+
+    <h4>Task 0 – Prepare the Microsoft Foundry Environment</h4>
+    <p>Before creating an AI agent, you must first prepare your Microsoft Foundry environment. This includes signing in to the Microsoft Foundry portal, creating a project, and understanding the Azure resources that support your AI solution.</p>
+    <p>Unlike Microsoft Copilot Studio, where you can start building an agent immediately, Microsoft Foundry requires a project that acts as the workspace for all AI development activities. Everything you build during this lab—including model deployments, agents, playground sessions, and evaluations—will be stored inside this project.</p>
+    
+    <h5>Step 1 – Open Microsoft Foundry</h5>
+    <ol>
+        <li>Open your preferred web browser and navigate to: <a href="https://ai.azure.com">https://ai.azure.com</a></li>
+        <li>Sign in using your Azure account.</li>
+    </ol>
+    <div class="tip"><strong>Trainer Note:</strong> Ensure participants are using the new Microsoft Foundry experience. If your organization still has access to the classic Azure AI Foundry interface, switch to the New Foundry experience before continuing. The remainder of this lab is based on the new interface.</div>
+
+    <h5>Step 2 – Create a New Project</h5>
+    <p>After signing in, Microsoft Foundry displays the home page. Select <strong>Create Project</strong>.</p>
+    <p>A project is the primary workspace where you develop AI solutions. It contains: AI Agents, Model Deployments, Playground sessions, Prompt assets, Evaluations, and Connections. Think of a Project as the folder that contains everything related to one AI solution. For this lab, the project will contain the Enterprise Operations Intelligence Agent.</p>
+
+    <h5>Step 3 – Configure the Project</h5>
+    <p>Complete the project configuration using values similar to the following:</p>
+    <table>
+        <tr>
+            <th>Property</th>
+            <th>Example Value</th>
+            <th>Explanation</th>
+        </tr>
+        <tr>
+            <td>Project Name</td>
+            <td>Enterprise Employee Assistant AI</td>
+            <td>A friendly name used to identify the AI project.</td>
+        </tr>
+        <tr>
+            <td>Azure Subscription</td>
+            <td>Your Azure Subscription</td>
+            <td>The Azure subscription that owns and bills the resources used by the project.</td>
+        </tr>
+        <tr>
+            <td>Resource Group</td>
+            <td>Create new: Contoso-AI-RG</td>
+            <td>A logical container that groups related Azure resources for easier management.</td>
+        </tr>
+        <tr>
+            <td>Region</td>
+            <td>Select a supported Azure region</td>
+            <td>Determines where the AI resources are created. Model availability depends on the selected region.</td>
+        </tr>
+    </table>
+    <div class="note"><strong>Trainer Note:</strong> The available regions and models depend on your Azure subscription and permissions. If a preferred region does not support the required model, select another supported region.</div>
+
+    <h5>Understanding the Configuration</h5>
+    <ul>
+        <li><strong>Azure Subscription:</strong> The billing and management boundary for Azure resources. All services created during this lab are associated with the selected subscription.</li>
+        <li><strong>Resource Group:</strong> A logical container that organizes related Azure resources (e.g., Azure AI services, Storage, Monitoring, Networking). Keeping them in the same Resource Group makes management and cleanup easier.</li>
+        <li><strong>Region:</strong> The physical Azure datacenter where your AI resources are deployed. Choosing a supported region is important because not every AI model is available in every Azure region.</li>
+        <li><strong>Project:</strong> Your Microsoft Foundry workspace. Everything created during this lab is organized within this project.</li>
+    </ul>
+
+    <h5>Step 4 – Create the Project</h5>
+    <ol>
+        <li>After reviewing the configuration, select <strong>Create</strong>.</li>
+        <li>Wait for the provisioning process to complete (this may take several minutes).</li>
+    </ol>
+
+    <h5>Step 5 – Verify the Project</h5>
+    <p>Once provisioning is complete, the Project dashboard opens automatically. Verify that you can access the following sections: Overview, Agents, Models, Playgrounds, Assets, Evaluations (if available), and Management.</p>
+    <div class="note"><strong>Trainer Note:</strong> The exact navigation options may vary slightly depending on your tenant and the Microsoft Foundry version.</div>
+
+    <h5>Expected Outcome</h5>
+    <p>At the end of this task:</p>
+    <ul>
+        <li>You are signed in to Microsoft Foundry.</li>
+        <li>A new project has been created.</li>
+        <li>The required Azure resources have been provisioned.</li>
+        <li>The project dashboard is ready for AI development.</li>
+    </ul>
+
+    <h5>Why Are We Doing This?</h5>
+    <p>Before building an AI agent, Microsoft Foundry needs a project to organize all development activities. This project acts as the central workspace for the entire AI solution, allowing developers to manage models, agents, prompts, evaluations, and other assets in one place.</p>
+
+    <h4>Task 1 – Create a New Agent</h4>
+    <p>Within your Microsoft Foundry project:</p>
+    <ol>
+        <li>Navigate to the <strong>Agents</strong> section.</li>
+        <li>Select <strong>Create Agent</strong>.</li>
+        <li>Create a new agent using the following configuration:</li>
+    </ol>
+    <table>
+        <tr>
+            <th>Property</th>
+            <th>Value</th>
+        </tr>
+        <tr>
+            <td>Agent Name</td>
+            <td>Enterprise Operations Intelligence Agent</td>
+        </tr>
+        <tr>
+            <td>Description</td>
+            <td>AI agent for analyzing IT support incidents and generating structured recommendations.</td>
+        </tr>
+        <tr>
+            <td>Model</td>
+            <td>Select the conversational model deployed in Exercise 3</td>
+        </tr>
+    </table>
+    <div class="note"><strong>Trainer Note:</strong> The available models depend on your Azure subscription and region. Use the model deployment created earlier in this lab.</div>
+
+    <h4>Task 2 – Configure the Agent Instructions</h4>
+    <p>In the Instructions section, enter the following prompt:</p>
+    <pre><code>You are an Enterprise Operations Intelligence Agent for Contoso Corporation.
+
+Your responsibility is to analyze IT support incidents submitted by employees.
+
+For every request, generate your response using the following format:
+
+• Incident Summary
+• Incident Category
+• Business Impact
+• Suggested Priority (Low, Medium, High)
+• Recommended Next Steps
+
+Only use the information provided by the user.
+
+Do not invent technical information or company policies.
+
+If sufficient information is not available, clearly indicate what additional information is required.
+
+Always respond in a professional business tone.</code></pre>
+
+    <h4>Task 3 – Save the Agent</h4>
+    <ol>
+        <li>Review the agent configuration.</li>
+        <li>Select <strong>Create</strong> or <strong>Save</strong> (depending on the current Microsoft Foundry interface).</li>
+        <li>Wait until the agent is ready.</li>
+    </ol>
+
+    <h4>Task 4 – Test the Agent</h4>
+    <p>Use the following prompts to verify the agent.</p>
+    
+    <p><strong>Test Scenario 1</strong></p>
+    <ul>
+        <li><strong>Prompt:</strong> <em>"My Outlook crashes every time I attach a PDF file. The issue started after yesterday's Windows update. Restarting my laptop did not fix the problem."</em></li>
+        <li><strong>Expected Response:</strong> The response should include: Incident Summary, Incident Category, Business Impact, Suggested Priority, Recommended Next Steps.</li>
+    </ul>
+    
+    <p><strong>Test Scenario 2</strong></p>
+    <ul>
+        <li><strong>Prompt:</strong> <em>"I cannot connect to the company VPN while working from home. I have restarted my laptop, but the issue still persists."</em></li>
+        <li><strong>Expected Response:</strong> The response should identify: Network/VPN issue, Business impact on remote work, Appropriate priority, Initial troubleshooting recommendations.</li>
+    </ul>
+
+    <h4>Validation</h4>
+    <p>Verify that:</p>
+    <ul>
+        <li>✅ The agent is created successfully.</li>
+        <li>✅ The deployed model is associated with the agent.</li>
+        <li>✅ The agent follows the configured instructions.</li>
+        <li>✅ Responses are structured and consistent.</li>
+        <li>✅ The agent requests additional information when the prompt lacks sufficient details.</li>
+    </ul>
+
+    <h4>Enterprise Discussion</h4>
+    <p>Although this agent is simple, it demonstrates an important architectural concept.</p>
+    <ul>
+        <li><strong>Microsoft Copilot Studio</strong> is used to build user-facing conversational applications with topics, knowledge, and workflow automation.</li>
+        <li><strong>Microsoft Foundry Agents</strong> are used to develop and evaluate AI capabilities such as analysis, summarization, classification, and content generation.</li>
+    </ul>
+    <p>In a production environment, a Copilot Studio application or a Power Automate flow can invoke a Foundry Agent to perform advanced AI reasoning before continuing the business workflow.</p>
+
+</body>
+</html>

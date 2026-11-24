@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise AI Automation & Copilot Studio Masterclass - Lab 1</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            mermaid.initialize({ startOnLoad: true, theme: 'default' });
+
+            // Pre blocks copy button
+            document.querySelectorAll('pre.copyable-block').forEach(pre => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'copy-wrapper';
+                pre.parentNode.insertBefore(wrapper, pre);
+                wrapper.appendChild(pre);
+
+                const btn = document.createElement('button');
+                btn.className = 'copy-btn';
+                btn.innerText = 'Copy';
+                btn.onclick = () => {
+                    navigator.clipboard.writeText(pre.innerText).then(() => {
+                        btn.innerText = 'Copied!';
+                        setTimeout(() => btn.innerText = 'Copy', 2000);
+                    });
+                };
+                wrapper.appendChild(btn);
+            });
+
+            // Inline code copy
+            document.querySelectorAll('code.copyable').forEach(code => {
+                code.title = "Click to copy";
+                code.onclick = () => {
+                    navigator.clipboard.writeText(code.innerText).then(() => {
+                        const originalBg = code.style.background;
+                        code.style.background = '#DFF6DD';
+                        setTimeout(() => code.style.background = originalBg, 1000);
+                    });
+                };
+            });
+        });
+    </script>
+    <style>
+        :root {
+            --ms-blue: #0078D4;
+            --ms-dark-blue: #005A9E;
+            --ms-light-blue: #EFF6FC;
+            --text-primary: #242424;
+            --text-secondary: #5E5E5E;
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #FAFAFA;
+            --border-color: #E0E0E0;
+            --success-color: #107C10;
+            --success-bg: #DFF6DD;
+            --warning-color: #D83B01;
+            --warning-bg: #FDF3F0;
+            --note-bg: #F3F2F1;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            color: var(--text-primary);
+            line-height: 1.6;
+            background: var(--bg-primary);
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2rem 4rem;
+            counter-reset: h2;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--ms-dark-blue);
+            border-bottom: 3px solid var(--ms-blue);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            counter-reset: h3;
+            color: var(--ms-dark-blue);
+            margin-top: 3.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        h2:not(.no-number)::before {
+            counter-increment: h2;
+            content: counter(h2) ". ";
+        }
+
+        h3 {
+            counter-reset: h4;
+            color: var(--ms-blue);
+            margin-top: 2.5rem;
+        }
+        h3:not(.no-number)::before {
+            counter-increment: h3;
+            content: counter(h2) "." counter(h3) " ";
+        }
+
+        h4 {
+            margin-top: 2rem;
+            color: var(--text-primary);
+        }
+        h4:not(.no-number)::before {
+            counter-increment: h4;
+            content: counter(h2) "." counter(h3) "." counter(h4) " ";
+        }
+
+        .meta-info {
+            background-color: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 6px;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--ms-blue);
+        }
+
+        .meta-info p {
+            margin: 0.5rem 0;
+            font-weight: 500;
+        }
+
+        /* Lists */
+        ul, ol {
+            margin-bottom: 1.5rem;
+            padding-left: 2rem;
+        }
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Table of Contents */
+        .toc {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            border: 1px solid var(--border-color);
+        }
+        .toc ul { list-style: none; padding-left: 1.5rem; }
+        .toc > ul { padding-left: 0; }
+        .toc a { color: var(--ms-blue); text-decoration: none; font-weight: 500; }
+        .toc a:hover { text-decoration: underline; }
+        .toc li { margin-bottom: 0.5rem; }
+
+        /* Callout Boxes */
+        .callout {
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-left: 4px solid;
+            border-radius: 4px;
+            background-color: var(--note-bg);
+            page-break-inside: avoid;
+        }
+        .callout-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .callout p:last-child { margin-bottom: 0; }
+        .callout.tip { border-color: var(--ms-blue); background-color: var(--ms-light-blue); }
+        .callout.tip .callout-title { color: var(--ms-dark-blue); }
+        .callout.note { border-color: var(--text-secondary); }
+        .callout.important { border-color: var(--warning-color); background-color: var(--warning-bg); }
+        .callout.important .callout-title { color: #A4262C; }
+        .callout.success { border-color: var(--success-color); background-color: var(--success-bg); }
+        .callout.success .callout-title { color: var(--success-color); }
+
+        /* Business Scenario Card */
+        .business-scenario {
+            background: linear-gradient(135deg, #0078D4, #005A9E);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 8px;
+            margin: 3rem 0;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        .business-scenario h2, .business-scenario h3 { color: white; border-bottom: none; }
+        .business-scenario h2 { border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 1rem; }
+        .business-scenario p, .business-scenario li { color: #F3F2F1; }
+        
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: var(--bg-primary);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            page-break-inside: avoid;
+        }
+        th, td {
+            padding: 1rem 1.5rem;
+            border: 1px solid var(--border-color);
+            text-align: left;
+        }
+        th {
+            background-color: var(--bg-secondary);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Copyable elements */
+        .copy-wrapper {
+            position: relative;
+            margin: 1.5rem 0;
+            page-break-inside: avoid;
+        }
+        pre.copyable-block {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+        code.copyable {
+            background: #EAEAEA;
+            padding: 0.3rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #C83B50;
+        }
+        code.copyable:hover { background: #D4D4D4; }
+
+        .copy-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: white;
+            border: 1px solid var(--border-color);
+            padding: 0.4rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--ms-blue);
+            transition: all 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .copy-btn:hover { background: var(--ms-light-blue); }
+
+        /* Accordions */
+        details {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            transition: all 0.3s;
+        }
+        details[open] {
+            background: var(--bg-primary);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        summary {
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+            color: var(--ms-dark-blue);
+            font-size: 1.1rem;
+        }
+        details > p, details > table { margin-top: 1rem; }
+
+        /* Print Styles */
+        @media print {
+            @page { size: A4; margin: 20mm; }
+            body { padding: 0; max-width: 100%; background: white; font-size: 10pt; }
+            .business-scenario {
+                background: white;
+                color: black;
+                border: 2px solid var(--ms-blue);
+                box-shadow: none;
+            }
+            .business-scenario h2, .business-scenario h3 { color: var(--ms-blue); }
+            .business-scenario p, .business-scenario li { color: black; }
+            .copy-btn { display: none; }
+            a { text-decoration: none; color: black; }
+            h2, h3, h4 { page-break-after: avoid; }
+            table, pre, .callout, img { page-break-inside: avoid; }
+            .mermaid { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1 class="no-number">Enterprise AI Automation & Copilot Studio Masterclass</h1>
+
+    <div class="meta-info">
+        <p><strong>Module:</strong> Day 1</p>
+        <p><strong>Lab:</strong> Lab 1</p>
+        <p><strong>Lab Name:</strong> Enterprise Procurement Request Automation (Automated Cloud Flow)</p>
+    </div>
+
+    <div class="toc">
+        <h2 class="no-number">Table of Contents</h2>
+        <ul>
+            <li><a href="#lab-overview">Lab Overview</a></li>
+            <li><a href="#business-scenario">Business Scenario</a></li>
+            <li><a href="#architecture-diagram">Architecture Diagram</a></li>
+            <li><a href="#exercise-1">Exercise 1: Step-by-Step Implementation</a>
+                <ul>
+                    <li><a href="#ex1-task1">Task 1: Create the Automated Cloud Flow and Configure the Trigger</a></li>
+                    <li><a href="#ex1-task2">Task 2: Extract and Save the Attachment to OneDrive</a></li>
+                    <li><a href="#ex1-task3">Task 3: Send an Acknowledgement Email to the Requester</a></li>
+                    <li><a href="#ex1-task4">Task 4: Notify the Procurement Team</a></li>
+                </ul>
+            </li>
+            <li><a href="#exercise-2">Exercise 2: Testing and Validation</a>
+                <ul>
+                    <li><a href="#ex2-task1">Task 1: Send the Test Email</a></li>
+                    <li><a href="#ex2-task2">Task 2: Verify Execution and Expected Outputs</a></li>
+                </ul>
+            </li>
+            <li><a href="#troubleshooting">🛠 Troubleshooting</a></li>
+            <li><a href="#best-practices">Best Practices & Enterprise Discussion</a></li>
+            <li><a href="#knowledge-check">Knowledge Check</a></li>
+            <li><a href="#summary">Summary</a></li>
+            <li><a href="#references">Microsoft Learn References</a></li>
+        </ul>
+    </div>
+
+    <h2 id="lab-overview">Lab Overview</h2>
+    <p>Welcome to <strong>Lab 1: Enterprise Procurement Request Automation</strong>. In this lab, you will build an Automated Cloud Flow in Microsoft Power Automate to streamline the initial stages of a procurement process. You will learn how to trigger flows based on specific email conditions, extract attachments, save them to cloud storage, and send automated notifications.</p>
+
+    <h3 class="no-number">Business Objectives</h3>
+    <ul>
+        <li>Eliminate manual data entry and email triaging for the Procurement Team.</li>
+        <li>Ensure all procurement requests containing attachments are securely stored in a centralized location (OneDrive for Business).</li>
+        <li>Improve the employee experience by providing immediate, automated acknowledgements for their requests.</li>
+        <li>Standardize the intake process for IT and hardware procurement.</li>
+    </ul>
+
+    <h3 class="no-number">Learning Objectives</h3>
+    <p>By completing this lab, you will be able to:</p>
+    <ul>
+        <li>Navigate the Microsoft Power Automate maker portal.</li>
+        <li>Create an Automated Cloud Flow from scratch.</li>
+        <li>Configure the <strong>Office 365 Outlook</strong> connector using the <em>When a new email arrives (V3)</em> trigger with advanced subject and attachment filtering.</li>
+        <li>Configure the <strong>OneDrive for Business</strong> connector to dynamically create files.</li>
+        <li>Utilize <strong>Dynamic Content</strong> to pass data between actions.</li>
+        <li>Configure the <em>Send an email (V2)</em> action to send formatted HTML emails.</li>
+        <li>Test, validate, and monitor flow execution using Run History.</li>
+    </ul>
+
+    <h3 class="no-number">Lab Details</h3>
+    <ul>
+        <li><strong>Estimated Duration:</strong> 45 - 60 minutes</li>
+        <li><strong>Difficulty Level:</strong> Beginner to Intermediate</li>
+        <li><strong>Prerequisites:</strong> Basic understanding of Microsoft 365, Outlook, and OneDrive.</li>
+        <li><strong>Software Required:</strong> A modern web browser (Microsoft Edge or Google Chrome recommended).</li>
+        <li><strong>Microsoft Licensing Requirements:</strong> Microsoft 365 E3/E5 or Power Automate Premium/Per User license. This lab uses standard connectors, so a seeded Microsoft 365 license is sufficient.</li>
+    </ul>
+
+    <div class="business-scenario" id="business-scenario">
+        <h2 class="no-number">Business Scenario</h2>
+        <p>Contoso Electronics Pvt. Ltd. is a rapidly growing technology company where employees submit procurement requests for laptops, monitors, software licenses, accessories, and other IT equipment through Outlook email.</p>
+        <p>Currently, the Procurement Team manually performs the following tasks:</p>
+        <ul>
+            <li>Opens every procurement request email.</li>
+            <li>Downloads and stores the quotation or supporting document.</li>
+            <li>Sends an acknowledgement email to the requester.</li>
+            <li>Forwards the request to the Procurement Team for further processing.</li>
+        </ul>
+        <p>As the number of requests grows, this manual process becomes repetitive, time-consuming, and increases the chances of missing important requests.</p>
+        <p>To improve efficiency, the organization has decided to automate the first stage of the procurement process using Microsoft Power Automate.</p>
+        <p>In this lab, you will build an Automated Cloud Flow that monitors the Outlook inbox, detects procurement request emails, saves the attached quotation in OneDrive, sends an acknowledgement email to the employee, and notifies the Procurement Team automatically.</p>
+    </div>
+
+    <h2 id="architecture-diagram">Architecture Diagram</h2>
+    <p><em>High-level architecture showing Office 365 Outlook triggering Power Automate, which then interacts with OneDrive for Business and sends outbound emails.</em></p>
+    <div class="mermaid">
+    graph TD
+        A[Intercept incoming email securely] --> B{Verify attachment exists?}
+        B -- Yes --> C[Extract and save attachment to OneDrive folder]
+        B -- No --> End[Skip Process]
+        C --> D[Send acknowledgement email to employee]
+        D --> E[Send notification email to Procurement Team]
+        E --> F[Log successful execution in Run History]
+    </div>
+
+    <h2 id="exercise-1">Exercise 1: Step-by-Step Implementation</h2>
+    <p>In this exercise, you will build the automated cloud flow from the ground up.</p>
+
+    <h3 id="ex1-task1">Task 1: Create the Automated Cloud Flow and Configure the Trigger</h3>
+    <p><strong>Reason why this step is required:</strong> Every flow must have a trigger. An automated flow requires an event to start it. In this scenario, the event is the arrival of a specific email in an Office 365 Outlook inbox.</p>
+
+    <ol>
+        <li>Open your web browser and navigate to the Power Automate maker portal: <a href="https://make.powerautomate.com" target="_blank">https://make.powerautomate.com</a>.</li>
+        <li>Ensure you are in the correct environment (check the top right corner).</li>
+        <li>On the left navigation pane, select <strong>Create</strong>.</li>
+        <li>Under the <em>Start from blank</em> section, select <strong>Automated cloud flow</strong>.</li>
+        <li>In the <em>Build an automated cloud flow</em> dialog box, enter the following details:</li>
+    </ol>
+    
+    <table>
+        <thead>
+            <tr><th>Field</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Flow Name</td><td><code class="copyable">Procurement Request Automation</code></td></tr>
+            <tr><td>Choose your flow's trigger</td><td><code class="copyable">When a new email arrives (V3)</code></td></tr>
+            <tr><td>Connector</td><td><code class="copyable">Office 365 Outlook</code></td></tr>
+        </tbody>
+    </table>
+
+    <ol start="6">
+        <li>Click the <strong>Create</strong> button. The Power Automate designer will open.</li>
+        <li>Click on the <strong>When a new email arrives (V3)</strong> trigger card to expand its properties.</li>
+        <li>Click on <strong>Show advanced options</strong> to reveal the filtering parameters.</li>
+        <li>Configure the trigger with the exact values below:</li>
+    </ol>
+
+    <table>
+        <thead>
+            <tr><th>Field</th><th>Value</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Folder</td><td><code class="copyable">Inbox</code></td><td>Leave as default or select a specific folder if testing elsewhere.</td></tr>
+            <tr><td>Include Attachments</td><td><code class="copyable">Yes</code></td><td>Ensures the flow retrieves the actual file content, not just metadata.</td></tr>
+            <tr><td>Only with Attachments</td><td><code class="copyable">Yes</code></td><td>We only want to process requests that contain quotes or requirement documents.</td></tr>
+            <tr><td>Subject Filter</td><td><code class="copyable">Purchase Request</code></td><td>Critical: ensures the flow only triggers for relevant emails.</td></tr>
+        </tbody>
+    </table>
+
+    <div class="callout tip">
+        <div class="callout-title">💡 Tip</div>
+        <p>Using Trigger Filters (like Subject Filter) is a Microsoft Best Practice. It is vastly superior to triggering on <em>every</em> email and using a Condition action later. Trigger filters prevent the flow from running unnecessarily, saving your daily API request limits and improving performance.</p>
+    </div>
+
+    <h3 id="ex1-task2">Task 2: Extract and Save the Attachment to OneDrive</h3>
+    <p><strong>Reason why this step is required:</strong> The business requirement mandates that all quotes and requirement documents are centralized. We need to iterate through any attachments on the email and save them to OneDrive for Business.</p>
+
+    <ol>
+        <li>Below your trigger, click the <strong>+ New step</strong> button.</li>
+        <li>In the <em>Choose an operation</em> search box, type <code class="copyable">Create file</code>.</li>
+        <li>Select the <strong>Create file</strong> action under the <strong>OneDrive for Business</strong> connector.</li>
+        <li>Configure the <strong>Create file</strong> action using the following settings:</li>
+    </ol>
+
+    <table>
+        <thead>
+            <tr><th>Field</th><th>Value</th><th>Instructions</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Folder Path</td><td><code class="copyable">/ProcurementRequests</code></td><td>Click the folder icon. Navigate to root and select or create this folder.</td></tr>
+            <tr><td>File Name</td><td><code class="copyable">Attachments Name</code></td><td>Select from the <strong>Dynamic content</strong> pane.</td></tr>
+            <tr><td>File Content</td><td><code class="copyable">Attachments Content</code></td><td>Select from the <strong>Dynamic content</strong> pane.</td></tr>
+        </tbody>
+    </table>
+
+    <div class="callout important">
+        <div class="callout-title">⚠️ Important</div>
+        <p>As soon as you select <strong>Attachments Name</strong> or <strong>Attachments Content</strong>, Power Automate will automatically wrap your <strong>Create file</strong> action in an <strong>Apply to each</strong> loop.</p>
+        <p><em>Why does this happen?</em> An email can have multiple attachments. The output of the trigger is an <em>array</em> (a list) of attachments. Power Automate recognizes this and intelligently creates a loop to process every attachment in that array one by one.</p>
+    </div>
+
+    <div class="callout note">
+        <div class="callout-title">📝 Note: Understanding Dynamic Content</div>
+        <p>Dynamic content allows you to use variables and outputs from previous steps in your flow. Instead of hardcoding values, you pass data dynamically. For example, <code class="copyable">Attachments Name</code> guarantees the file in OneDrive will have the exact same name as the file attached to the email.</p>
+    </div>
+
+    <h3 id="ex1-task3">Task 3: Send an Acknowledgement Email to the Requester</h3>
+    <p><strong>Reason why this step is required:</strong> To improve employee experience, we must acknowledge receipt of their request automatically.</p>
+
+    <ol>
+        <li>Ensure you are <strong>outside</strong> the <em>Apply to each</em> loop. (Click <strong>+ New step</strong> at the very bottom of the designer, below the loop container).</li>
+        <li>Search for <code class="copyable">Send an email</code>.</li>
+        <li>Select <strong>Send an email (V2)</strong> under the <strong>Office 365 Outlook</strong> connector.</li>
+        <li>Configure the acknowledgement email:</li>
+    </ol>
+
+    <table>
+        <thead>
+            <tr><th>Field</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>To</td><td><code class="copyable">From</code> (Select from Dynamic content)</td></tr>
+            <tr><td>Subject</td><td><code class="copyable">RE: Your Procurement Request has been received</code></td></tr>
+            <tr><td>Body</td><td>Enter the text below using dynamic content where indicated</td></tr>
+        </tbody>
+    </table>
+
+<pre class="copyable-block">Hello,
+
+Thank you for your request. 
+
+This is an automated confirmation that the Procurement Team has received your email with the subject: &lt;Insert Dynamic Content: Subject&gt;. 
+
+We have successfully logged your request and securely stored your attachment(s). Our team will review the requirements and contact you shortly with the next steps.
+
+Thank you,
+Automated Procurement System
+Contoso Electronics</pre>
+
+    <h3 id="ex1-task4">Task 4: Notify the Procurement Team</h3>
+    <p><strong>Reason why this step is required:</strong> The Procurement Team needs to know that a new request is ready for processing, without having to monitor the inbox manually.</p>
+
+    <ol>
+        <li>Click <strong>+ New step</strong> below the acknowledgement email action.</li>
+        <li>Search for and select <strong>Send an email (V2)</strong> (Office 365 Outlook connector).</li>
+        <li>Configure the notification email:</li>
+    </ol>
+
+    <table>
+        <thead>
+            <tr><th>Field</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>To</td><td><code class="copyable">procurement@contoso.com</code> (Use your own email for testing)</td></tr>
+            <tr><td>Subject</td><td><code class="copyable">NEW PROCUREMENT REQUEST: &lt;Insert Dynamic Content: Subject&gt;</code></td></tr>
+            <tr><td>Body</td><td>Enter the text below using dynamic content where indicated</td></tr>
+        </tbody>
+    </table>
+
+<pre class="copyable-block">Team,
+
+A new procurement request has been received and logged.
+
+Requested By: &lt;Insert Dynamic Content: From&gt;
+Original Subject: &lt;Insert Dynamic Content: Subject&gt;
+Date Received: &lt;Insert Dynamic Content: Received Time&gt;
+
+The associated attachments have been securely saved to the ProcurementRequests folder in OneDrive.
+
+Please review the original email below for further details:
+
+&lt;Insert Dynamic Content: Body&gt;
+
+System Administrator</pre>
+
+    <ol start="4">
+        <li>Click <strong>Save</strong> in the top right corner of the flow designer.</li>
+        <li>Wait for the green banner indicating the flow is saved and ready.</li>
+    </ol>
+
+    <div class="callout note">
+        <div class="callout-title">📝 Note</div>
+        <p>The <code class="copyable">Body</code> dynamic content contains the original HTML body of the sender's email. Inserting it here preserves their original message formatting for the Procurement Team.</p>
+    </div>
+
+    <h2 id="exercise-2">Exercise 2: Testing and Validation</h2>
+    <p>In this exercise, you will generate a test event to verify the flow executes successfully and produces the expected outputs.</p>
+
+    <h3 id="ex2-task1">Task 1: Send the Test Email</h3>
+    <ol>
+        <li>Open your Outlook mailbox (or the mailbox you are using for this lab).</li>
+        <li>Create a <strong>New Email</strong>.</li>
+        <li>Send the email to <strong>yourself</strong> (or the account where the flow is monitoring the inbox).</li>
+        <li>Enter the exact test data provided below.</li>
+    </ol>
+
+    <table>
+        <thead>
+            <tr><th>Field</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Subject</td><td><code class="copyable">Purchase Request - New Laptop</code></td></tr>
+            <tr><td>Attachment</td><td><code class="copyable">Dell_Laptop_Quotation_Sample.pdf</code> <a href="[INSERT_YOUR_LINK_HERE]" style="color: var(--ms-blue); font-weight: 600; text-decoration: underline;" target="_blank">(Download Sample Quotation Document)</a></td></tr>
+            <tr><td>Email Body</td><td>Use the text below</td></tr>
+        </tbody>
+    </table>
+
+<pre class="copyable-block">Hello Procurement Team,
+
+I would like to request one Dell Latitude 5450 laptop for a newly onboarded software developer.
+
+Priority : High
+Department : IT
+Requested By : Rahul Sharma
+
+Please find the quotation attached.
+
+Regards
+Rahul Sharma</pre>
+
+    <ol start="5">
+        <li>Click <strong>Send</strong>.</li>
+    </ol>
+
+    <h3 id="ex2-task2">Task 2: Verify Execution and Expected Outputs</h3>
+    <ol>
+        <li>Return to the Power Automate portal.</li>
+        <li>Click the back arrow <code class="copyable">&lt;-</code> in the top left corner of the designer to go to the <strong>Flow Details</strong> page.</li>
+        <li>Look at the <strong>28-day run history</strong> section at the bottom.</li>
+        <li>Click the refresh icon. You should see a new run listed.</li>
+        <li>Click the hyperlinked Start time of the run to view the execution details.</li>
+    </ol>
+
+    <div class="callout success">
+        <div class="callout-title">✅ Expected Results to Validate</div>
+        <ol>
+            <li><strong>Run Status:</strong> The run history should show a status of <strong>Succeeded</strong>.</li>
+            <li><strong>OneDrive Verification:</strong> Navigate to your OneDrive for Business. Open the <code class="copyable">ProcurementRequests</code> folder. Verify that <code class="copyable">Dell_Laptop_Quotation_Sample.pdf</code> is present and can be opened.</li>
+            <li><strong>Acknowledgement Email:</strong> Check your inbox. You should have received an auto-reply thanking you for the request, with the original subject line dynamically inserted.</li>
+            <li><strong>Procurement Notification:</strong> Check your inbox (acting as the procurement team). You should have received an alert containing the sender's email, timestamp, and the original email body.</li>
+        </ol>
+    </div>
+
+    <h2 id="troubleshooting">🛠 Troubleshooting</h2>
+    <p>If your flow did not trigger or failed, check the following sections:</p>
+
+    <details>
+        <summary>Flow did not trigger at all (Subject Filter mismatch)</summary>
+        <p>Ensure the email subject contains the exact string <code class="copyable">Purchase Request</code>. It is case-insensitive but must match the spelling.</p>
+    </details>
+    <details>
+        <summary>Flow did not trigger at all (Missing Attachment)</summary>
+        <p>The trigger is set to <em>Only with Attachments = Yes</em>. Ensure you actually attached a file to the test email.</p>
+    </details>
+    <details>
+        <summary>Flow failed on Create File (Folder does not exist)</summary>
+        <p>Verify you selected a valid folder path in OneDrive. If you typed it manually, ensure spelling is correct.</p>
+    </details>
+    <details>
+        <summary>File in OneDrive is corrupt/empty (Include Attachments is No)</summary>
+        <p>Check the trigger settings. <em>Include Attachments</em> must be set to <strong>Yes</strong>. If set to No, the flow only passes the file name, not the binary content.</p>
+    </details>
+
+    <h2 id="best-practices">Best Practices & Enterprise Discussion</h2>
+
+    <h3 class="no-number">Microsoft Best Practices Implemented</h3>
+    <ul>
+        <li><strong>Trigger Filtering vs. Conditions:</strong> By using the "Subject Filter" and "Only with Attachments" parameters directly inside the trigger, we instruct the Power Automate engine to ignore irrelevant emails. If we had used a generic email trigger followed by a "Condition" action (If Subject contains "Purchase Request"), the flow would consume API calls and run history for <em>every single email</em> received, which is highly inefficient for an enterprise inbox.</li>
+        <li><strong>Dynamic Content:</strong> Hardcoding is avoided. Dynamic content ensures the solution scales and adapts to varying inputs (e.g., dynamically naming files based on the actual attachment name).</li>
+        <li><strong>Clear Action Purposes:</strong> Organizing actions logically and outside of loops when not necessary (like sending the emails <em>after</em> the attachment loop finishes).</li>
+    </ul>
+
+    <h3 class="no-number">Enterprise Discussion Topics</h3>
+    <ol>
+        <li><strong>Naming Conventions:</strong> While we named our flow <code class="copyable">Procurement Request Automation</code>, an enterprise standard often dictates prefixes, e.g., <code class="copyable">[PRC] - [Auto] - Extract Incoming Procurement Requests</code>.</li>
+        <li><strong>Solution-Aware Flows:</strong> In a real enterprise deployment, this flow should not be created in the "Default" environment under "My flows". It should be built inside a <strong>Dataverse Solution</strong>. Solution-aware flows allow for Application Lifecycle Management (ALM) so the flow can be safely migrated from Development -&gt; Test -&gt; Production environments using Service Principals.</li>
+        <li><strong>Error Handling (Try-Catch):</strong> For mission-critical processes, we would implement scope blocks (Try, Catch, Finally) to handle failures gracefully (e.g., if OneDrive is down, send an alert to IT).</li>
+        <li><strong>Shared Mailboxes:</strong> In production, do not tie automated flows to an individual user's inbox (like John.Doe@contoso.com). If John leaves the company, the flow breaks. Always use the "When a new email arrives in a shared mailbox (V2)" trigger pointing to a dedicated alias like <code class="copyable">procurement@contoso.com</code>.</li>
+    </ol>
+
+
+    <h2 id="knowledge-check">Knowledge Check</h2>
+    <ol>
+        <li><strong>Why is it recommended to use Trigger Filters (like Subject Filter) instead of a Condition action?</strong>
+            <ul>
+                <li>A) It makes the flow look prettier.</li>
+                <li>B) It prevents the flow from running unnecessarily, saving API calls and limits.</li>
+                <li>C) Conditions cannot read email subjects.</li>
+                <li>D) It allows the flow to run faster.</li>
+            </ul>
+            <em>(Answer: B)</em>
+        </li>
+        <br>
+        <li><strong>When you add the <em>Attachments Name</em> dynamic content to a Create File action, why does Power Automate automatically add an <em>Apply to each</em> loop?</strong>
+            <ul>
+                <li>A) Because OneDrive requires loops to save files.</li>
+                <li>B) It is a bug in the designer interface.</li>
+                <li>C) Because an email can contain an array (multiple) of attachments, and the action must process each one.</li>
+                <li>D) To delay the flow execution.</li>
+            </ul>
+            <em>(Answer: C)</em>
+        </li>
+    </ol>
+
+    <h2 id="summary">Summary</h2>
+    <p>Congratulations! You have successfully built an enterprise-grade automated cloud flow. You utilized trigger filters to efficiently process specific emails, handled arrays of attachments using loops, securely integrated with cloud storage, and automated business communications using Dynamic Content.</p>
+
+    <h3 class="no-number">Cleanup Steps</h3>
+    <p>To prevent this flow from triggering on your normal emails after the lab:</p>
+    <ol>
+        <li>Navigate to <strong>My flows</strong>.</li>
+        <li>Select the <code class="copyable">Procurement Request Automation</code> flow.</li>
+        <li>Click <strong>Turn off</strong> in the command bar.</li>
+    </ol>
+
+    <h2 id="references">Microsoft Learn References</h2>
+    <p>To deepen your understanding of the concepts covered in this lab, review the following official Microsoft documentation:</p>
+    <ul>
+        <li><a href="https://learn.microsoft.com/training/modules/get-started-flows/" target="_blank">Get started with Power Automate</a></li>
+        <li><a href="https://learn.microsoft.com/power-automate/email-triggers" target="_blank">Trigger a cloud flow based on email properties</a></li>
+        <li><a href="https://make.powerautomate.com" target="_blank">Power Automate Maker Portal</a></li>
+    </ul>
+
+</body>
+</html>

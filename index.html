@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enterprise AI Masterclass & Executive Laboratory Hub</title>
+  <meta name="description" content="Central public portal for the complete Enterprise AI Curriculum for Finance, Accounting, Audit, and Automation. Interactive laboratories, prompt workshops, model training, and executive guides.">
+  <style>
+    :root {
+      --navy-dark: #071326;
+      --navy-primary: #0f172a;
+      --navy-card: #1e293b;
+      --blue-accent: #0284c7;
+      --blue-vibrant: #2563eb;
+      --blue-ice: #38bdf8;
+      --blue-light: #e0f2fe;
+      --emerald-600: #059669;
+      --purple-600: #7c3aed;
+      --amber-600: #d97706;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-500: #64748b;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+      --white: #ffffff;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-hover: 0 12px 20px -3px rgb(0 0 0 / 0.15), 0 6px 8px -4px rgb(0 0 0 / 0.1);
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--slate-100);
+      color: var(--slate-800);
+      line-height: 1.5;
+      padding-bottom: 4rem;
+    }
+
+    /* Master Top Header */
+    .master-header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-primary) 60%, #1e1b4b 100%);
+      color: var(--white);
+      padding: 2.2rem 2rem 2.6rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .brand-logo {
+      background: linear-gradient(135deg, var(--blue-accent), var(--blue-vibrant));
+      color: var(--white);
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      box-shadow: 0 8px 16px -4px rgba(2, 132, 199, 0.4);
+    }
+
+    .brand-text h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-text p {
+      font-size: 0.9rem;
+      color: var(--blue-light);
+      margin-top: 0.2rem;
+    }
+
+    .header-links {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .header-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--white);
+      padding: 0.6rem 1.1rem;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.2s ease;
+    }
+
+    .header-pill:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1360px;
+      margin: -1.5rem auto 0;
+      padding: 0 1.5rem;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 2.2rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-title-row h2 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      letter-spacing: -0.02em;
+    }
+
+    .badge-master {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-banner p {
+      color: var(--slate-600);
+      font-size: 1rem;
+      max-width: 1050px;
+      line-height: 1.6;
+    }
+
+    .hero-stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--slate-200);
+    }
+
+    .stat-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+    }
+
+    .stat-number {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--slate-500);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 0.2rem;
+    }
+
+    /* Section Header */
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    /* Major Labs Grid */
+    .curriculum-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .module-card {
+      background: var(--white);
+      border: 1.5px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    .module-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--blue-accent);
+    }
+
+    .module-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .module-icon-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .icon-m365 { background: #e0e7ff; color: #4338ca; }
+    .icon-model { background: #dcfce7; color: #15803d; }
+    .icon-prompt { background: #e0f2fe; color: #0369a1; }
+    .icon-scenario { background: #f3e8ff; color: #7e22ce; }
+    .icon-flow { background: #fef3c7; color: #b45309; }
+
+    .module-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: 9999px;
+      letter-spacing: 0.05em;
+    }
+
+    .tag-blue { background: #e0f2fe; color: #0284c7; }
+    .tag-emerald { background: #dcfce7; color: #166534; }
+    .tag-purple { background: #f3e8ff; color: #6b21a8; }
+    .tag-indigo { background: #e0e7ff; color: #3730a3; }
+    .tag-amber { background: #fef3c7; color: #92400e; }
+
+    .module-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin-bottom: 0.5rem;
+      line-height: 1.35;
+    }
+
+    .module-desc {
+      font-size: 0.9rem;
+      color: var(--slate-600);
+      line-height: 1.55;
+      margin-bottom: 1.4rem;
+      flex-grow: 1;
+    }
+
+    .module-highlights {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      margin-bottom: 1.4rem;
+      font-size: 0.82rem;
+      color: var(--slate-700);
+    }
+
+    .module-highlights strong {
+      color: var(--navy-dark);
+      display: block;
+      margin-bottom: 0.35rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .module-highlights ul {
+      padding-left: 1.2rem;
+      line-height: 1.5;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      padding-top: 1rem;
+      border-top: 1px solid var(--slate-100);
+    }
+
+    .btn-primary {
+      background: var(--navy-primary);
+      color: var(--white);
+      padding: 0.65rem 1.2rem;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .btn-primary:hover {
+      background: #172554;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-300);
+      color: var(--slate-700);
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--slate-200);
+      color: var(--slate-900);
+    }
+
+    /* Sub-section: Guides & Workflows */
+    .guides-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+
+    .guide-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .guide-card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .guide-card p {
+      font-size: 0.84rem;
+      color: var(--slate-600);
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+
+    /* Footer */
+    .master-footer {
+      background: var(--navy-dark);
+      color: var(--slate-300);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      font-size: 0.86rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .master-footer a {
+      color: var(--blue-ice);
+      text-decoration: none;
+    }
+
+    .master-footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Master Header -->
+  <header class="master-header">
+    <div class="header-inner">
+      <div class="brand-section">
+        <div class="brand-logo">🌐</div>
+        <div class="brand-text">
+          <h1>Enterprise AI Masterclass & Executive Hub</h1>
+          <p>Public Curriculum Repository for Finance, Accounting, Audit & Automation</p>
+        </div>
+      </div>
+      <div class="header-links">
+        <a href="https://github.com/Archita14Singh/sharing" target="_blank" rel="noopener noreferrer" class="header-pill">
+          <span>⭐</span> Main GitHub Repository
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <main class="container">
+
+    <!-- Hero Guidance Banner -->
+    <div class="hero-banner">
+      <div class="hero-title-row">
+        <h2>Curriculum & Interactive Laboratory Portal</h2>
+        <span class="badge-master">5 Comprehensive Modules</span>
+      </div>
+      <p>
+        Welcome to the public master sharing portal for the complete Enterprise AI Curriculum. This repository provides zero-setup, in-browser interactive laboratories, downloadable print-optimized PDF manuals, prompt frameworks (R-C-T-C-O), supervised & unsupervised model grounding with Gemini/Copilot, and 14 hands-on robotic process automation workflows in Microsoft Copilot Studio and Power Automate.
+      </p>
+
+      <!-- Quantitative Curriculum Stats -->
+      <div class="hero-stats-row">
+        <div class="stat-card">
+          <div class="stat-number">29+</div>
+          <div class="stat-label">Total Interactive Labs</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">101+</div>
+          <div class="stat-label">Total Manual Pages (PDF)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Zero-Code Hands-On</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">Free</div>
+          <div class="stat-label">Public CDN Access</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 1: Major Curriculum Modules -->
+    <h3 class="section-title"><span>🚀</span> Major Hands-On Laboratories</h3>
+    <div class="curriculum-grid">
+
+      <!-- Module 1: Prompt Engineering Workshop -->
+      <div class="module-card">
+        <div>
+          <div class="module-header">
+            <div class="module-icon-wrap icon-prompt">⚡</div>
+            <span class="module-tag tag-blue">Prompt Framework</span>
+          </div>
+          <div class="module-title">Prompt Engineering Workshop</div>
+          <div class="module-desc">
+            45-minute instructor-led & self-paced practical workshop teaching the <strong>R-C-T-C-O Framework</strong> (Role, Context, Task, Constraints, Output) for audit and finance professionals. Includes local prompt evaluation engine and 6 hands-on case studies.
+          </div>
+          <div class="module-highlights">
+            <strong>Key Features & Deliverables:</strong>
+            <ul>
+              <li>6 Hands-On Exercises (AP Invoices, T&E, GL Journals)</li>
+              <li>Interactive Prompt Evolution Simulator & Evaluation Rubrics</li>
+              <li>16-Page Print-Optimized Workshop Manual</li>
+            </ul>
+          </div>
+        </div>
+        <div class="action-row">
+          <a href="prompt engineering/index.html" class="btn-primary"><span>🚀</span> Open Workshop</a>
+          <a href="prompt engineering/Prompt_Engineering_Workshop.pdf" class="btn-secondary" download><span>📑</span> PDF Manual</a>
+        </div>
+      </div>
+
+      <!-- Module 2: AI Model Training Lab -->
+      <div class="module-card">
+        <div>
+          <div class="module-header">
+            <div class="module-icon-wrap icon-model">🤖</div>
+            <span class="module-tag tag-emerald">Machine Learning</span>
+          </div>
+          <div class="module-title">AI Model Training Lab</div>
+          <div class="module-desc">
+            Practical guide to <strong>Supervised Learning</strong> (training models with labeled answer keys) and <strong>Unsupervised Learning</strong> (K-Means anomaly detection, K=3) using commercial Generative AI platforms (Google Gemini & Microsoft 365 Copilot).
+          </div>
+          <div class="module-highlights">
+            <strong>Key Features & Deliverables:</strong>
+            <ul>
+              <li>Track 1: Supervised Grounding with 6 Audit Rule Labels</li>
+              <li>Track 2: Intuitive K-Means Clustering on Raw Expense Data</li>
+              <li>18-Page Official Lab Manual & CSV Datasets</li>
+            </ul>
+          </div>
+        </div>
+        <div class="action-row">
+          <a href="model training lab genai/index.html" class="btn-primary"><span>🚀</span> Open Model Lab</a>
+          <a href="model training lab genai/AI_Model_Training_Lab.pdf" class="btn-secondary" download><span>📑</span> PDF Manual</a>
+        </div>
+      </div>
+
+      <!-- Module 3: Real-World Scenarios & Quizzes -->
+      <div class="module-card">
+        <div>
+          <div class="module-header">
+            <div class="module-icon-wrap icon-scenario">🏢</div>
+            <span class="module-tag tag-purple">Case Studies</span>
+          </div>
+          <div class="module-title">Real-World AI Scenarios & Quizzes</div>
+          <div class="module-desc">
+            Deep-dive enterprise case studies featuring JPMorgan Chase (COiN contract intelligence), Big Four 100% General Ledger audit surveillance (KPMG Clara, PwC Aura), and Unilever autonomous month-end financial close with interactive knowledge assessments.
+          </div>
+          <div class="module-highlights">
+            <strong>Key Features & Deliverables:</strong>
+            <ul>
+              <li>3 Full Industry Benchmarks & Technical Architecture Diagrams</li>
+              <li>12 Interactive Quiz Questions with Pedagogical Feedback</li>
+              <li>18-Page Comprehensive PDF Case Study Document</li>
+            </ul>
+          </div>
+        </div>
+        <div class="action-row">
+          <a href="real life scenario/index.html" class="btn-primary"><span>🚀</span> Open Scenarios</a>
+          <a href="real life scenario/Real_Life_AI_Scenarios.pdf" class="btn-secondary" download><span>📑</span> PDF Manual</a>
+        </div>
+      </div>
+
+      <!-- Module 4: Microsoft 365 Copilot Labs -->
+      <div class="module-card">
+        <div>
+          <div class="module-header">
+            <div class="module-icon-wrap icon-m365">💼</div>
+            <span class="module-tag tag-indigo">Day 2 Masterclass</span>
+          </div>
+          <div class="module-title">Microsoft 365 Copilot Labs (10 Labs)</div>
+          <div class="module-desc">
+            Exhaustive 10-lab hands-on curriculum across Microsoft Word, Excel, PowerPoint, Outlook, Teams, Researcher Agent, Analyst Agent, Copilot Studio Custom Agents, and Cross-App Multi-Agent Workflows for finance and internal audit assurance.
+          </div>
+          <div class="module-highlights">
+            <strong>Key Features & Deliverables:</strong>
+            <ul>
+              <li>10 Guided Labs with Copy-Paste Prompts & Benchmark Outputs</li>
+              <li>Live Data Repository Explorer with Synthetic CSV/Docx Files</li>
+              <li>49-Page Master PDF Manual & Verification Checklists</li>
+            </ul>
+          </div>
+        </div>
+        <div class="action-row">
+          <a href="m365-copilot-labs/index.html" class="btn-primary"><span>🚀</span> Open M365 Labs</a>
+          <a href="m365-copilot-labs/M365_Copilot_Finance_Audit_Labs.pdf" class="btn-secondary" download><span>📑</span> 49-Page PDF</a>
+        </div>
+      </div>
+
+      <!-- Module 5: Power Automate & Copilot Studio Labs -->
+      <div class="module-card">
+        <div>
+          <div class="module-header">
+            <div class="module-icon-wrap icon-flow">⚙️</div>
+            <span class="module-tag tag-amber">Workflow Automation</span>
+          </div>
+          <div class="module-title">Power Automate & Copilot Studio (14 Labs)</div>
+          <div class="module-desc">
+            Complete suite of 14 automation laboratories covering robotic process automation, intelligent procurement flows, HR onboarding, custom Copilot Studio customer service agents, AI Builder invoice processing, and email classification models.
+          </div>
+          <div class="module-highlights">
+            <strong>Key Features & Deliverables:</strong>
+            <ul>
+              <li>14 Individual Self-Contained Laboratory Workbooks</li>
+              <li>AI Builder Models (Invoice Processing, Email Classification)</li>
+              <li>Copilot Studio Agent Topics, Variables & Fallbacks</li>
+            </ul>
+          </div>
+        </div>
+        <div class="action-row">
+          <a href="powerautomate and copilot studio/index.html" class="btn-primary"><span>🚀</span> Open 14 Labs Hub</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Section 2: Executive Implementation & Governance Guides -->
+    <h3 class="section-title"><span>📋</span> Executive Implementation & Training Guides</h3>
+    <div class="guides-grid">
+
+      <!-- Guide 1 -->
+      <div class="guide-card">
+        <div>
+          <span class="module-tag tag-blue" style="margin-bottom: 0.6rem; display: inline-block;">Training Guide</span>
+          <h3>Finance & Internal Audit Assistant Training Guide</h3>
+          <p>
+            Comprehensive manual on architecting and training an enterprise AI assistant for finance and audit using Microsoft Copilot Studio and Power Automate.
+          </p>
+        </div>
+        <a href="Finance_Internal_Audit_Assistant_Training_Guide.html" class="btn-primary" style="flex: none;">
+          <span>📖</span> Read Guide (HTML)
+        </a>
+      </div>
+
+      <!-- Guide 2 -->
+      <div class="guide-card">
+        <div>
+          <span class="module-tag tag-purple" style="margin-bottom: 0.6rem; display: inline-block;">Architecture Guide</span>
+          <h3>Internal Audit & Risk Assistant Implementation Guide</h3>
+          <p>
+            Technical and operational blueprint for deploying AI audit surveillance, SOX control testing, and data security governance frameworks.
+          </p>
+        </div>
+        <a href="Internal_Audit_Risk_Assistant_Implementation_Guide.html" class="btn-primary" style="flex: none;">
+          <span>📖</span> Read Guide (HTML)
+        </a>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Master Footer -->
+  <footer class="master-footer">
+    <p><strong>Enterprise AI Masterclass & Executive Hub</strong> • AI for Finance, Accounting, Audit & Automation</p>
+    <p style="margin-top: 0.5rem; font-size: 0.78rem; opacity: 0.75;">
+      Curated and published on GitHub Pages by <a href="https://github.com/Archita14Singh" target="_blank" rel="noopener noreferrer">Archita Singh</a>.
+    </p>
+  </footer>
+
+</body>
+</html>

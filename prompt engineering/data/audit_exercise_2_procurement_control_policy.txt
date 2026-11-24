@@ -1,0 +1,30 @@
+APEX GLOBAL CORPORATION - CORPORATE GOVERNANCE POLICY
+================================================================================
+Policy Document: POL-FIN-204 | Revision: 4.1
+Title: Global Procurement, Purchasing Authority, and Payment Disbursement Framework
+Effective Date: January 1, 2024 | Next Review: December 2025
+Target Audience: All Employees, Procurement Officers, Accounts Payable, Finance Directors
+
+SECTION 1: PURCHASE REQUISITIONS & COMPETITIVE BIDDING THRESHOLDS
+1.1 Purchases under $15,000: Competitive bidding is optional. Verbal quotes are acceptable without mandatory document retention.
+1.2 Purchases $15,000 to $100,000: Minimum of two written competitive supplier quotations required prior to PO issuance.
+1.3 Purchases exceeding $100,000: Mandatory formal RFP process managed by the Central Procurement Committee with at least 3 qualified tenders.
+1.4 Sole Source Justifications: Permitted with written authorization from Department Head only.
+
+SECTION 2: VENDOR ONBOARDING & ERP MASTER FILE MAINTENANCE
+2.1 Procurement Officers and Buyers are granted operational permissions to create new vendor profiles directly in the ERP system to expedite urgent onboarding.
+2.2 Vendor Tax ID and W-9/W-8BEN documentation is recommended upon initial setup, but can be deferred until the second payment cycle.
+2.3 Bank detail updates can be processed based on signed letterhead attached to supplier email.
+
+SECTION 3: GOODS RECEIPT & THREE-WAY MATCHING CONTROLS
+3.1 Automated Three-Way Matching (Purchase Order, Warehouse Receiving Slip, and Vendor Invoice) is strictly enforced for all invoices exceeding $25,000.
+3.2 Invoices below $25,000 are exempt from three-way matching and require only Department Manager email sign-off before payment scheduling.
+
+SECTION 4: PAYMENT APPROVAL MATRIX (DELEGATION OF AUTHORITY)
+4.1 Department Director: Sole signature authority up to $250,000 for budgeted operational expenditures.
+4.2 VP of Finance / Corporate Controller: Dual signature required for all disbursements exceeding $250,000.
+4.3 Emergency Wire Disbursements: In time-critical operational emergencies, wire transfers can be executed based on email or verbal consent from any C-suite executive, with formal documentation submitted within 30 business days.
+
+SECTION 5: MONITORING & AUDIT CLAUSES
+5.1 Procurement logs shall be archived for 3 years.
+5.2 Periodic audit reviews are scheduled on an ad-hoc basis as determined by department leadership.

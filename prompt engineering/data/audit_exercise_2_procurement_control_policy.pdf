@@ -1,0 +1,92 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 4389 >>
+stream
+0.05 0.12 0.25 rg 0 740 612 52 re f
+0.22 0.74 0.97 rg 0 736 612 4 re f
+BT /F2 14 Tf 1 1 1 rg 40 762 Td (APEX GLOBAL CORPORATION) Tj ET
+BT /F3 9 Tf 0.85 0.92 1 rg 40 748 Td (Procurement & Payment Authorization Policy POL-FIN-204) Tj ET
+BT /F2 9 Tf 1 1 0.6 rg 450 758 Td (GOVERNANCE POLICY) Tj ET
+0.1 0.2 0.4 rg 40 688 532 1 re f
+BT /F2 11 Tf 0.06 0.18 0.42 rg 40 691 Td (APEX GLOBAL CORP | POLICY POL-FIN-204) Tj ET
+BT /F1 8.5 Tf 0.15 0.18 0.22 rg 40 677 Td (Subject: Global Procurement, Purchasing Authority, and Payment Disbursement Framework) Tj ET
+BT /F1 8.5 Tf 0.15 0.18 0.22 rg 40 666 Td (Effective Date: January 1, 2024 | Scope: All Global Subsidiaries and Operating Units) Tj ET
+0.1 0.2 0.4 rg 40 638 532 1 re f
+BT /F2 11 Tf 0.06 0.18 0.42 rg 40 641 Td (Section 1: Requisition and Competitive Bidding Thresholds) Tj ET
+BT /F2 8.5 Tf 0.1 0.4 0.8 rg 48 627 Td (-) Tj ET
+BT /F1 8.5 Tf 0.2 0.22 0.25 rg 58 627 Td (1.1 Purchases < $15,000: Competitive bidding is optional. Verbal quotes acceptable without document retention.) Tj ET
+BT /F2 8.5 Tf 0.1 0.4 0.8 rg 48 616 Td (-) Tj ET
+BT /F1 8.5 Tf 0.2 0.22 0.25 rg 58 616 Td (1.2 Purchases $15,000 - $100,000: Minimum of two written competitive supplier quotations required.) Tj ET
+BT /F2 8.5 Tf 0.1 0.4 0.8 rg 48 605 Td (-) Tj ET
+BT /F1 8.5 Tf 0.2 0.22 0.25 rg 58 605 Td (1.3 Purchases > $100,000: Formal RFP process managed by Central Procurement Committee.) Tj ET
+0.98 0.95 0.90 rg 40 570 532 24 re f
+0.85 0.55 0.1 rg 40 570 4 24 re f
+BT /F2 8 Tf 0.6 0.3 0.0 rg 48 586 Td (AUDIT RED FLAG \(1.1\):) Tj ET
+BT /F1 7.5 Tf 0.25 0.25 0.25 rg 48 576 Td (Verbal quotes without documentation retention creates significant bid-rigging and favoritism risks.) Tj ET
+0.1 0.2 0.4 rg 40 545 532 1 re f
+BT /F2 11 Tf 0.06 0.18 0.42 rg 40 548 Td (Section 2: Vendor Onboarding & Master File Maintenance) Tj ET
+BT /F2 8.5 Tf 0.1 0.4 0.8 rg 48 534 Td (-) Tj ET
+BT /F1 8.5 Tf 0.2 0.22 0.25 rg 58 534 Td (2.1 Procurement Buyers are authorized to directly create new vendor master profiles in ERP for speedy onboarding.) Tj ET
+BT /F2 8.5 Tf 0.1 0.4 0.8 rg 48 523 Td (-) Tj ET
+BT /F1 8.5 Tf 0.2 0.22 0.25 rg 58 523 Td (2.2 Vendor Tax ID verification is recommended but can be deferred until the second payment cycle.) Tj ET
+0.98 0.95 0.90 rg 40 488 532 24 re f
+0.85 0.55 0.1 rg 40 488 4 24 re f
+BT /F2 8 Tf 0.6 0.3 0.0 rg 48 504 Td (CRITICAL SEGREGATION OF DUTIES DEFECT \(2.1\):) Tj ET
+BT /F1 7.5 Tf 0.25 0.25 0.25 rg 48 494 Td (Procurement Buyers who issue POs must NEVER have permissions to create or alter vendor master records.) Tj ET
+0.1 0.2 0.4 rg 40 463 532 1 re f
+BT /F2 11 Tf 0.06 0.18 0.42 rg 40 466 Td (Section 3: Receiving & Three-Way Match Verification) Tj ET
+BT /F2 8.5 Tf 0.1 0.4 0.8 rg 48 452 Td (-) Tj ET
+BT /F1 8.5 Tf 0.2 0.22 0.25 rg 58 452 Td (3.1 Three-Way Match \(PO, Warehouse Goods Receipt, Vendor Invoice\) is mandatory for invoices > $25,000.) Tj ET
+BT /F2 8.5 Tf 0.1 0.4 0.8 rg 48 441 Td (-) Tj ET
+BT /F1 8.5 Tf 0.2 0.22 0.25 rg 58 441 Td (3.2 Invoices below $25,000 require only Department Manager email approval; Goods Receipt match is waived.) Tj ET
+0.98 0.95 0.90 rg 40 406 532 24 re f
+0.85 0.55 0.1 rg 40 406 4 24 re f
+BT /F2 8 Tf 0.6 0.3 0.0 rg 48 422 Td (MAJOR CONTROL GAP \(3.2\):) Tj ET
+BT /F1 7.5 Tf 0.25 0.25 0.25 rg 48 412 Td (Waiving Three-Way Match for invoices under $25,000 permits payment for phantom or unreceived goods \($24,999 loophole\).) Tj ET
+0.1 0.2 0.4 rg 40 381 532 1 re f
+BT /F2 11 Tf 0.06 0.18 0.42 rg 40 384 Td (Section 4: Disbursement Sign-Off Authority Matrix) Tj ET
+BT /F2 8.5 Tf 0.1 0.4 0.8 rg 48 370 Td (-) Tj ET
+BT /F1 8.5 Tf 0.2 0.22 0.25 rg 58 370 Td (4.1 Department Director: Sole signature authority up to $250,000 for budgeted operational disbursements.) Tj ET
+BT /F2 8.5 Tf 0.1 0.4 0.8 rg 48 359 Td (-) Tj ET
+BT /F1 8.5 Tf 0.2 0.22 0.25 rg 58 359 Td (4.2 VP & Controller: Dual signature required for disbursements exceeding $250,000.) Tj ET
+BT /F2 8.5 Tf 0.1 0.4 0.8 rg 48 348 Td (-) Tj ET
+BT /F1 8.5 Tf 0.2 0.22 0.25 rg 58 348 Td (4.3 Emergency Wire Transfers: May proceed with informal email approval from any Officer, documentation due within 30 days.) Tj ET
+0.85 0.88 0.92 rg 40 35 532 1 re f
+BT /F3 7.5 Tf 0.45 0.5 0.55 rg 40 24 Td (CONFIDENTIAL - FICTIONAL TRAINING ARTIFACT - FOR PROMPT ENGINEERING WORKSHOP USE ONLY) Tj ET
+BT /F2 7.5 Tf 0.3 0.35 0.45 rg 520 24 Td (Page 1 of 1) Tj ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000266 00000 n 
+0000000344 00000 n 
+0000000490 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+4931
+%%EOF

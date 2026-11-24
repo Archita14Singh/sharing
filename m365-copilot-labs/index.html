@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 2: Microsoft 365 Copilot Labs – Finance & Audit</title>
+  <meta name="description" content="Hands-on laboratory exercises for Microsoft 365 Copilot across Word, Excel, PowerPoint, Outlook, Teams, Researcher, Analyst, and Custom Copilot Agents for finance and audit professionals.">
+  <link rel="stylesheet" href="css/m365-labs.css">
+</head>
+<body>
+
+  <!-- Master Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      
+      <!-- Brand & Title -->
+      <div class="brand-section">
+        <div class="brand-logo-icon">
+          <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Microsoft 365 Copilot Labs <span class="day-badge">Day 2</span></h1>
+          <p>AI for Finance, Accounting, Internal Audit, and Risk Governance</p>
+        </div>
+      </div>
+
+      <!-- Center Progress Pill -->
+      <div class="header-center">
+        <div class="progress-pill-card" title="Your Day 2 Lab Progress">
+          <span>Lab Progress:</span>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar-fill" id="header-progress-fill"></div>
+          </div>
+          <strong id="header-progress-text">0 / 10 Done (0%)</strong>
+        </div>
+      </div>
+
+      <!-- Quick Action Navigation -->
+      <div class="header-actions">
+        <a href="M365_Copilot_Finance_Audit_Labs.pdf" class="nav-link-btn" download style="background: rgba(16, 185, 129, 0.2); border-color: #10b981; color: #a7f3d0;" title="Download Full 10-Lab PDF Manual">
+          <span>📑</span> Download PDF Manual
+        </a>
+        <a href="LAB_MANUAL_M365_COPILOT_FINANCE_AUDIT.md" class="nav-link-btn accent" download title="Download Full Markdown Manual">
+          <span>📥</span> Lab Manual (.md)
+        </a>
+        <a href="https://archita14singh.github.io/prompt-engineering-workshop/" target="_blank" class="nav-link-btn" title="Prompt Engineering Workshop">
+          <span>⚡</span> Lab 1: Prompt Workshop
+        </a>
+        <a href="https://archita14singh.github.io/genai-model-training-lab/" target="_blank" class="nav-link-btn" title="AI Model Training Lab">
+          <span>🤖</span> Lab 2: Model Training
+        </a>
+        <a href="https://archita14singh.github.io/real-life-scenarios-finance-audit/" target="_blank" class="nav-link-btn" title="Real-World AI Scenarios">
+          <span>🏢</span> Lab 3: Real Scenarios
+        </a>
+        <a href="https://github.com/Archita14Singh/m365-copilot-labs" target="_blank" rel="noopener noreferrer" class="nav-link-btn" title="View Source Code on GitHub">
+          <span>⭐</span> GitHub
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Secondary Tab Navigation -->
+  <nav class="sub-nav">
+    <div class="sub-nav-inner">
+      <button class="tab-btn active" data-target="labs">
+        <span>🚀 10 Hands-On Labs</span>
+        <span class="tab-pill">Labs 1–10</span>
+      </button>
+      <button class="tab-btn" data-target="data">
+        <span>📊 Data Repository & CSV Explorer</span>
+        <span class="tab-pill">Synthetic Datasets</span>
+      </button>
+      <button class="tab-btn" data-target="summary">
+        <span>📋 Day 2 Summary Matrix</span>
+        <span class="tab-pill">Curriculum Map</span>
+      </button>
+      <button class="tab-btn" data-target="guide">
+        <span>🧑‍🏫 Trainer & GitHub Sharing Guide</span>
+        <span class="tab-pill">Classroom Setup</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Application Body -->
+  <main class="main-content">
+
+    <!-- VIEW 1: LABS (DEFAULT) -->
+    <section class="view-section" id="view-labs">
+      <div class="lab-grid">
+        
+        <!-- Left Sidebar: Lab Selector -->
+        <aside class="lab-sidebar-card">
+          <div class="sidebar-title">Day 2 Curriculum (10 Labs)</div>
+          <div class="lab-menu-list" id="lab-sidebar-list">
+            <!-- Populated dynamically by m365-labs-app.js -->
+          </div>
+
+          <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--slate-200); font-size: 0.76rem; color: var(--slate-500);">
+            💡 <strong>Pro Tip:</strong> Click any lab to load its business scenario, copy-paste prompts, synthetic data files, and verification checklists.
+          </div>
+        </aside>
+
+        <!-- Right Main Canvas: Lab Content -->
+        <div class="lab-detail-card" id="lab-detail-container">
+          <!-- Populated dynamically by m365-labs-app.js -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- VIEW 2: DATA REPOSITORY & CSV EXPLORER -->
+    <section class="view-section" id="view-data" style="display: none;">
+      <div class="data-explorer-card">
+        <div style="border-bottom: 1px solid var(--slate-200); padding-bottom: 1rem; margin-bottom: 1.25rem;">
+          <h2 style="font-size: 1.4rem; font-weight: 800; color: var(--navy-darkest);">📊 Synthetic Data Repository & CSV Table Explorer</h2>
+          <p style="font-size: 0.88rem; color: var(--slate-600); margin-top: 0.25rem;">
+            Explore, search, filter, and inspect the synthetic corporate datasets created for Day 2 without leaving your browser.
+          </p>
+        </div>
+
+        <div class="data-controls">
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <label for="dataset-selector" style="font-size: 0.84rem; font-weight: 700; color: var(--slate-700);">Select Dataset:</label>
+            <select id="dataset-selector" style="padding: 7px 12px; border: 1px solid var(--slate-300); border-radius: var(--radius-md); font-family: inherit; font-size: 0.84rem;">
+              <option value="analyst">Lab 3: Monthly Department Expenses (44 records)</option>
+              <option value="excel">Lab 5: Operating Expenses Ledger (51 records)</option>
+            </select>
+          </div>
+          <div>
+            <input type="text" id="dataset-search" class="search-input" placeholder="🔍 Search vendor, department, amount...">
+          </div>
+        </div>
+
+        <div id="data-table-container">
+          <!-- Table rendered dynamically -->
+        </div>
+
+        <div style="margin-top: 1.5rem; padding: 1rem; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius-md); font-size: 0.82rem; color: var(--slate-600);">
+          <strong>Inventory of All Synthetic Files Created for Day 2:</strong>
+          <ul style="margin-top: 0.5rem; padding-left: 1.25rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0.4rem;">
+            <li>📄 <a href="data/quarterly_financial_review_procedure.docx">quarterly_financial_review_procedure.docx</a> (SOP)</li>
+            <li>🔍 <a href="data/expense_reimbursement_audit_brief.docx">expense_reimbursement_audit_brief.docx</a> (Audit Brief)</li>
+            <li>📊 <a href="data/monthly_expense_analyst_dataset.csv">monthly_expense_analyst_dataset.csv</a> (44 rows)</li>
+            <li>📝 <a href="data/procure_to_pay_audit_findings.docx">procure_to_pay_audit_findings.docx</a> (Word Findings)</li>
+            <li>📈 <a href="data/operating_expenses_excel_dataset.csv">operating_expenses_excel_dataset.csv</a> (51 rows)</li>
+            <li>🖥️ <a href="data/management_quarterly_expense_review_summary.docx">management_quarterly_expense_review_summary.docx</a> (PPT Notes)</li>
+            <li>✉️ <a href="data/audit_communication_email_thread.txt">audit_communication_email_thread.txt</a> (Outlook Thread)</li>
+            <li>👥 <a href="data/audit_meeting_teams_transcript.docx">audit_meeting_teams_transcript.docx</a> (Teams Transcript)</li>
+            <li>🤖 <a href="data/finance_policy_assistant_knowledge_doc.docx">finance_policy_assistant_knowledge_doc.docx</a> (Custom Agent KB)</li>
+            <li>🔄 <a href="data/integrated_workflow_data_packet.docx">integrated_workflow_data_packet.docx</a> (Capstone)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: DAY 2 SUMMARY MATRIX -->
+    <section class="view-section" id="view-summary" style="display: none;">
+      <div class="lab-detail-card">
+        <div style="border-bottom: 1px solid var(--slate-200); padding-bottom: 1rem; margin-bottom: 1.5rem;">
+          <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--navy-darkest);">📋 Day 2 Lab Summary & Master Curriculum Map</h2>
+          <p style="font-size: 0.9rem; color: var(--slate-600); margin-top: 0.25rem;">
+            A complete cross-reference of the 10 hands-on labs, tools, corporate finance and audit business scenarios, and core competencies.
+          </p>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width: 60px;">Lab #</th>
+                <th>Microsoft Tool</th>
+                <th>Finance/Audit Scenario</th>
+                <th>Main Skill</th>
+                <th>Primary Source Data</th>
+                <th>Core Verification Audit Check</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1</strong></td>
+                <td><span class="badge-tool">Microsoft 365 Copilot</span></td>
+                <td>Quarterly Financial Review Procedure</td>
+                <td>Copilot basics & policy synthesis</td>
+                <td><code>FIN-SOP-301.docx</code></td>
+                <td>Verify $25k Tier 1 limit & 24hr CAE escalation</td>
+              </tr>
+              <tr>
+                <td><strong>2</strong></td>
+                <td><span class="badge-tool">Researcher Agent</span></td>
+                <td>Expense Reimbursement Audit Planning</td>
+                <td>Audit risk scoping & CAFS prompting</td>
+                <td><code>audit_brief.docx</code></td>
+                <td>Distinguish universal IIA rules from company policy</td>
+              </tr>
+              <tr>
+                <td><strong>3</strong></td>
+                <td><span class="badge-tool">Analyst Agent</span></td>
+                <td>Monthly Operating Expense Analysis</td>
+                <td>Data exploration & variance detection</td>
+                <td><code>monthly_expense.csv</code></td>
+                <td>Manually audit IT software +118.7% variance math</td>
+              </tr>
+              <tr>
+                <td><strong>4</strong></td>
+                <td><span class="badge-tool">Copilot in Word</span></td>
+                <td>Procure-to-Pay Audit Findings Report</td>
+                <td>IIA 5-part finding drafting & tone</td>
+                <td><code>p2p_findings.docx</code></td>
+                <td>Confirm 14 after-the-fact POs ($742k) without exaggeration</td>
+              </tr>
+              <tr>
+                <td><strong>5</strong></td>
+                <td><span class="badge-tool">Copilot in Excel</span></td>
+                <td>Operating Expense Spreadsheet Review</td>
+                <td>Formulas, duplicate & split detection</td>
+                <td><code>operating_expenses.csv</code></td>
+                <td>Verify $2,800 duplicate airline charge & $24.5k splits</td>
+              </tr>
+              <tr>
+                <td><strong>6</strong></td>
+                <td><span class="badge-tool">Copilot in PowerPoint</span></td>
+                <td>Management Finance Review Presentation</td>
+                <td>Data-to-slide synthesis & visual tables</td>
+                <td><code>q3_summary.docx</code></td>
+                <td>Cross-check 3 macro figures against Excel model</td>
+              </tr>
+              <tr>
+                <td><strong>7</strong></td>
+                <td><span class="badge-tool">Copilot in Outlook</span></td>
+                <td>Audit Exception Clearance Correspondence</td>
+                <td>Multi-party thread tracking & drafting</td>
+                <td><code>email_thread.txt</code></td>
+                <td>Verify CFO counter-signature deadline (Oct 19, 12 PM)</td>
+              </tr>
+              <tr>
+                <td><strong>8</strong></td>
+                <td><span class="badge-tool">Copilot in Teams</span></td>
+                <td>Audit Working Clearance Meeting</td>
+                <td>Transcript synthesis & action item matrix</td>
+                <td><code>teams_transcript.docx</code></td>
+                <td>Validate action item owners (Kevin, Maria, David)</td>
+              </tr>
+              <tr>
+                <td><strong>9</strong></td>
+                <td><span class="badge-tool">Custom Agent Builder</span></td>
+                <td>Finance Policy Assistant Agent</td>
+                <td>Knowledge grounding & refusal rules</td>
+                <td><code>FIN-POL-2026.docx</code></td>
+                <td>Confirm agent refuses out-of-scope tax questions</td>
+              </tr>
+              <tr>
+                <td><strong>10</strong></td>
+                <td><span class="badge-tool">Integrated Workflow</span></td>
+                <td>End-to-End IT Cloud Variance Resolution</td>
+                <td>Cross-app multi-modal workflow</td>
+                <td>Integrated Data Packet</td>
+                <td>Ensure data integrity across Excel, Word, PPT, Outlook, Teams</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="margin-top: 2rem; display: flex; justify-content: flex-end; gap: 0.75rem;">
+          <a href="LAB_MANUAL_M365_COPILOT_FINANCE_AUDIT.md" class="nav-link-btn accent" download>
+            <span>📥</span> Download Printable Markdown Manual
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: TRAINER & GITHUB SHARING GUIDE -->
+    <section class="view-section" id="view-guide" style="display: none;">
+      <div class="lab-detail-card">
+        <div style="border-bottom: 1px solid var(--slate-200); padding-bottom: 1rem; margin-bottom: 1.5rem;">
+          <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--navy-darkest);">🧑‍🏫 Trainer Preparation & Public GitHub Sharing Guide</h2>
+          <p style="font-size: 0.9rem; color: var(--slate-600); margin-top: 0.25rem;">
+            Instructions for classroom instructors, timing recommendations, and how to publish this repository to GitHub so participants can access it anywhere.
+          </p>
+        </div>
+
+        <div class="section-block">
+          <h3 class="section-heading"><span>⏱️</span> Recommended Classroom Schedule (Day 2 — 8 Hours)</h3>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Session Window</th>
+                  <th>Module</th>
+                  <th>Labs Covered</th>
+                  <th>Learning Focus</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>09:00 – 10:15</strong></td>
+                  <td>Module 1</td>
+                  <td><strong>Lab 1:</strong> Copilot Fundamentals</td>
+                  <td>Quarterly financial close SOP, prompt framing, role & deadline extraction</td>
+                </tr>
+                <tr>
+                  <td><strong>10:15 – 10:30</strong></td>
+                  <td colspan="3" style="text-align: center; background: var(--slate-50); color: var(--slate-500); font-style: italic;">Morning Break</td>
+                </tr>
+                <tr>
+                  <td><strong>10:30 – 12:30</strong></td>
+                  <td>Module 2</td>
+                  <td><strong>Lab 2:</strong> Researcher Agent & <strong>Lab 3:</strong> Analyst Agent</td>
+                  <td>Scoping expense audits, CAFS prompting, tabular data anomaly detection</td>
+                </tr>
+                <tr>
+                  <td><strong>12:30 – 13:30</strong></td>
+                  <td colspan="3" style="text-align: center; background: var(--slate-50); color: var(--slate-500); font-style: italic;">Lunch Break</td>
+                </tr>
+                <tr>
+                  <td><strong>13:30 – 15:00</strong></td>
+                  <td>Module 3</td>
+                  <td><strong>Lab 4:</strong> Word & <strong>Lab 5:</strong> Excel</td>
+                  <td>IIA 5-part audit finding drafting, spreadsheet variance formulas, duplicate checks</td>
+                </tr>
+                <tr>
+                  <td><strong>15:00 – 15:15</strong></td>
+                  <td colspan="3" style="text-align: center; background: var(--slate-50); color: var(--slate-500); font-style: italic;">Afternoon Break</td>
+                </tr>
+                <tr>
+                  <td><strong>15:15 – 16:30</strong></td>
+                  <td>Module 4</td>
+                  <td><strong>Lab 6:</strong> PPT, <strong>Lab 7:</strong> Outlook & <strong>Lab 8:</strong> Teams</td>
+                  <td>Executive presentation design, email thread synthesis, meeting intelligence</td>
+                </tr>
+                <tr>
+                  <td><strong>16:30 – 17:30</strong></td>
+                  <td>Module 5</td>
+                  <td><strong>Lab 9:</strong> Custom Agent & <strong>Lab 10:</strong> Capstone</td>
+                  <td>Building a grounded policy bot in Copilot Studio; integrated end-to-end simulation</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="section-block">
+          <h3 class="section-heading"><span>🌐</span> How to Publish and Share Publicly on GitHub</h3>
+          <p style="font-size: 0.88rem; color: var(--slate-700); margin-bottom: 0.85rem;">
+            Follow these simple steps in your terminal or GitHub Desktop to push this entire repository to your GitHub account and share the public link with workshop participants:
+          </p>
+
+          <div class="prompt-card">
+            <div class="prompt-card-header">
+              <span class="prompt-name">Step 1: Initialize Git and Commit All Files</span>
+              <button class="copy-btn" data-text="git init%0Agit add .%0Agit commit -m %22feat: Add complete Day 2 Microsoft 365 Copilot Labs suite for Finance and Audit%22">
+                <span>📋</span> Copy Commands
+              </button>
+            </div>
+            <pre class="prompt-text-block"><code>git init
+git add .
+git commit -m "feat: Add complete Day 2 Microsoft 365 Copilot Labs suite for Finance and Audit"</code></pre>
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-card-header">
+              <span class="prompt-name">Step 2: Create a Public Repository on GitHub and Push</span>
+              <button class="copy-btn" data-text="git branch -M main%0Agit remote add origin https://github.com/<YOUR-USERNAME>/<YOUR-REPO-NAME>.git%0Agit push -u origin main">
+                <span>📋</span> Copy Commands
+              </button>
+            </div>
+            <pre class="prompt-text-block"><code># 1. Create a new public repository on https://github.com/new (e.g. 'ai-for-finance-and-audit')
+# 2. Link your local repo and push:
+git branch -M main
+git remote add origin https://github.com/&lt;YOUR-USERNAME&gt;/&lt;YOUR-REPO-NAME&gt;.git
+git push -u origin main</code></pre>
+          </div>
+
+          <div class="prompt-card">
+            <div class="prompt-card-header">
+              <span class="prompt-name">Step 3: Public Sharing Links for Participants</span>
+            </div>
+            <div style="padding: 1rem; font-size: 0.86rem; color: var(--slate-700); line-height: 1.6;">
+              <p>Once pushed, share these links with your students and attendees:</p>
+              <ul style="padding-left: 1.25rem; margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.4rem;">
+                <li><strong>GitHub Repository URL:</strong><br><code>https://github.com/&lt;YOUR-USERNAME&gt;/&lt;YOUR-REPO-NAME&gt;/tree/main/m365-copilot-labs</code></li>
+                <li><strong>Interactive GitHub Pages Web App:</strong><br><code>https://&lt;YOUR-USERNAME&gt;.github.io/&lt;YOUR-REPO-NAME&gt;/m365-copilot-labs/index.html</code><br><span style="font-size: 0.76rem; color: var(--slate-500);">(Enable GitHub Pages in Repo Settings &rarr; Pages &rarr; Source: Deploy from branch 'main' / root).</span></li>
+                <li><strong>Direct Download for Printable Manual:</strong><br><code>https://raw.githubusercontent.com/&lt;YOUR-USERNAME&gt;/&lt;YOUR-REPO-NAME&gt;/main/m365-copilot-labs/LAB_MANUAL_M365_COPILOT_FINANCE_AUDIT.md</code></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Print All Labs View (for PDF export & printing) -->
+    <div id="print-all-labs-view" class="print-only-view" style="display: none;">
+      <!-- Populated dynamically with all 10 labs by m365-labs-app.js -->
+    </div>
+
+  </main>
+
+  <!-- App Toast Notification -->
+  <div class="toast" id="app-toast"></div>
+
+  <!-- Master Footer -->
+  <footer class="app-footer">
+    <p>Day 2: Microsoft 365 Copilot for Everyday Professional Work | AI for Finance, Accounting, and Internal Audit Masterclass</p>
+    <p style="margin-top: 0.35rem; font-size: 0.74rem; opacity: 0.7;">
+      Synthetic data represents Apex Global Enterprises. Fictional scenarios designed exclusively for educational assurance simulation.
+    </p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/m365-labs-data.js"></script>
+  <script src="js/m365-labs-app.js"></script>
+</body>
+</html>

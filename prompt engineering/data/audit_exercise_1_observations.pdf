@@ -1,0 +1,100 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 5210 >>
+stream
+0.05 0.12 0.25 rg 0 740 612 52 re f
+0.22 0.74 0.97 rg 0 736 612 4 re f
+BT /F2 14 Tf 1 1 1 rg 40 762 Td (ATLAS MANUFACTURING GROUP) Tj ET
+BT /F3 9 Tf 0.85 0.92 1 rg 40 748 Td (Internal Audit Findings Draft Memorandum) Tj ET
+BT /F2 9 Tf 1 1 0.6 rg 450 758 Td (CONFIDENTIAL DRAFT) Tj ET
+0.1 0.2 0.4 rg 40 688 532 1 re f
+BT /F2 11 Tf 0.06 0.18 0.42 rg 40 691 Td (INTERNAL AUDIT DRAFT OBSERVATIONS - OPERATIONS & CONTROLS) Tj ET
+BT /F1 8.5 Tf 0.15 0.18 0.22 rg 40 677 Td (Atlas Manufacturing Group | Engagement Reference: IA-2024-Q3-OPS) Tj ET
+BT /F1 8.5 Tf 0.15 0.18 0.22 rg 40 666 Td (This document contains raw draft observations submitted by staff auditors for supervisory review prior to issuance.) Tj ET
+0.1 0.2 0.4 rg 40 638 532 1 re f
+BT /F2 11 Tf 0.06 0.18 0.42 rg 40 641 Td (Draft Finding 1: IT Access and Privileged User De-provisioning) Tj ET
+BT /F2 8.5 Tf 0.1 0.4 0.8 rg 48 627 Td (-) Tj ET
+BT /F1 8.5 Tf 0.2 0.22 0.25 rg 58 627 Td (Condition: Some terminated employees still had active ERP logins after leaving the company.) Tj ET
+BT /F2 8.5 Tf 0.1 0.4 0.8 rg 48 616 Td (-) Tj ET
+BT /F1 8.5 Tf 0.2 0.22 0.25 rg 58 616 Td (Criteria: Standard IT security policies require prompt account termination.) Tj ET
+BT /F2 8.5 Tf 0.1 0.4 0.8 rg 48 605 Td (-) Tj ET
+BT /F1 8.5 Tf 0.2 0.22 0.25 rg 58 605 Td (Cause: Human Resources does not always notify the IT helpdesk in time when employees depart.) Tj ET
+BT /F2 8.5 Tf 0.1 0.4 0.8 rg 48 594 Td (-) Tj ET
+BT /F1 8.5 Tf 0.2 0.22 0.25 rg 58 594 Td (Effect: Unauthorized persons could potentially log in and tamper with financial data.) Tj ET
+BT /F2 8.5 Tf 0.1 0.4 0.8 rg 48 583 Td (-) Tj ET
+BT /F1 8.5 Tf 0.2 0.22 0.25 rg 58 583 Td (Recommendation: HR and IT should communicate better and hold monthly synchronization meetings.) Tj ET
+0.98 0.95 0.90 rg 40 548 532 24 re f
+0.85 0.55 0.1 rg 40 548 4 24 re f
+BT /F2 8 Tf 0.6 0.3 0.0 rg 48 564 Td (SUPERVISORY REVIEW NOTE:) Tj ET
+BT /F1 7.5 Tf 0.25 0.25 0.25 rg 48 554 Td (CRITICAL GAPS: Vague language \('some employees'\). Missing exact sample size, duration of active accounts, and whether any unauthorized access occurred.) Tj ET
+0.1 0.2 0.4 rg 40 523 532 1 re f
+BT /F2 11 Tf 0.06 0.18 0.42 rg 40 526 Td (Draft Finding 2: Fixed Asset Tagging and Physical Verification) Tj ET
+BT /F2 8.5 Tf 0.1 0.4 0.8 rg 48 512 Td (-) Tj ET
+BT /F1 8.5 Tf 0.2 0.22 0.25 rg 58 512 Td (Condition: Fixed asset tags were missing from several factory machines in Plant 3.) Tj ET
+BT /F2 8.5 Tf 0.1 0.4 0.8 rg 48 501 Td (-) Tj ET
+BT /F1 8.5 Tf 0.2 0.22 0.25 rg 58 501 Td (Criteria: Fixed Asset Policy Sec 4.2 states all capital assets >$5,000 must display barcoded ID tags.) Tj ET
+BT /F2 8.5 Tf 0.1 0.4 0.8 rg 48 490 Td (-) Tj ET
+BT /F1 8.5 Tf 0.2 0.22 0.25 rg 58 490 Td (Cause: Maintenance technicians replaced machine casing covers during maintenance without re-tagging.) Tj ET
+BT /F2 8.5 Tf 0.1 0.4 0.8 rg 48 479 Td (-) Tj ET
+BT /F1 8.5 Tf 0.2 0.22 0.25 rg 58 479 Td (Effect: Potential risk of asset misappropriation or inaccurate plant depreciation schedules.) Tj ET
+BT /F2 8.5 Tf 0.1 0.4 0.8 rg 48 468 Td (-) Tj ET
+BT /F1 8.5 Tf 0.2 0.22 0.25 rg 58 468 Td (Recommendation: Plant supervisors should conduct an immediate recount of all machines.) Tj ET
+0.98 0.95 0.90 rg 40 433 532 24 re f
+0.85 0.55 0.1 rg 40 433 4 24 re f
+BT /F2 8 Tf 0.6 0.3 0.0 rg 48 449 Td (SUPERVISORY REVIEW NOTE:) Tj ET
+BT /F1 7.5 Tf 0.25 0.25 0.25 rg 48 439 Td (MISSING EVIDENCE: Total book value of unverified assets not stated. Sample size inspected vs total population omitted.) Tj ET
+0.1 0.2 0.4 rg 40 408 532 1 re f
+BT /F2 11 Tf 0.06 0.18 0.42 rg 40 411 Td (Draft Finding 3: Vendor Master File Modification Authorizations) Tj ET
+BT /F2 8.5 Tf 0.1 0.4 0.8 rg 48 397 Td (-) Tj ET
+BT /F1 8.5 Tf 0.2 0.22 0.25 rg 58 397 Td (Condition: Vendor bank account numbers were changed in ERP following email requests without secondary callback.) Tj ET
+BT /F2 8.5 Tf 0.1 0.4 0.8 rg 48 386 Td (-) Tj ET
+BT /F1 8.5 Tf 0.2 0.22 0.25 rg 58 386 Td (Criteria: Treasury Control Standard TCS-10 requires authenticated voice callback to existing phone on file.) Tj ET
+BT /F2 8.5 Tf 0.1 0.4 0.8 rg 48 375 Td (-) Tj ET
+BT /F1 8.5 Tf 0.2 0.22 0.25 rg 58 375 Td (Cause: AP staff felt pressured by rush payment deadlines from procurement coordinators.) Tj ET
+BT /F2 8.5 Tf 0.1 0.4 0.8 rg 48 364 Td (-) Tj ET
+BT /F1 8.5 Tf 0.2 0.22 0.25 rg 58 364 Td (Effect: Critical exposure to Business Email Compromise \(BEC\) and diversion of electronic disbursements.) Tj ET
+BT /F2 8.5 Tf 0.1 0.4 0.8 rg 48 353 Td (-) Tj ET
+BT /F1 8.5 Tf 0.2 0.22 0.25 rg 58 353 Td (Recommendation: Retrain AP staff on callback verification procedures.) Tj ET
+0.98 0.95 0.90 rg 40 318 532 24 re f
+0.85 0.55 0.1 rg 40 318 4 24 re f
+BT /F2 8 Tf 0.6 0.3 0.0 rg 48 334 Td (SUPERVISORY REVIEW NOTE:) Tj ET
+BT /F1 7.5 Tf 0.25 0.25 0.25 rg 48 324 Td (HIGH RISK: Lacks forensic lookback! Were fraudulent payments actually made to these altered accounts? Urgent verification required.) Tj ET
+0.85 0.88 0.92 rg 40 35 532 1 re f
+BT /F3 7.5 Tf 0.45 0.5 0.55 rg 40 24 Td (CONFIDENTIAL - FICTIONAL TRAINING ARTIFACT - FOR PROMPT ENGINEERING WORKSHOP USE ONLY) Tj ET
+BT /F2 7.5 Tf 0.3 0.35 0.45 rg 520 24 Td (Page 1 of 1) Tj ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000266 00000 n 
+0000000344 00000 n 
+0000000490 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+5752
+%%EOF

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 7 - Create HR Ticket Flow</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 20px; color: #333; }
+        h1, h2, h3, h4 { color: #005A9E; }
+        h1 { border-bottom: 2px solid #005A9E; padding-bottom: 10px; margin-top: 40px; }
+        h2 { margin-top: 35px; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+        h3 { margin-top: 25px; }
+        pre { background: #f4f4f4; padding: 15px; border-radius: 5px; overflow-x: auto; border: 1px solid #ddd; }
+        code { background: #f4f4f4; padding: 2px 5px; border-radius: 3px; font-family: Consolas, monospace; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #005A9E; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .note { background-color: #e7f3fe; border-left: 6px solid #2196F3; margin-bottom: 15px; padding: 15px; border-radius: 4px; }
+        .tip { background-color: #ddffdd; border-left: 6px solid #4CAF50; margin-bottom: 15px; padding: 15px; border-radius: 4px; }
+        .important { background-color: #fff3cd; border-left: 6px solid #ffc107; margin-bottom: 15px; padding: 15px; border-radius: 4px; }
+        blockquote { margin: 0; }
+    </style>
+</head>
+<body>
+    <h1>Lab 7 – Create HR Ticket Flow</h1>
+
+    <h2>Objective</h2>
+    <p>In this exercise, you will create a Power Automate Agent Flow that can be invoked by Microsoft Copilot Studio.</p>
+    <p>The flow will:</p>
+    <ul>
+        <li>Receive the Employee ID and HR request from the agent.</li>
+        <li>Generate a unique HR ticket number.</li>
+        <li>Send an email notification to the HR team.</li>
+        <li>Return the ticket number and status back to Copilot Studio.</li>
+    </ul>
+    <div class="note"><strong>Note:</strong> This lab intentionally does not use SharePoint, Microsoft Lists, or Dataverse so it can be completed in environments with limited subscriptions.</div>
+
+    <h2>Business Scenario</h2>
+    <p>After an employee confirms their HR request, the conversational agent should initiate a business process. Instead of only displaying a message, the agent will invoke a Power Automate Agent Flow that generates a ticket number, notifies the HR team via email, and returns the ticket details to the employee.</p>
+
+    <h2>Expected Outcome</h2>
+    <p>After completing this exercise:</p>
+    <ul>
+        <li>A reusable Agent Flow is created.</li>
+        <li>The flow accepts input from Copilot Studio.</li>
+        <li>A unique HR ticket number is generated.</li>
+        <li>An email notification is sent.</li>
+        <li>The flow returns the ticket number and status to the agent.</li>
+    </ul>
+
+    <hr>
+
+    <h2>Exercise 1 – Create the Agent Flow</h2>
+    
+    <h3>Step 1 – Open Flows</h3>
+    <ol>
+        <li>Open Microsoft Copilot Studio.</li>
+        <li>Select <strong>Flows</strong> from the left navigation pane.</li>
+        <li>Click <strong>New Flow</strong>.</li>
+        <li>Select <strong>Agent Flow</strong>.</li>
+    </ol>
+    <p>The designer opens with two predefined actions:</p>
+    <ul>
+        <li>When an agent calls the flow</li>
+        <li>Respond to the agent</li>
+    </ul>
+    <p>These two actions are required for a flow to be used as an agent tool.</p>
+
+    <h3>Step 2 – Rename the Flow</h3>
+    <ol>
+        <li>Rename the flow as: <strong>Create HR Ticket</strong></li>
+        <li>Save the flow.</li>
+    </ol>
+
+    <hr>
+
+    <h2>Exercise 2 – Configure the Trigger</h2>
+    <p>The trigger <strong>When an agent calls the flow</strong> is automatically added.</p>
+    
+    <h3>Add Input Parameters</h3>
+    <p>Click <strong>+ Add an input</strong>.</p>
+    <p>Create the following inputs.</p>
+    
+    <h4>Input 1</h4>
+    <table>
+        <tr><th>Property</th><th>Value</th></tr>
+        <tr><td>Name</td><td>EmployeeID</td></tr>
+        <tr><td>Type</td><td>Text</td></tr>
+    </table>
+    
+    <h4>Input 2</h4>
+    <table>
+        <tr><th>Property</th><th>Value</th></tr>
+        <tr><td>Name</td><td>EmployeeRequest</td></tr>
+        <tr><td>Type</td><td>Text</td></tr>
+    </table>
+    
+    <p>The trigger should now contain two input parameters.</p>
+
+    <hr>
+
+    <h2>Exercise 3 – Generate the Ticket Number</h2>
+    
+    <h3>Step 1 – Add Compose Action</h3>
+    <ol>
+        <li>Click <strong>+ New Step</strong>.</li>
+        <li>Search for: <strong>Compose</strong></li>
+        <li>Select: <strong>Data Operations &#8594; Compose</strong></li>
+        <li>Rename the action: <strong>Generate Ticket Number</strong></li>
+    </ol>
+
+    <h3>Step 2 – Configure the Expression</h3>
+    <ol>
+        <li>Select the <strong>Expression</strong> tab.</li>
+        <li>Enter the following expression:</li>
+    </ol>
+    <pre><code>concat('HR-', formatDateTime(utcNow(),'yyyyMMddHHmmss'))</code></pre>
+    <ol start="3">
+        <li>Select <strong>OK</strong>.</li>
+    </ol>
+    <p><strong>Example Output:</strong> HR-20260707101535</p>
+    <p>This value will be returned to Copilot Studio and included in the email notification.</p>
+
+    <hr>
+
+    <h2>Exercise 4 – Send Email Notification</h2>
+    
+    <h3>Step 1 – Add Outlook Action</h3>
+    <ol>
+        <li>Click <strong>+ New Step</strong>.</li>
+        <li>Search for: <strong>Office 365 Outlook</strong></li>
+        <li>Select: <strong>Send an email (V2)</strong></li>
+    </ol>
+
+    <h3>Step 2 – Configure the Email</h3>
+    
+    <h4>To</h4>
+    <p>Enter the HR email address. Example: <code>hr@contoso.com</code> (or use your own email address for testing).</p>
+    
+    <h4>Subject</h4>
+    <p>Enter: <strong>New HR Service Request</strong></p>
+    <p>Append the output from Generate Ticket Number using Dynamic Content.</p>
+    <p>Example: <strong>New HR Service Request - HR-20260707101535</strong></p>
+
+    <h4>Body</h4>
+    <p>Configure the email body as shown below.</p>
+    <pre>A new HR service request has been submitted.
+
+Employee ID:
+[Insert the EmployeeID dynamic content]
+
+Request:
+[Insert the EmployeeRequest dynamic content]
+
+Ticket Number:
+[Insert the output from Generate Ticket Number]
+
+Status:
+Open</pre>
+    
+    <p>The completed email should contain:</p>
+    <ul>
+        <li>Employee ID</li>
+        <li>HR Request</li>
+        <li>Generated Ticket Number</li>
+        <li>Current Status</li>
+    </ul>
+
+    <hr>
+
+    <h2>Exercise 5 – Respond to the Agent</h2>
+    <p>The <strong>Respond to the agent</strong> action is already available in the flow.</p>
+    <p>This action returns information back to Copilot Studio after all previous actions have completed.</p>
+    
+    <h3>Step 1 – Add Output</h3>
+    <ol>
+        <li>Click <strong>Add an output</strong>.</li>
+        <li>Configure:</li>
+    </ol>
+    <table>
+        <tr><th>Property</th><th>Value</th></tr>
+        <tr><td>Name</td><td>TicketNumber</td></tr>
+        <tr><td>Type</td><td>Text</td></tr>
+        <tr><td>Value</td><td>Output of Generate Ticket Number</td></tr>
+    </table>
+
+    <h3>Step 2 – Add Second Output</h3>
+    <ol>
+        <li>Click <strong>Add an output</strong> again.</li>
+        <li>Configure:</li>
+    </ol>
+    <table>
+        <tr><th>Property</th><th>Value</th></tr>
+        <tr><td>Name</td><td>Status</td></tr>
+        <tr><td>Type</td><td>Text</td></tr>
+        <tr><td>Value</td><td>Open</td></tr>
+    </table>
+
+    <p>The flow will now return two values: <strong>TicketNumber</strong> and <strong>Status</strong>.</p>
+
+    <hr>
+
+    <h2>Exercise 6 – Save and Publish</h2>
+    <ol>
+        <li>Click <strong>Save</strong>.</li>
+        <li>Click <strong>Publish</strong>.</li>
+    </ol>
+    <p>Publishing the flow makes it available to Copilot Studio as an agent tool.</p>
+    <div class="important"><strong>Important:</strong> Only published Agent Flows that include the <em>When an agent calls the flow</em> trigger and <em>Respond to the agent</em> action can be added to an agent as tools.</div>
+
+    <hr>
+
+    <h2>Flow Summary</h2>
+    <p>Your completed flow should resemble the following structure.</p>
+    <pre>
+When an agent calls the flow
+        &#8595;
+(EmployeeID, EmployeeRequest)
+        &#8595;
+Compose (Generate Ticket Number)
+        &#8595;
+Office 365 Outlook (Send an email (V2))
+        &#8595;
+Respond to the agent
+    </pre>
+
+    <hr>
+
+    <h2>Verification</h2>
+    <p>Verify the following before proceeding:</p>
+    <ul>
+        <li>The flow contains the <strong>When an agent calls the flow</strong> trigger.</li>
+        <li>Two input parameters are configured: <strong>EmployeeID</strong> and <strong>EmployeeRequest</strong>.</li>
+        <li>The <strong>Generate Ticket Number</strong> Compose action produces a value beginning with HR-.</li>
+        <li>The <strong>Send an email (V2)</strong> action uses dynamic content for: EmployeeID, EmployeeRequest, Ticket Number.</li>
+        <li>The <strong>Respond to the agent</strong> action returns: TicketNumber, Status.</li>
+        <li>The flow has been <strong>Saved</strong> and <strong>Published</strong>.</li>
+    </ul>
+
+</body>
+</html>

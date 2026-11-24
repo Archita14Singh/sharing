@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 9 - Build and Train an AI Builder Invoice Processing Model</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; padding: 20px; color: #333; }
+        h1, h2, h3, h4 { color: #005A9E; }
+        h1 { border-bottom: 2px solid #005A9E; padding-bottom: 10px; margin-top: 40px; }
+        h2 { margin-top: 35px; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+        h3 { margin-top: 25px; }
+        pre { background: #f4f4f4; padding: 15px; border-radius: 5px; overflow-x: auto; border: 1px solid #ddd; }
+        code { background: #f4f4f4; padding: 2px 5px; border-radius: 3px; font-family: Consolas, monospace; }
+        table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #005A9E; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .note { background-color: #e7f3fe; border-left: 6px solid #2196F3; margin-bottom: 15px; padding: 15px; border-radius: 4px; }
+        .tip { background-color: #ddffdd; border-left: 6px solid #4CAF50; margin-bottom: 15px; padding: 15px; border-radius: 4px; }
+        .important { background-color: #fff3cd; border-left: 6px solid #ffc107; margin-bottom: 15px; padding: 15px; border-radius: 4px; }
+        blockquote { margin: 0; }
+        .code-container { position: relative; }
+        .copy-btn { position: absolute; top: 5px; right: 5px; background-color: #005A9E; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 3px; font-size: 12px; }
+        .copy-btn:hover { background-color: #004578; }
+    </style>
+</head>
+<body>
+    <h1>Exercise 1: Build and Train an AI Builder Invoice Processing Model</h1>
+
+    <h2>Business Scenario</h2>
+    <p>Contoso Manufacturing receives hundreds of supplier invoices every month from different vendors. Currently, the Finance team manually opens each invoice, identifies key business information such as the invoice number, vendor name, invoice date, due date, purchase order number, tax amount, and invoice total, and then enters these details into the organization's finance system.</p>
+    <p>As the business grows, manual invoice processing has become slow, repetitive, and prone to human errors. Employees spend significant time reading invoice documents instead of focusing on higher-value activities. Different invoice layouts from multiple vendors further increase the complexity of manual processing.</p>
+    <p>To improve efficiency, Contoso has decided to build a custom AI Builder Document Processing model that can automatically recognize invoice documents and extract the required business fields. Once the model is trained and published, it will be integrated into a Power Automate cloud flow so that invoice information can be extracted automatically whenever a new invoice is received.</p>
+
+    <h2>Objective</h2>
+    <p>In this exercise, you will build and train a custom AI Builder Document Processing model for invoice extraction.</p>
+    <p>After completing this exercise, you will be able to:</p>
+    <ul>
+        <li>Create a new AI Builder Document Processing model.</li>
+        <li>Configure the model for invoice documents.</li>
+        <li>Upload a collection of sample invoice documents.</li>
+        <li>Define the business fields that need to be extracted.</li>
+        <li>Label each field on the training documents.</li>
+        <li>Train and publish the AI model.</li>
+        <li>Understand how the published model becomes available for use inside Power Automate.</li>
+        <li>Prepare the model for integration into an automated cloud flow.</li>
+    </ul>
+
+    <h2>Business Value</h2>
+    <p>By creating a trained invoice processing model, organizations can:</p>
+    <ul>
+        <li>Eliminate repetitive manual invoice reading.</li>
+        <li>Improve data extraction accuracy.</li>
+        <li>Standardize invoice processing across different vendors.</li>
+        <li>Reduce processing time.</li>
+        <li>Build reusable AI models that can be integrated into multiple Power Automate workflows.</li>
+        <li>Create the foundation for intelligent document processing (IDP) solutions.</li>
+    </ul>
+
+    <h2>What You Will Build</h2>
+    <p>In this exercise, you will create a custom AI model that understands invoice documents.</p>
+    <p>Instead of reading invoices manually, the AI model will learn how to identify and extract important business information such as:</p>
+    <ul>
+        <li>Invoice Number</li>
+        <li>Vendor Name</li>
+        <li>Invoice Date</li>
+        <li>Due Date</li>
+        <li>Purchase Order Number</li>
+        <li>Invoice Total</li>
+        <li>Tax Amount</li>
+        <li>Currency (optional)</li>
+    </ul>
+    <p>After the model is trained and published, it will be available as an AI Builder action inside Power Automate and can be used in any cloud flow.</p>
+
+    <h2>Solution Architecture</h2>
+    <pre><code>Sample Invoice Documents
+           │
+           ▼
+AI Builder - Document Processing Model
+           │
+           ▼
+Upload Invoice Collection
+           │
+           ▼
+Define Business Fields
+           │
+           ▼
+Label Invoice Documents
+           │
+           ▼
+Train AI Model
+           │
+           ▼
+Publish Model
+           │
+           ▼
+Available in AI Builder Actions
+           │
+           ▼
+Power Automate Cloud Flow</code></pre>
+
+    <h2>Exercise Overview</h2>
+    <p>During this exercise, you will complete the following tasks:</p>
+    <ul>
+        <li>Create a new AI Builder Document Processing model.</li>
+        <li>Configure the model for invoice extraction.</li>
+        <li>Upload training invoice documents.</li>
+        <li>Define the business fields.</li>
+        <li>Label the fields on each invoice.</li>
+        <li>Train the AI model.</li>
+        <li>Review the training results.</li>
+        <li>Publish the model.</li>
+        <li>Verify that the model is available inside Power Automate for use in a cloud flow.</li>
+    </ul>
+
+    <hr>
+
+    <h2>Exercise 1.1 – Create the AI Model</h2>
+    <ol>
+        <li>Open Power Automate.</li>
+        <li>From the left navigation pane, select <strong>AI Builder</strong>.</li>
+        <li>Select <strong>Build</strong>.</li>
+        <li>Choose <strong>Document Processing (Custom Model)</strong>.</li>
+        <li>Enter the following details:</li>
+    </ol>
+    <table>
+        <tr><th>Property</th><th>Value</th></tr>
+        <tr><td>Model Name</td><td>Contoso Invoice Processor</td></tr>
+        <tr><td>Description</td><td>Custom AI model for extracting invoice information from supplier invoices</td></tr>
+    </table>
+    <p>Select <strong>Create</strong>.</p>
+
+    <hr>
+
+    <h2>Exercise 1.2 – Configure the Document Type</h2>
+    <p>Configure the model to process invoice documents.</p>
+    <p>If prompted to choose the document type, select <strong>Invoices</strong> or configure the model using a <strong>Fixed Template</strong> approach if all invoices follow the same layout.</p>
+    
+    <div class="note">
+        <strong>Instructor Note:</strong><br>
+        Use the <strong>Fixed Template</strong> option when all invoices share a consistent design, such as invoices generated from a single ERP system. If invoices come from multiple vendors with different layouts, a more flexible document processing approach is recommended.
+    </div>
+
+    <hr>
+
+    <h2>Exercise 1.3 – Upload the Training Documents</h2>
+    <ol>
+        <li>Select <strong>Add Documents</strong>.</li>
+        <li>Upload a collection of 5–10 sample invoice documents that represent the invoice format the organization wants the model to recognize.</li>
+    </ol>
+    <p>The training documents should:</p>
+    <ul>
+        <li>Be clear and readable.</li>
+        <li>Contain the required invoice fields.</li>
+        <li>Follow a consistent structure when using the Fixed Template approach.</li>
+    </ul>
+    <p>After the upload completes, verify that all documents are available before continuing.</p>
+
+    <hr>
+
+    <h2>Exercise 1.4 – Define the Fields</h2>
+    <p>Create the fields that the AI model should extract.</p>
+    <p>Recommended fields:</p>
+    <ul>
+        <li>Invoice Number</li>
+        <li>Vendor Name</li>
+        <li>Invoice Date</li>
+        <li>Due Date</li>
+        <li>Purchase Order Number</li>
+        <li>Invoice Total</li>
+        <li>Tax Amount</li>
+    </ul>
+    <p>These fields become the output of the trained model.</p>
+
+    <hr>
+
+    <h2>Exercise 1.5 – Label the Documents</h2>
+    <ol>
+        <li>Open each uploaded invoice.</li>
+        <li>For every document:
+            <ul>
+                <li>Highlight the Invoice Number and assign it to the <strong>Invoice Number</strong> field.</li>
+                <li>Highlight the Vendor Name and assign it to <strong>Vendor Name</strong>.</li>
+                <li>Highlight the Invoice Date and assign it to <strong>Invoice Date</strong>.</li>
+                <li>Continue until all defined fields are labeled on every training document.</li>
+            </ul>
+        </li>
+        <li>Repeat this process for each sample invoice.</li>
+    </ol>
+
+    <hr>
+
+    <h2>Exercise 1.6 – Train the Model</h2>
+    <p>After all documents have been labeled:</p>
+    <ol>
+        <li>Select <strong>Train</strong>.</li>
+        <li>Wait for the training process to complete.</li>
+        <li>Review the training status and any reported issues.</li>
+    </ol>
+    <p>If necessary, improve the labels or add additional training documents before retraining the model.</p>
+
+    <hr>
+
+    <h2>Exercise 1.7 – Publish the Model</h2>
+    <p>Once training is complete:</p>
+    <ol>
+        <li>Select <strong>Publish</strong>.</li>
+        <li>Wait until the publishing process finishes.</li>
+    </ol>
+    <p>Publishing makes the model available for use in Power Automate.</p>
+
+    <hr>
+
+    <h2>Exercise 1.8 – Integrate the Trained AI Model into an Automated Cloud Flow</h2>
+    
+    <h3>Objective</h3>
+    <p>Now that the custom AI Builder invoice processing model has been successfully trained and published, the next step is to integrate it into a simple Automated Cloud Flow.</p>
+    <p>In this exercise, you will create a flow that automatically starts whenever an invoice email is received. The flow will retrieve the attached invoice document, pass it to the trained AI Builder model, and extract the required invoice information.</p>
+    <p>This exercise demonstrates how a trained AI model can be used in a real-world business process without requiring any manual intervention.</p>
+
+    <h3>Business Scenario</h3>
+    <p>After publishing the <strong>Contoso Invoice Processor</strong> AI model, the Finance department wants to automate the first step of invoice processing.</p>
+    <p>Instead of manually uploading invoice documents into AI Builder, the organization wants every incoming invoice email to be processed automatically.</p>
+    <p>Whenever a supplier sends an invoice as an email attachment, Power Automate should:</p>
+    <ul>
+        <li>Detect the new email.</li>
+        <li>Retrieve the invoice attachment.</li>
+        <li>Send the invoice document to the trained AI Builder model.</li>
+        <li>Extract the invoice information.</li>
+        <li>Send a confirmation email indicating that the invoice has been successfully analyzed.</li>
+    </ul>
+    <p>This creates a simple end-to-end intelligent document processing workflow.</p>
+
+    <h3>Solution Architecture</h3>
+    <pre><code>Supplier sends Invoice Email
+           │
+           ▼
+When a new email arrives (V3)
+           │
+           ▼
+Get Attachment (V2)
+           │
+           ▼
+AI Builder
+Contoso Invoice Processor
+           │
+           ▼
+Invoice Information Extracted
+           │
+           ▼
+Send an Email (V2)</code></pre>
+
+    <h3>Step 1 – Create the Flow</h3>
+    <ol>
+        <li>Open Power Automate.</li>
+        <li>Select <strong>Create</strong>.</li>
+        <li>Select <strong>Automated cloud flow</strong>.</li>
+        <li>Configure the flow using the following information:</li>
+    </ol>
+    <table>
+        <tr><th>Property</th><th>Value</th></tr>
+        <tr><td>Flow Name</td><td>Invoice Processing using AI Builder</td></tr>
+        <tr><td>Trigger</td><td>When a new email arrives (V3)</td></tr>
+    </table>
+    <p>Click <strong>Create</strong>.</p>
+
+    <h3>Step 2 – Configure the Trigger</h3>
+    <p>Configure the Outlook trigger as follows.</p>
+    <table>
+        <tr><th>Property</th><th>Value</th></tr>
+        <tr><td>Folder</td><td>Inbox</td></tr>
+        <tr><td>Include Attachments</td><td>Yes</td></tr>
+        <tr><td>Only with Attachments</td><td>Yes</td></tr>
+        <tr><td>Subject Filter</td><td>Invoice</td></tr>
+    </table>
+    
+    <div class="note">
+        <strong>Why are we configuring a subject filter?</strong><br>
+        The subject filter ensures that the flow only processes invoice-related emails, reducing unnecessary executions and improving efficiency.
+    </div>
+
+    <h3>Step 3 – Retrieve the Invoice Attachment</h3>
+    <ol>
+        <li>Select <strong>+ New Step</strong>.</li>
+        <li>Search for: <strong>Get Attachment (V2)</strong></li>
+        <li>Choose the <strong>Office 365 Outlook</strong> connector.</li>
+        <li>Configure the action as follows:</li>
+    </ol>
+    <table>
+        <tr><th>Property</th><th>Value</th></tr>
+        <tr><td>Message Id</td><td>Message Id (Dynamic Content)</td></tr>
+        <tr><td>Attachment Id</td><td>Attachment Id (Dynamic Content)</td></tr>
+    </table>
+    <p>This action retrieves the actual invoice file from the email so it can be analyzed by the AI model.</p>
+
+    <h3>Step 4 – Add the Trained AI Builder Model</h3>
+    <ol>
+        <li>Select <strong>+ New Step</strong>.</li>
+        <li>Search for: <strong>AI Builder</strong></li>
+        <li>From the available AI Builder actions, select your published custom model: <strong>Contoso Invoice Processor</strong></li>
+    </ol>
+    <div class="note">
+        <strong>Note:</strong> The action name displayed in Power Automate will match the name you assigned when you published the AI Builder model.
+    </div>
+
+    <h3>Step 5 – Configure the AI Builder Action</h3>
+    <p>In the <strong>Document</strong> (or equivalent input) field, select the <strong>Attachment Content</strong> returned by the Get Attachment (V2) action.</p>
+    <p>When the flow runs, the invoice attachment will be passed directly to the AI model for analysis.</p>
+
+    <h3>Step 6 – Send a Confirmation Email</h3>
+    <p>After the AI model processes the invoice, add one final action.</p>
+    <ol>
+        <li>Select <strong>+ New Step</strong>.</li>
+        <li>Search for: <strong>Send an email (V2)</strong></li>
+        <li>Use the <strong>Office 365 Outlook</strong> connector.</li>
+        <li>Configure the action as follows:</li>
+    </ol>
+    <table>
+        <tr><th>Property</th><th>Value</th></tr>
+        <tr><td>To</td><td>Your email address (or Finance team mailbox)</td></tr>
+        <tr><td>Subject</td><td>Invoice Processed Successfully</td></tr>
+        <tr><td>Body</td><td>The invoice attachment has been processed successfully using the AI Builder Invoice Processing model. The extracted invoice information is now available for downstream business processes.</td></tr>
+    </table>
+    <p>This confirmation email verifies that the invoice was received, analyzed, and processed successfully.</p>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const preElements = document.querySelectorAll("pre");
+            preElements.forEach(pre => {
+                const container = document.createElement("div");
+                container.className = "code-container";
+                pre.parentNode.insertBefore(container, pre);
+                container.appendChild(pre);
+
+                const button = document.createElement("button");
+                button.className = "copy-btn";
+                button.innerText = "Copy";
+                button.addEventListener("click", () => {
+                    const code = pre.innerText;
+                    navigator.clipboard.writeText(code).then(() => {
+                        button.innerText = "Copied!";
+                        setTimeout(() => button.innerText = "Copy", 2000);
+                    }).catch(err => {
+                        console.error('Failed to copy text: ', err);
+                    });
+                });
+                container.appendChild(button);
+            });
+        });
+    </script>
+</body>
+</html>

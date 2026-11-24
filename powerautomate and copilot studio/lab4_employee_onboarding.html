@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise AI Automation & Copilot Studio Masterclass - Lab 4</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            mermaid.initialize({ startOnLoad: true, theme: 'default' });
+
+            // Pre blocks copy button
+            document.querySelectorAll('pre.copyable-block').forEach(pre => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'copy-wrapper';
+                pre.parentNode.insertBefore(wrapper, pre);
+                wrapper.appendChild(pre);
+
+                const btn = document.createElement('button');
+                btn.className = 'copy-btn';
+                btn.innerText = 'Copy';
+                btn.onclick = () => {
+                    navigator.clipboard.writeText(pre.innerText).then(() => {
+                        btn.innerText = 'Copied!';
+                        setTimeout(() => btn.innerText = 'Copy', 2000);
+                    });
+                };
+                wrapper.appendChild(btn);
+            });
+
+            // Inline code copy
+            document.querySelectorAll('code.copyable').forEach(code => {
+                code.title = "Click to copy";
+                code.onclick = () => {
+                    navigator.clipboard.writeText(code.innerText).then(() => {
+                        const originalBg = code.style.background;
+                        code.style.background = '#DFF6DD';
+                        setTimeout(() => code.style.background = originalBg, 1000);
+                    });
+                };
+            });
+        });
+    </script>
+    <style>
+        :root {
+            --ms-blue: #0078D4;
+            --ms-dark-blue: #005A9E;
+            --ms-light-blue: #EFF6FC;
+            --text-primary: #242424;
+            --text-secondary: #5E5E5E;
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #FAFAFA;
+            --border-color: #E0E0E0;
+            --success-color: #107C10;
+            --success-bg: #DFF6DD;
+            --warning-color: #D83B01;
+            --warning-bg: #FDF3F0;
+            --note-bg: #F3F2F1;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            color: var(--text-primary);
+            line-height: 1.6;
+            background: var(--bg-primary);
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2rem 4rem;
+            counter-reset: h2;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--ms-dark-blue);
+            border-bottom: 3px solid var(--ms-blue);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            counter-reset: h3;
+            color: var(--ms-dark-blue);
+            margin-top: 3.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        h2:not(.no-number)::before {
+            counter-increment: h2;
+            content: counter(h2) ". ";
+        }
+
+        h3 {
+            counter-reset: h4;
+            color: var(--ms-blue);
+            margin-top: 2.5rem;
+        }
+        h3:not(.no-number)::before {
+            counter-increment: h3;
+            content: counter(h2) "." counter(h3) " ";
+        }
+
+        h4 {
+            margin-top: 2rem;
+            color: var(--text-primary);
+        }
+        h4:not(.no-number)::before {
+            counter-increment: h4;
+            content: counter(h2) "." counter(h3) "." counter(h4) " ";
+        }
+
+        .meta-info {
+            background-color: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 6px;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--ms-blue);
+        }
+
+        .meta-info p {
+            margin: 0.5rem 0;
+            font-weight: 500;
+        }
+
+        /* Lists */
+        ul, ol {
+            margin-bottom: 1.5rem;
+            padding-left: 2rem;
+        }
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Table of Contents */
+        .toc {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            border: 1px solid var(--border-color);
+        }
+        .toc ul { list-style: none; padding-left: 1.5rem; }
+        .toc > ul { padding-left: 0; }
+        .toc a { color: var(--ms-blue); text-decoration: none; font-weight: 500; }
+        .toc a:hover { text-decoration: underline; }
+        .toc li { margin-bottom: 0.5rem; }
+
+        /* Callout Boxes */
+        .callout {
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-left: 4px solid;
+            border-radius: 4px;
+            background-color: var(--note-bg);
+            page-break-inside: avoid;
+        }
+        .callout-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .callout p:last-child { margin-bottom: 0; }
+        .callout.tip { border-color: var(--ms-blue); background-color: var(--ms-light-blue); }
+        .callout.tip .callout-title { color: var(--ms-dark-blue); }
+        .callout.note { border-color: var(--text-secondary); }
+        .callout.important { border-color: var(--warning-color); background-color: var(--warning-bg); }
+        .callout.important .callout-title { color: #A4262C; }
+        .callout.success { border-color: var(--success-color); background-color: var(--success-bg); }
+        .callout.success .callout-title { color: var(--success-color); }
+
+        /* Business Scenario Card */
+        .business-scenario {
+            background: linear-gradient(135deg, #0078D4, #005A9E);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 8px;
+            margin: 3rem 0;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        .business-scenario h2, .business-scenario h3 { color: white; border-bottom: none; }
+        .business-scenario h2 { border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 1rem; }
+        .business-scenario p, .business-scenario li { color: #F3F2F1; }
+        
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: var(--bg-primary);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            page-break-inside: avoid;
+        }
+        th, td {
+            padding: 1rem 1.5rem;
+            border: 1px solid var(--border-color);
+            text-align: left;
+        }
+        th {
+            background-color: var(--bg-secondary);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Copyable elements */
+        .copy-wrapper {
+            position: relative;
+            margin: 1.5rem 0;
+            page-break-inside: avoid;
+        }
+        pre.copyable-block {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+        code.copyable {
+            background: #EAEAEA;
+            padding: 0.3rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #C83B50;
+        }
+        code.copyable:hover { background: #D4D4D4; }
+
+        .copy-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: white;
+            border: 1px solid var(--border-color);
+            padding: 0.4rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--ms-blue);
+            transition: all 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .copy-btn:hover { background: var(--ms-light-blue); }
+
+        /* Accordions */
+        details {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            transition: all 0.3s;
+        }
+        details[open] {
+            background: var(--bg-primary);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        summary {
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+            color: var(--ms-dark-blue);
+            font-size: 1.1rem;
+        }
+        details > p, details > table { margin-top: 1rem; }
+
+        /* Print Styles */
+        @media print {
+            @page { size: A4; margin: 20mm; }
+            body { padding: 0; max-width: 100%; background: white; font-size: 10pt; }
+            .business-scenario {
+                background: white;
+                color: black;
+                border: 2px solid var(--ms-blue);
+                box-shadow: none;
+            }
+            .business-scenario h2, .business-scenario h3 { color: var(--ms-blue); }
+            .business-scenario p, .business-scenario li { color: black; }
+            .copy-btn { display: none; }
+            a { text-decoration: none; color: black; }
+            h2, h3, h4 { page-break-after: avoid; }
+            table, pre, .callout, img { page-break-inside: avoid; }
+            .mermaid { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1 class="no-number">Enterprise AI Automation & Copilot Studio Masterclass</h1>
+
+    <div class="meta-info">
+        <p><strong>Module:</strong> Day 1</p>
+        <p><strong>Lab:</strong> Lab 4</p>
+        <p><strong>Lab Name:</strong> Enterprise Employee Onboarding & Asset Request Automation</p>
+    </div>
+
+    <div class="toc">
+        <h2 class="no-number">Table of Contents</h2>
+        <ul>
+            <li><a href="#lab-overview">Lab Overview</a></li>
+            <li><a href="#business-scenario">Business Scenario</a></li>
+            <li><a href="#solution-architecture">Solution Architecture</a></li>
+            <li><a href="#flow-1">FLOW 1: Employee Onboarding</a>
+                <ul>
+                    <li><a href="#flow1-step1">Step 1: Create a Dataverse Table</a></li>
+                    <li><a href="#flow1-step2">Step 2: Create an Automated Flow</a></li>
+                    <li><a href="#flow1-step3">Step 3: Configure the Trigger</a></li>
+                    <li><a href="#flow1-step4">Step 4: Create the Asset Request Form</a></li>
+                    <li><a href="#flow1-step5">Step 5: Send Welcome Email</a></li>
+                    <li><a href="#flow1-test">Test Flow 1</a></li>
+                </ul>
+            </li>
+            <li><a href="#flow-2">FLOW 2: Asset Request Approval</a>
+                <ul>
+                    <li><a href="#flow2-step1">Step 1: Create an Automated Cloud Flow</a></li>
+                    <li><a href="#flow2-step2">Step 2: Trigger</a></li>
+                    <li><a href="#flow2-step3">Step 3: Retrieve Form Responses</a></li>
+                    <li><a href="#flow2-step4">Step 4: Manager Approval</a></li>
+                    <li><a href="#flow2-step5">Step 5: Add Conditional Logic</a></li>
+                </ul>
+            </li>
+            <li><a href="#testing">Testing the Complete Solution</a></li>
+            <li><a href="#troubleshooting">🛠 Common Issues and Troubleshooting</a></li>
+            <li><a href="#copilot-challenge">Optional Copilot Challenge</a></li>
+            <li><a href="#references">Microsoft Learn Mapping</a></li>
+        </ul>
+    </div>
+
+    <h2 id="lab-overview">Lab Overview</h2>
+
+    <h3 class="no-number">Lab Details</h3>
+    <table>
+        <thead>
+            <tr><th>Property</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><strong>Lab Number</strong></td><td>Lab 4</td></tr>
+            <tr><td><strong>Lab Title</strong></td><td>Employee Onboarding & Business Workflow Automation</td></tr>
+            <tr><td><strong>Duration</strong></td><td>60–75 Minutes</td></tr>
+            <tr><td><strong>Difficulty</strong></td><td>Beginner – Intermediate</td></tr>
+            <tr><td><strong>Platform</strong></td><td>Microsoft Power Platform</td></tr>
+            <tr><td><strong>Primary Service</strong></td><td>Power Automate</td></tr>
+            <tr><td><strong>Supporting Services</strong></td><td>Microsoft Dataverse, Microsoft Forms, Office 365 Outlook, Approvals</td></tr>
+        </tbody>
+    </table>
+
+    <h3 class="no-number">Learning Objectives</h3>
+    <p>After completing this lab, participants will be able to:</p>
+    <ul>
+        <li>Create business data in Microsoft Dataverse.</li>
+        <li>Trigger Power Automate from Dataverse.</li>
+        <li>Create Microsoft Forms.</li>
+        <li>Send automated Outlook emails.</li>
+        <li>Build an Approval Workflow.</li>
+        <li>Implement Conditional Logic.</li>
+        <li>Use Dynamic Content.</li>
+        <li>Test and monitor enterprise workflows.</li>
+    </ul>
+
+    <h3 class="no-number">Prerequisites</h3>
+    <p>Participants should have access to:</p>
+    <ul>
+        <li>Microsoft 365 Developer Tenant</li>
+        <li>Microsoft Dataverse</li>
+        <li>Power Automate</li>
+        <li>Microsoft Forms</li>
+        <li>Office 365 Outlook</li>
+    </ul>
+
+    <div class="business-scenario" id="business-scenario">
+        <h2 class="no-number">Business Scenario</h2>
+        <p>Contoso has recently hired a new employee.</p>
+        <p>Currently, the HR department performs the following activities manually:</p>
+        <ol>
+            <li>Adds employee information into the HR system.</li>
+            <li>Sends a welcome email.</li>
+            <li>Asks the employee which assets they require.</li>
+            <li>Emails the manager for approval.</li>
+            <li>Waits for approval.</li>
+            <li>Notifies IT.</li>
+            <li>Updates the employee manually.</li>
+        </ol>
+        <p>The process is slow, repetitive, and difficult to track. To improve efficiency, Contoso wants to automate the complete onboarding workflow using Microsoft Power Platform.</p>
+        <p>The automation should:</p>
+        <ul>
+            <li>Trigger automatically when HR creates a new employee record.</li>
+            <li>Send a welcome email.</li>
+            <li>Allow the employee to request IT assets.</li>
+            <li>Send the request for manager approval.</li>
+            <li>Notify IT if approved.</li>
+            <li>Notify the employee about the decision.</li>
+        </ul>
+    </div>
+
+    <h2 id="solution-architecture">Solution Architecture</h2>
+    <p>Unlike the previous labs, this solution uses <strong>two independent cloud flows</strong> because two separate business events occur.</p>
+    
+    <div class="mermaid">
+    graph TD
+        subgraph Flow 1: Employee Onboarding
+            A[HR Dataverse: New Employee Record] --> B[Power Automate: When a row is added]
+            B --> C[Send Welcome Email]
+            C --> D[Employee receives Asset Request Form]
+        end
+        
+        subgraph Flow 2: Asset Request Approval
+            E[Employee submits Form] --> F[Microsoft Forms: When a new response is submitted]
+            F --> G[Get Response Details]
+            G --> H[Start and Wait for an Approval]
+            H --> I{Condition: Outcome = Approve}
+            I -- Approved --> J[Email IT]
+            J --> K[Email Employee]
+            I -- Rejected --> L[Email Employee]
+        end
+    </div>
+
+    <div class="callout tip">
+        <div class="callout-title">💡 Why Two Flows?</div>
+        <p>This follows an <strong>event-driven architecture</strong>. These events can occur minutes, hours, or days apart. Therefore, each event is handled by its own cloud flow.</p>
+        <table>
+            <thead>
+                <tr><th>Business Event</th><th>Trigger</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>HR creates employee</td><td>Dataverse</td></tr>
+                <tr><td>Employee submits asset request</td><td>Microsoft Forms</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2 id="flow-1">FLOW 1: Employee Onboarding</h2>
+
+    <h3 id="flow1-step1">Step 1: Create a Dataverse Table</h3>
+    <ol>
+        <li>Open <a href="https://make.powerapps.com" target="_blank">https://make.powerapps.com</a></li>
+        <li>Navigate to <strong>Dataverse</strong> &rarr; <strong>Tables</strong> &rarr; <strong>New Table</strong>.</li>
+        <li>Set the Table Name to <code class="copyable">Employee Onboarding</code>.</li>
+        <li>Create the following columns:</li>
+    </ol>
+    
+    <table>
+        <thead>
+            <tr><th>Column</th><th>Data Type</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><code class="copyable">Employee Name</code></td><td>Text</td></tr>
+            <tr><td><code class="copyable">Employee Email</code></td><td>Email</td></tr>
+            <tr><td><code class="copyable">Department</code></td><td>Text</td></tr>
+            <tr><td><code class="copyable">Manager Email</code></td><td>Email</td></tr>
+            <tr><td><code class="copyable">Joining Date</code></td><td>Date</td></tr>
+        </tbody>
+    </table>
+
+    <ol start="5">
+        <li><strong>Save</strong> and <strong>Publish</strong> the table.</li>
+    </ol>
+
+    <h3 id="flow1-step2">Step 2: Create an Automated Flow</h3>
+    <ol>
+        <li>Open <a href="https://make.powerautomate.com" target="_blank">https://make.powerautomate.com</a></li>
+        <li>Select <strong>Create</strong> &rarr; <strong>Automated Cloud Flow</strong>.</li>
+        <li>Set the Flow Name to <code class="copyable">Employee Onboarding Automation</code>.</li>
+    </ol>
+
+    <h3 id="flow1-step3">Step 3: Configure the Trigger</h3>
+    <ol>
+        <li>Select the connector <strong>Microsoft Dataverse</strong>.</li>
+        <li>Select the trigger <strong>When a row is added, modified or deleted</strong>.</li>
+        <li>Configure the settings:</li>
+    </ol>
+
+    <table>
+        <thead>
+            <tr><th>Setting</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Change Type</td><td><code class="copyable">Added</code></td></tr>
+            <tr><td>Table</td><td><code class="copyable">Employee Onboarding</code></td></tr>
+            <tr><td>Scope</td><td><code class="copyable">Organization</code></td></tr>
+        </tbody>
+    </table>
+
+    <h3 id="flow1-step4">Step 4: Create the Asset Request Form</h3>
+    <ol>
+        <li>Open <a href="https://forms.office.com" target="_blank">https://forms.office.com</a></li>
+        <li>Create a new form named <code class="copyable">Employee Asset Request Form</code>.</li>
+        <li>Add the following questions:</li>
+    </ol>
+
+    <table>
+        <thead>
+            <tr><th>Question</th><th>Type</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><code class="copyable">Employee Name</code></td><td>Text</td></tr>
+            <tr><td><code class="copyable">Employee Email</code></td><td>Text</td></tr>
+            <tr><td><code class="copyable">Department</code></td><td>Choice</td></tr>
+            <tr><td><code class="copyable">Laptop Required</code></td><td>Yes / No</td></tr>
+            <tr><td><code class="copyable">Monitor Required</code></td><td>Yes / No</td></tr>
+            <tr><td><code class="copyable">Keyboard Required</code></td><td>Yes / No</td></tr>
+            <tr><td><code class="copyable">Mouse Required</code></td><td>Yes / No</td></tr>
+            <tr><td><code class="copyable">Additional Requirements</code></td><td>Long Text</td></tr>
+        </tbody>
+    </table>
+
+    <ol start="4">
+        <li>Click <strong>Collect Responses</strong> and <strong>Copy the Form URL</strong>.</li>
+    </ol>
+
+    <h3 id="flow1-step5">Step 5: Send Welcome Email</h3>
+    <ol>
+        <li>Add the <strong>Office 365 Outlook</strong> connector.</li>
+        <li>Select the action <strong>Send an email (V2)</strong>.</li>
+        <li>Configure the email:</li>
+    </ol>
+
+    <table>
+        <thead>
+            <tr><th>Field</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>To</td><td><code class="copyable">Employee Email</code> (Dynamic Content from Dataverse)</td></tr>
+            <tr><td>Subject</td><td><code class="copyable">Welcome to Contoso!</code></td></tr>
+        </tbody>
+    </table>
+
+    <p>Use the following for the body, making sure to replace the sample URL with the actual form link you copied earlier:</p>
+
+<pre class="copyable-block">Hello @{Employee Name},
+
+Welcome to Contoso.
+
+To prepare your workstation, please complete the Asset Request Form.
+
+Form Link:
+https://forms.office.com/......
+
+After submission, your request will automatically be sent to your manager for approval.
+
+Regards,
+
+HR Team</pre>
+
+    <ol start="4">
+        <li><strong>Save</strong> the flow.</li>
+    </ol>
+
+    <h3 id="flow1-test">Test Flow 1</h3>
+    <div class="callout success">
+        <div class="callout-title">✅ Expected Result</div>
+        <p>Insert a new employee record into Dataverse. You should observe the following:</p>
+        <ol>
+            <li>Flow runs automatically.</li>
+            <li>Welcome email is delivered.</li>
+            <li>Employee receives the Asset Request Form link.</li>
+        </ol>
+    </div>
+
+    <h2 id="flow-2">FLOW 2: Asset Request Approval</h2>
+
+    <h3 id="flow2-step1">Step 1: Create an Automated Cloud Flow</h3>
+    <ol>
+        <li>Create another Automated Cloud Flow.</li>
+        <li>Set the Flow Name to <code class="copyable">Asset Request Approval</code>.</li>
+    </ol>
+
+    <h3 id="flow2-step2">Step 2: Trigger</h3>
+    <ol>
+        <li>Select the connector <strong>Microsoft Forms</strong>.</li>
+        <li>Select the trigger <strong>When a new response is submitted</strong>.</li>
+        <li>Select the form <code class="copyable">Employee Asset Request Form</code>.</li>
+    </ol>
+
+    <h3 id="flow2-step3">Step 3: Retrieve Form Responses</h3>
+    <ol>
+        <li>Add the action <code class="copyable">Get response details</code>.</li>
+        <li>Configure the settings:</li>
+    </ol>
+
+    <table>
+        <thead>
+            <tr><th>Field</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Form ID</td><td><code class="copyable">Employee Asset Request Form</code></td></tr>
+            <tr><td>Response ID</td><td><code class="copyable">Response ID</code> (Dynamic Content)</td></tr>
+        </tbody>
+    </table>
+
+    <div class="callout important">
+        <div class="callout-title">⚠️ Important</div>
+        <p>Without this action, fields such as <em>Employee Name</em> and <em>Employee Email</em> won't be available as Dynamic Content.</p>
+    </div>
+
+    <h3 id="flow2-step4">Step 4: Manager Approval</h3>
+    <ol>
+        <li>Add the <strong>Approvals</strong> connector.</li>
+        <li>Select the action <strong>Start and wait for an approval</strong>.</li>
+        <li>Configure the settings:</li>
+    </ol>
+
+    <table>
+        <thead>
+            <tr><th>Setting</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Approval Type</td><td><code class="copyable">Approve/Reject – First to respond</code></td></tr>
+            <tr><td>Assigned To</td><td><code class="copyable">Manager Email</code> (or your own email for testing)</td></tr>
+            <tr><td>Title</td><td><code class="copyable">Asset Request Approval</code></td></tr>
+        </tbody>
+    </table>
+
+    <p>Provide the following in the Details (body):</p>
+
+<pre class="copyable-block">Employee: @{Employee Name}
+
+Laptop: @{Laptop Required}
+
+Monitor: @{Monitor Required}
+
+Keyboard: @{Keyboard Required}
+
+Mouse: @{Mouse Required}
+
+Comments:
+@{Additional Requirements}</pre>
+
+    <h3 id="flow2-step5">Step 5: Add Conditional Logic</h3>
+    <ol>
+        <li>Add a <strong>Condition</strong> action.</li>
+        <li>Configure it as follows:</li>
+    </ol>
+
+    <table>
+        <thead>
+            <tr><th>Left Value</th><th>Operator</th><th>Right Value</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><code class="copyable">Outcome</code> (Dynamic Content)</td><td><code class="copyable">is equal to</code></td><td><code class="copyable">Approve</code></td></tr>
+        </tbody>
+    </table>
+
+    <div class="callout important">
+        <div class="callout-title">⚠️ Important</div>
+        <p>Type <strong>Approve</strong> manually. Do not select it from Dynamic Content. Microsoft Learn uses this same pattern for approval conditions.</p>
+    </div>
+
+    <h4>TRUE Branch (Approved)</h4>
+    <p><strong>Action 1: Notify Employee</strong></p>
+    <ol>
+        <li>Add <strong>Send an email (V2)</strong> under the Office 365 Outlook connector.</li>
+        <li>Set the Subject to <code class="copyable">Asset Request Approved</code>.</li>
+        <li>Set the Body to:</li>
+    </ol>
+<pre class="copyable-block">Hello @{Employee Name},
+
+Your asset request has been approved.
+
+The IT department will prepare your requested equipment before your joining date.
+
+Regards,
+HR Team</pre>
+
+    <p><strong>Action 2: Notify IT</strong></p>
+    <ol>
+        <li>Add another <strong>Send an email (V2)</strong>.</li>
+        <li>Set the Subject to <code class="copyable">Prepare Employee Assets</code>.</li>
+        <li>Set the Body to:</li>
+    </ol>
+<pre class="copyable-block">Employee Name:
+@{Employee Name}
+
+Department:
+@{Department}
+
+Laptop:
+@{Laptop Required}
+
+Monitor:
+@{Monitor Required}
+
+Keyboard:
+@{Keyboard Required}
+
+Mouse:
+@{Mouse Required}</pre>
+
+    <h4>FALSE Branch (Rejected)</h4>
+    <ol>
+        <li>Add <strong>Send an email (V2)</strong> in the False branch.</li>
+        <li>Set the Subject to <code class="copyable">Asset Request Rejected</code>.</li>
+        <li>Set the Body to:</li>
+    </ol>
+<pre class="copyable-block">Hello @{Employee Name},
+
+Unfortunately, your asset request has not been approved.
+
+Please contact your manager for more information.
+
+Regards,
+HR Team</pre>
+
+    <h2 id="testing">Testing the Complete Solution</h2>
+
+    <h3 class="no-number">Test Flow 1</h3>
+    <ol>
+        <li>Add a new employee row to Dataverse.</li>
+        <li>Verify that the welcome email is sent with the Microsoft Forms link.</li>
+    </ol>
+
+    <h3 class="no-number">Test Flow 2</h3>
+    <ol>
+        <li>Open the form from the email.</li>
+        <li>Submit an asset request.</li>
+        <li>Approve the request from the approval email or the Power Automate Approvals Center.</li>
+        <li>Verify that the employee and IT team receive the correct notifications.</li>
+    </ol>
+
+    <div class="callout success">
+        <div class="callout-title">✅ Expected Outcome</div>
+        <p>By the end of the lab, you should see:</p>
+        <ul>
+            <li>HR creates a new employee record in Dataverse.</li>
+            <li>Power Automate automatically sends a welcome email.</li>
+            <li>The employee submits an asset request through Microsoft Forms.</li>
+            <li>The manager receives an approval request.</li>
+            <li>If approved, the employee and IT are notified.</li>
+            <li>If rejected, the employee receives a rejection notification.</li>
+        </ul>
+    </div>
+
+    <h2 id="troubleshooting">🛠 Common Issues & Troubleshooting</h2>
+    
+    <details>
+        <summary>Dataverse table doesn't appear in Power Automate</summary>
+        <p>Verify that Power Apps and Power Automate are using the same environment, publish the table, and refresh the Dataverse trigger.</p>
+    </details>
+    
+    <details>
+        <summary>Employee Email isn't available in Dynamic Content</summary>
+        <p>Ensure <em>Get response details</em> is added and configured with the same Form ID.</p>
+    </details>
+    
+    <details>
+        <summary>Approval condition doesn't work</summary>
+        <p>Use <strong>Outcome</strong> from Dynamic Content on the left and type <strong>Approve</strong> manually on the right (case-sensitive).</p>
+    </details>
+    
+    <details>
+        <summary>Dynamic Content doesn't appear</summary>
+        <p>Save the flow, verify all actions are configured, and reopen the Dynamic Content pane.</p>
+    </details>
+
+    <details>
+        <summary>Form link doesn't work</summary>
+        <p>Make sure the form's sharing settings ("Anyone can respond" or "Only people in my organization") match your testing scenario.</p>
+    </details>
+
+    <h2 id="copilot-challenge">Optional Copilot Challenge</h2>
+    <p>In Power Automate Copilot, enter the following prompt:</p>
+    
+<pre class="copyable-block">Create a workflow that starts when a new employee record is added to Dataverse, sends a welcome email with an asset request form, starts an approval when the form is submitted, and notifies the employee and IT based on the approval outcome.</pre>
+
+    <p>Then compare the Copilot-generated flow with the manually created solution to discuss how AI accelerates workflow development.</p>
+
+    <h2 id="references">Microsoft Learn Mapping</h2>
+    <p>These modules cover Dataverse triggers, approvals, testing, and conditional logic.</p>
+    <ul>
+        <li><a href="https://learn.microsoft.com/training/modules/build-microsoft-power-automate-flow/" target="_blank">Build a Microsoft Power Automate Flow</a></li>
+        <li><a href="https://learn.microsoft.com/training/modules/integrate-power-apps-online-workshop/" target="_blank">Integrate a Power Apps app with Power Automate – Online Workshop</a></li>
+    </ul>
+
+</body>
+</html>

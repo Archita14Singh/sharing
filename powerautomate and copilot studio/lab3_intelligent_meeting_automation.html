@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise AI Automation & Copilot Studio Masterclass - Lab 3</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            mermaid.initialize({ startOnLoad: true, theme: 'default' });
+
+            // Pre blocks copy button
+            document.querySelectorAll('pre.copyable-block').forEach(pre => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'copy-wrapper';
+                pre.parentNode.insertBefore(wrapper, pre);
+                wrapper.appendChild(pre);
+
+                const btn = document.createElement('button');
+                btn.className = 'copy-btn';
+                btn.innerText = 'Copy';
+                btn.onclick = () => {
+                    navigator.clipboard.writeText(pre.innerText).then(() => {
+                        btn.innerText = 'Copied!';
+                        setTimeout(() => btn.innerText = 'Copy', 2000);
+                    });
+                };
+                wrapper.appendChild(btn);
+            });
+
+            // Inline code copy
+            document.querySelectorAll('code.copyable').forEach(code => {
+                code.title = "Click to copy";
+                code.onclick = () => {
+                    navigator.clipboard.writeText(code.innerText).then(() => {
+                        const originalBg = code.style.background;
+                        code.style.background = '#DFF6DD';
+                        setTimeout(() => code.style.background = originalBg, 1000);
+                    });
+                };
+            });
+        });
+    </script>
+    <style>
+        :root {
+            --ms-blue: #0078D4;
+            --ms-dark-blue: #005A9E;
+            --ms-light-blue: #EFF6FC;
+            --text-primary: #242424;
+            --text-secondary: #5E5E5E;
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #FAFAFA;
+            --border-color: #E0E0E0;
+            --success-color: #107C10;
+            --success-bg: #DFF6DD;
+            --warning-color: #D83B01;
+            --warning-bg: #FDF3F0;
+            --note-bg: #F3F2F1;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            color: var(--text-primary);
+            line-height: 1.6;
+            background: var(--bg-primary);
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2rem 4rem;
+            counter-reset: h2;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--ms-dark-blue);
+            border-bottom: 3px solid var(--ms-blue);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            counter-reset: h3;
+            color: var(--ms-dark-blue);
+            margin-top: 3.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        h2:not(.no-number)::before {
+            counter-increment: h2;
+            content: counter(h2) ". ";
+        }
+
+        h3 {
+            counter-reset: h4;
+            color: var(--ms-blue);
+            margin-top: 2.5rem;
+        }
+        h3:not(.no-number)::before {
+            counter-increment: h3;
+            content: counter(h2) "." counter(h3) " ";
+        }
+
+        h4 {
+            margin-top: 2rem;
+            color: var(--text-primary);
+        }
+        h4:not(.no-number)::before {
+            counter-increment: h4;
+            content: counter(h2) "." counter(h3) "." counter(h4) " ";
+        }
+
+        .meta-info {
+            background-color: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 6px;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--ms-blue);
+        }
+
+        .meta-info p {
+            margin: 0.5rem 0;
+            font-weight: 500;
+        }
+
+        /* Lists */
+        ul, ol {
+            margin-bottom: 1.5rem;
+            padding-left: 2rem;
+        }
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Table of Contents */
+        .toc {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            border: 1px solid var(--border-color);
+        }
+        .toc ul { list-style: none; padding-left: 1.5rem; }
+        .toc > ul { padding-left: 0; }
+        .toc a { color: var(--ms-blue); text-decoration: none; font-weight: 500; }
+        .toc a:hover { text-decoration: underline; }
+        .toc li { margin-bottom: 0.5rem; }
+
+        /* Callout Boxes */
+        .callout {
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-left: 4px solid;
+            border-radius: 4px;
+            background-color: var(--note-bg);
+            page-break-inside: avoid;
+        }
+        .callout-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .callout p:last-child { margin-bottom: 0; }
+        .callout.tip { border-color: var(--ms-blue); background-color: var(--ms-light-blue); }
+        .callout.tip .callout-title { color: var(--ms-dark-blue); }
+        .callout.note { border-color: var(--text-secondary); }
+        .callout.important { border-color: var(--warning-color); background-color: var(--warning-bg); }
+        .callout.important .callout-title { color: #A4262C; }
+        .callout.success { border-color: var(--success-color); background-color: var(--success-bg); }
+        .callout.success .callout-title { color: var(--success-color); }
+
+        /* Business Scenario Card */
+        .business-scenario {
+            background: linear-gradient(135deg, #0078D4, #005A9E);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 8px;
+            margin: 3rem 0;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        .business-scenario h2, .business-scenario h3 { color: white; border-bottom: none; }
+        .business-scenario h2 { border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 1rem; }
+        .business-scenario p, .business-scenario li { color: #F3F2F1; }
+        
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: var(--bg-primary);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            page-break-inside: avoid;
+        }
+        th, td {
+            padding: 1rem 1.5rem;
+            border: 1px solid var(--border-color);
+            text-align: left;
+        }
+        th {
+            background-color: var(--bg-secondary);
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Copyable elements */
+        .copy-wrapper {
+            position: relative;
+            margin: 1.5rem 0;
+            page-break-inside: avoid;
+        }
+        pre.copyable-block {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+        code.copyable {
+            background: #EAEAEA;
+            padding: 0.3rem 0.5rem;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #C83B50;
+        }
+        code.copyable:hover { background: #D4D4D4; }
+
+        .copy-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: white;
+            border: 1px solid var(--border-color);
+            padding: 0.4rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--ms-blue);
+            transition: all 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .copy-btn:hover { background: var(--ms-light-blue); }
+
+        /* Accordions */
+        details {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            transition: all 0.3s;
+        }
+        details[open] {
+            background: var(--bg-primary);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        summary {
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+            color: var(--ms-dark-blue);
+            font-size: 1.1rem;
+        }
+        details > p, details > table { margin-top: 1rem; }
+
+        /* Print Styles */
+        @media print {
+            @page { size: A4; margin: 20mm; }
+            body { padding: 0; max-width: 100%; background: white; font-size: 10pt; }
+            .business-scenario {
+                background: white;
+                color: black;
+                border: 2px solid var(--ms-blue);
+                box-shadow: none;
+            }
+            .business-scenario h2, .business-scenario h3 { color: var(--ms-blue); }
+            .business-scenario p, .business-scenario li { color: black; }
+            .copy-btn { display: none; }
+            a { text-decoration: none; color: black; }
+            h2, h3, h4 { page-break-after: avoid; }
+            table, pre, .callout, img { page-break-inside: avoid; }
+            .mermaid { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1 class="no-number">Enterprise AI Automation & Copilot Studio Masterclass</h1>
+
+    <div class="meta-info">
+        <p><strong>Module:</strong> Day 1</p>
+        <p><strong>Lab:</strong> Lab 3</p>
+        <p><strong>Lab Name:</strong> Intelligent Meeting Automation</p>
+    </div>
+
+    <div class="toc">
+        <h2 class="no-number">Table of Contents</h2>
+        <ul>
+            <li><a href="#lab-overview">Lab Overview</a></li>
+            <li><a href="#business-scenario">Business Scenario</a></li>
+            <li><a href="#solution-architecture">Solution Architecture</a></li>
+            <li><a href="#exercise-1">Step 1: Create the Microsoft Form</a></li>
+            <li><a href="#exercise-2">Step 2: Create an Automated Cloud Flow</a></li>
+            <li><a href="#exercise-3">Step 3: Retrieve Form Responses</a></li>
+            <li><a href="#exercise-4">Step 4: Create a Microsoft Teams Meeting</a></li>
+            <li><a href="#exercise-5">Step 5: Create an Outlook Calendar Event</a></li>
+            <li><a href="#exercise-6">Step 6: Save the Flow</a></li>
+            <li><a href="#exercise-7">Step 7: Test the Flow</a></li>
+            <li><a href="#troubleshooting">🛠 Common Issues and Troubleshooting</a></li>
+            <li><a href="#copilot-challenge">Copilot Challenge (Optional)</a></li>
+            <li><a href="#references">Microsoft Learn Mapping</a></li>
+        </ul>
+    </div>
+
+    <h2 id="lab-overview">Lab Overview</h2>
+
+    <h3 class="no-number">Lab Details</h3>
+    <ul>
+        <li><strong>Duration:</strong> 45 - 60 minutes</li>
+        <li><strong>Difficulty:</strong> Beginner</li>
+        <li><strong>Platform:</strong> Microsoft Power Platform</li>
+        <li><strong>Primary Service:</strong> Power Automate</li>
+        <li><strong>Supporting Services:</strong> Microsoft Forms, Microsoft Teams, Office 365 Outlook</li>
+    </ul>
+
+    <h3 class="no-number">Learning Objectives</h3>
+    <p>After completing this lab, participants will be able to:</p>
+    <ul>
+        <li>Create an Automated Cloud Flow.</li>
+        <li>Use Microsoft Forms as a trigger.</li>
+        <li>Retrieve form responses using <em>Get response details</em>.</li>
+        <li>Create a Microsoft Teams meeting.</li>
+        <li>Create an Outlook calendar event.</li>
+        <li>Use Dynamic Content throughout a flow.</li>
+        <li>Test and monitor a cloud flow.</li>
+    </ul>
+
+    <h3 class="no-number">Prerequisites</h3>
+    <p>Before beginning the lab, ensure you have access to:</p>
+    <ul>
+        <li>Microsoft 365 Developer Tenant</li>
+        <li>Power Automate</li>
+        <li>Microsoft Forms</li>
+        <li>Microsoft Teams</li>
+        <li>Office 365 Outlook</li>
+    </ul>
+
+    <div class="business-scenario" id="business-scenario">
+        <h2 class="no-number">Business Scenario</h2>
+        <p>Contoso's HR department schedules dozens of candidate interviews every week.</p>
+        <p>Today, HR manually:</p>
+        <ul>
+            <li>Receives interview details</li>
+            <li>Creates a Teams meeting</li>
+            <li>Creates an Outlook calendar event</li>
+            <li>Sends the interview invitation</li>
+            <li>Notifies the interviewer</li>
+        </ul>
+        <p>The process is repetitive and time-consuming. The HR team wants an automated solution where, after submitting a simple Microsoft Form, the interview meeting is scheduled automatically and the required notifications are generated.</p>
+        <p>This reduces manual work, minimizes scheduling errors, and provides a consistent onboarding experience.</p>
+    </div>
+
+    <h2 id="solution-architecture">Lab Architecture</h2>
+    <p><em>High-level flow representing the new Intelligent Meeting Automation process.</em></p>
+    <div class="mermaid">
+    graph TD
+        A[HR fills Interview Request Form] --> B[Microsoft Forms]
+        B --> C[Power Automate: When a new response is submitted]
+        C --> D[Get Response Details]
+        D --> E[Create a Teams Meeting]
+        E --> F[Create Outlook Calendar Event]
+        F --> G[Save & Test Flow]
+    </div>
+
+    <h2 id="exercise-1">Step 1: Create the Microsoft Form</h2>
+    <ol>
+        <li>Open <a href="https://forms.office.com" target="_blank">https://forms.office.com</a></li>
+        <li>Select <strong>New Form</strong>.</li>
+        <li>Set the Form Name to <code class="copyable">Interview Request Form</code>.</li>
+        <li>Add the following questions to the form:</li>
+    </ol>
+    
+    <table>
+        <thead>
+            <tr><th>Question</th><th>Type</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><code class="copyable">Candidate Name</code></td><td>Text</td></tr>
+            <tr><td><code class="copyable">Candidate Email</code></td><td>Text</td></tr>
+            <tr><td><code class="copyable">Interview Date</code></td><td>Date</td></tr>
+            <tr><td><code class="copyable">Interview Time</code></td><td>Time</td></tr>
+            <tr><td><code class="copyable">Interviewer Name</code></td><td>Text</td></tr>
+        </tbody>
+    </table>
+
+    <ol start="5">
+        <li>Save the form.</li>
+    </ol>
+
+    <h2 id="exercise-2">Step 2: Create an Automated Cloud Flow</h2>
+    <ol>
+        <li>Open <a href="https://make.powerautomate.com" target="_blank">https://make.powerautomate.com</a></li>
+        <li>Select <strong>Create</strong> &rarr; <strong>Automated cloud flow</strong></li>
+        <li>Configure the flow details:</li>
+    </ol>
+
+    <table>
+        <thead>
+            <tr><th>Field</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Flow Name</td><td><code class="copyable">Interview Meeting Automation</code></td></tr>
+            <tr><td>Trigger</td><td><code class="copyable">When a new response is submitted</code></td></tr>
+            <tr><td>Connector</td><td><code class="copyable">Microsoft Forms</code></td></tr>
+            <tr><td>Choose the form</td><td><code class="copyable">Interview Request Form</code></td></tr>
+        </tbody>
+    </table>
+
+    <h2 id="exercise-3">Step 3: Retrieve Form Responses</h2>
+    <ol>
+        <li>Add a new action and search for <code class="copyable">Get response details</code>.</li>
+        <li>Select the action under the <strong>Microsoft Forms</strong> connector.</li>
+        <li>Configure the action:</li>
+    </ol>
+
+    <table>
+        <thead>
+            <tr><th>Field</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Form Id</td><td><code class="copyable">Interview Request Form</code></td></tr>
+            <tr><td>Response Id</td><td><code class="copyable">Response Id</code> (Dynamic Content)</td></tr>
+        </tbody>
+    </table>
+
+    <div class="callout tip">
+        <div class="callout-title">💡 Tip: Why is this step required?</div>
+        <p>The trigger only tells Power Automate that a new response was submitted. <em>Get response details</em> retrieves the answers entered in the form, making fields such as <strong>Candidate Name</strong> and <strong>Candidate Email</strong> available as Dynamic Content.</p>
+    </div>
+
+    <h2 id="exercise-4">Step 4: Create a Microsoft Teams Meeting</h2>
+    <ol>
+        <li>Add a new action and search for <code class="copyable">Create a Teams meeting</code>.</li>
+        <li>Select the action under the <strong>Microsoft Teams</strong> connector.</li>
+        <li>Configure the meeting using Dynamic Content:</li>
+    </ol>
+
+    <table>
+        <thead>
+            <tr><th>Field</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Subject</td><td><code class="copyable">Interview – Candidate Name</code> (Dynamic Content)</td></tr>
+            <tr><td>Body/Event Message</td><td><code class="copyable">Personalized interview instructions</code></td></tr>
+            <tr><td>Time Zone</td><td><code class="copyable">India Standard Time</code></td></tr>
+            <tr><td>Start Time</td><td><code class="copyable">Interview Date + Interview Time</code> (Dynamic Content)</td></tr>
+            <tr><td>End Time</td><td><code class="copyable">One hour after the start time</code></td></tr>
+            <tr><td>Participants</td><td><code class="copyable">Candidate Email</code> (and interviewer, if desired)</td></tr>
+        </tbody>
+    </table>
+
+    <p>For the Body/Event Message, you can use text such as the following:</p>
+
+<pre class="copyable-block">Hello @{Candidate Name},
+
+Your interview has been scheduled.
+
+Please join the meeting at the scheduled time.
+
+Regards,
+HR Team</pre>
+
+    <div class="callout important">
+        <div class="callout-title">⚠️ Important</div>
+        <p>Do not attempt to insert the Teams meeting URL into this message. The join link is generated only <em>after</em> the meeting is created, so it is not available as Dynamic Content inside the same action.</p>
+    </div>
+
+    <h2 id="exercise-5">Step 5: Create an Outlook Calendar Event</h2>
+    <ol>
+        <li>Add a new action and search for <code class="copyable">Create event (V4)</code>.</li>
+        <li>Select the action under the <strong>Office 365 Outlook</strong> connector.</li>
+        <li>Configure the action:</li>
+    </ol>
+
+    <table>
+        <thead>
+            <tr><th>Field</th><th>Value</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Calendar</td><td><code class="copyable">Default Calendar</code></td></tr>
+            <tr><td>Subject</td><td><code class="copyable">Interview – Candidate Name</code> (Dynamic Content)</td></tr>
+            <tr><td>Start Time</td><td><code class="copyable">Interview Date + Interview Time</code> (Dynamic Content)</td></tr>
+            <tr><td>End Time</td><td><code class="copyable">One hour later</code></td></tr>
+            <tr><td>Required Attendees</td><td><code class="copyable">Candidate Email</code> (Dynamic Content)</td></tr>
+            <tr><td>Time Zone</td><td><code class="copyable">India Standard Time</code></td></tr>
+        </tbody>
+    </table>
+
+    <div class="callout note">
+        <div class="callout-title">📝 Note</div>
+        <p>During our implementation, the <em>Create event (V4)</em> connector in your tenant did not expose an "Online Meeting" or "Is Online Meeting" option. Therefore, we used the dedicated <strong>Create a Teams meeting</strong> action first and then created the Outlook event separately.</p>
+    </div>
+
+    <h2 id="exercise-6">Step 6: Save the Flow</h2>
+    <ol>
+        <li>Select <strong>Save</strong> at the top right of the designer.</li>
+        <li>Resolve any connector or authentication prompts before proceeding.</li>
+    </ol>
+
+    <h2 id="exercise-7">Step 7: Test the Flow</h2>
+    <ol>
+        <li>Select <strong>Test</strong>.</li>
+        <li>Choose <strong>Manually</strong>.</li>
+        <li>Submit a new response using the Microsoft Form.</li>
+        <li>Observe the flow execution.</li>
+    </ol>
+
+    <div class="callout success">
+        <div class="callout-title">✅ Expected Output</div>
+        <p>Verify that:</p>
+        <ol>
+            <li>The flow completes successfully.</li>
+            <li>A Teams meeting is created.</li>
+            <li>An Outlook calendar event is created.</li>
+            <li>The meeting details are visible in Microsoft Teams and Outlook.</li>
+            <li>The interview scheduling process is successfully automated.</li>
+        </ol>
+    </div>
+
+    <h2 id="troubleshooting">🛠 Common Issues and Troubleshooting</h2>
+    
+    <details>
+        <summary>Candidate details are not available</summary>
+        <p>Ensure <em>Get response details</em> is added immediately after the trigger and configured with the same Form ID.</p>
+    </details>
+    
+    <details>
+        <summary>Teams meeting link isn't available while configuring the meeting</summary>
+        <p>This is expected. The meeting link is an output generated <em>after</em> the meeting is created, not an input to the same action.</p>
+    </details>
+    
+    <details>
+        <summary>"Create event (V4)" doesn't show an Online Meeting option</summary>
+        <p>Use the <strong>Create a Teams meeting</strong> action first, then create the Outlook event separately. This matches the behavior we observed in your tenant.</p>
+    </details>
+    
+    <details>
+        <summary>Dynamic Content doesn't appear</summary>
+        <p>Save the flow, verify the Form ID, and reopen the Dynamic Content pane.</p>
+    </details>
+
+    <h2 id="copilot-challenge">Copilot Challenge (Optional)</h2>
+    <p>Open Power Automate Copilot and enter the following prompt:</p>
+    
+<pre class="copyable-block">Create a flow that starts when a Microsoft Form is submitted, creates a Microsoft Teams meeting for the candidate, and adds an Outlook calendar event.</pre>
+
+    <p>Compare the AI-generated flow with the one built manually and discuss the differences.</p>
+
+    <h2 id="references">Microsoft Learn Mapping</h2>
+    <p><strong>Primary Learning Module:</strong> Build a Microsoft Power Automate Flow</p>
+    <ul>
+        <li><a href="https://learn.microsoft.com/training/modules/build-microsoft-power-automate-flow/" target="_blank">Build a Microsoft Power Automate Flow</a></li>
+    </ul>
+    <p>Relevant units include:</p>
+    <ul>
+        <li>Create a cloud flow</li>
+        <li>Create and modify cloud flows using Copilot</li>
+        <li>Test a cloud flow</li>
+        <li>Monitor a cloud flow</li>
+    </ul>
+
+</body>
+</html>

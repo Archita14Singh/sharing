@@ -1,0 +1,21 @@
+Invoice_Number,Invoice_Date,Due_Date,Vendor_ID,Vendor_Name,Tax_ID,Purchase_Order_Ref,Description,Gross_Amount,Tax_Amount,Net_Amount,Approval_Status,Payment_Terms
+INV-2024-1001,2024-10-01,2024-10-31,VND-4011,Apex Office Supplies,TX-8829104,PO-99210,Quarterly bulk stationery & printer cartridges,"4,250.00",340.00,"3,910.00",Approved,Net 30
+INV-2024-1002,2024-10-02,2024-11-01,VND-2094,Datacore Systems Inc,TX-1049283,PO-99214,Cloud server hosting monthly retainer,"18,500.00",0.00,"18,500.00",Approved,Net 30
+INV-2024-1003,2024-10-03,2024-11-02,VND-8831,Summit Logistics LLC,TX-7749201,PO-99220,Inter-warehouse transit & pallet freight,"7,820.00",625.60,"7,194.40",Approved,Net 30
+INV-2024-1004,2024-10-04,2024-11-03,VND-3392,Crestview Facilities Mgmt,TX-9938210,PO-99228,HVAC quarterly maintenance & filter change,"12,400.00",992.00,"11,408.00",Approved,Net 30
+INV-2024-1005,2024-10-05,2024-10-20,VND-9912,Omega Strategic Advisors,,,Executive leadership coaching retainer,"28,500.00",0.00,"28,500.00",Pending,Net 15
+INV-2024-1006,2024-10-06,2024-11-05,VND-1044,Pinnacle Legal Partners,TX-4491029,PO-99245,Contract dispute resolution advisory,"16,750.00",0.00,"16,750.00",Approved,Net 30
+INV-2024-1007,2024-10-08,2024-11-07,VND-5521,Harbor IT Hardware,TX-6629104,PO-99252,15x Dell Latitude Laptops replacement,"24,900.00","1,992.00","22,908.00",Approved,Net 30
+INV-2024-1042,2024-10-10,2024-11-09,VND-7714,Skyline Telecom Network,TX-3391028,PO-99260,VoIP SIP trunking & global conference bridges,"9,850.00",788.00,"9,062.00",Approved,Net 30
+INV-2024-1009,2024-10-11,2024-11-10,VND-6612,Beacon Security Guards,TX-5519203,PO-99267,On-site security staffing Plant 1 & 2,"14,300.00","1,144.00","13,156.00",Approved,Net 30
+INV-2024-1010,2024-10-12,2024-11-11,VND-2094,Datacore Systems Inc,TX-1049283,PO-99275,Database disaster recovery test backup,"6,200.00",0.00,"6,200.00",Approved,Net 30
+INV-2024-1042,2024-10-16,2024-11-15,VND-7714,Skyline Telecom Network,TX-3391028,PO-99288,VoIP SIP trunking & global conference bridges,"9,850.00",788.00,"9,062.00",Pending,Net 30
+INV-2024-1012,2024-10-17,2024-11-16,VND-4011,Apex Office Supplies,TX-8829104,PO-99292,Breakroom supplies & coffee service,"1,850.00",148.00,"1,702.00",Approved,Net 30
+INV-2024-1013,2024-10-18,,VND-8190,Vanguard Industrial Gases,TX-9920145,PO-99301,Liquid nitrogen refill bulk cylinder,"8,920.00",,"8,920.00",Pending,Net 30
+INV-2024-1014,2024-10-19,2024-11-18,VND-3392,Crestview Facilities Mgmt,TX-9938210,PO-99310,Pest control & sanitation service,"3,100.00",248.00,"2,852.00",Approved,Net 30
+INV-2024-1015,2024-10-21,2024-11-20,VND-9102,Silverline Management Consulting,TX-1182930,PO-99325,Strategic restructuring advisory Phase 1,"99,500.00",0.00,"99,500.00",Pending,Net 30
+INV-2024-1016,2024-10-22,2024-11-21,VND-8831,Summit Logistics LLC,TX-7749201,PO-99332,Expedited domestic air cargo freight,"5,440.00",435.20,"5,004.80",Approved,Net 30
+INV-2024-1017,2024-10-24,2024-11-08,VND-9944,Kestrel Global Advisory,TX-3382910,,Special market research briefing,"50,000.00",0.00,"50,000.00",Pending,Net 15
+INV-2024-1018,2024-10-25,2024-11-24,VND-1044,Pinnacle Legal Partners,TX-4491029,PO-99348,Trademark filings international Madrid system,"11,200.00",0.00,"11,200.00",Approved,Net 30
+INV-2024-1019,2024-10-26,2024-11-25,VND-5521,Harbor IT Hardware,TX-6629104,PO-99360,Enterprise SAN Storage Array rack replacement,"1,250,000.00","100,000.00","1,150,000.00",Pending,Net 30
+INV-2024-1020,2024-10-28,2024-11-27,VND-6612,Beacon Security Guards,TX-5519203,PO-99371,CCTV camera replacement & access card badges,"7,600.00",608.00,"6,992.00",Approved,Net 30

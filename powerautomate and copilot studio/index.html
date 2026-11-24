@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Power Automate & Microsoft Copilot Studio Labs</title>
+  <meta name="description" content="Comprehensive hands-on laboratory exercises for Microsoft Power Automate, Copilot Studio, AI Builder, and Enterprise Workflows for Finance, HR, and Operations.">
+  <style>
+    :root {
+      --navy-dark: #0f172a;
+      --navy-primary: #1e3a8a;
+      --blue-accent: #0284c7;
+      --blue-light: #e0f2fe;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --white: #ffffff;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-hover: 0 10px 15px -3px rgb(0 0 0 / 0.15), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--slate-100);
+      color: var(--slate-800);
+      line-height: 1.5;
+      padding-bottom: 3rem;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-primary) 100%);
+      color: var(--white);
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .header-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand-icon {
+      background: var(--blue-accent);
+      color: var(--white);
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .brand-text h1 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text p {
+      font-size: 0.85rem;
+      color: var(--blue-light);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: var(--white);
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-1px);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1300px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Hero */
+    .hero-banner {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-banner h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-banner p {
+      color: var(--slate-600);
+      font-size: 0.95rem;
+      max-width: 900px;
+      line-height: 1.6;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--slate-200);
+      flex-wrap: wrap;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--slate-700);
+    }
+
+    /* Grid */
+    .labs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 1.25rem;
+    }
+
+    /* Lab Card */
+    .lab-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      transition: all 0.25s ease;
+    }
+
+    .lab-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--blue-accent);
+    }
+
+    .lab-badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .lab-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-copilot { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .badge-flow { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+    .badge-builder { background: #faf5ff; color: #7e22ce; border: 1px solid #e9d5ff; }
+    .badge-prompt { background: #fff7ed; color: #c2410c; border: 1px solid #ffedd5; }
+
+    .lab-number {
+      font-size: 0.75rem;
+      color: var(--slate-600);
+      font-weight: 700;
+    }
+
+    .lab-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 0.5rem;
+      line-height: 1.35;
+    }
+
+    .lab-desc {
+      font-size: 0.85rem;
+      color: var(--slate-600);
+      line-height: 1.5;
+      margin-bottom: 1.25rem;
+      flex-grow: 1;
+    }
+
+    .lab-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      padding-top: 1rem;
+      border-top: 1px solid var(--slate-100);
+    }
+
+    .btn-launch {
+      background: var(--navy-primary);
+      color: var(--white);
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background 0.2s;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .btn-launch:hover {
+      background: #172554;
+    }
+
+    .btn-pdf {
+      background: #f1f5f9;
+      border: 1px solid var(--slate-300);
+      color: var(--slate-700);
+      padding: 0.5rem 0.85rem;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.2s;
+    }
+
+    .btn-pdf:hover {
+      background: #e2e8f0;
+      color: var(--slate-900);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Application Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">⚙️</div>
+        <div class="brand-text">
+          <h1>Power Automate & Copilot Studio Labs</h1>
+          <p>Enterprise AI Workflow Automation, Copilot Agents & AI Builder Models</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="../index.html" class="nav-btn"><span>←</span> Master Portal</a>
+        <a href="../m365-copilot-labs/index.html" class="nav-btn"><span>💼</span> M365 Copilot Labs</a>
+        <a href="../prompt-engineering-workshop/index.html" class="nav-btn"><span>⚡</span> Prompt Workshop</a>
+        <a href="../model-training-lab/index.html" class="nav-btn"><span>🤖</span> Model Training Lab</a>
+        <a href="../real life scenario/index.html" class="nav-btn"><span>🏢</span> Real-Life Scenarios</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="container">
+    
+    <!-- Hero Guidance Banner -->
+    <div class="hero-banner">
+      <h2>Enterprise AI Automation & Intelligent Agent Laboratory Series</h2>
+      <p>
+        A 14-part curriculum covering robotic process automation, cloud flows, intelligent document processing with AI Builder, and custom generative AI conversational agents inside Microsoft Copilot Studio.
+      </p>
+      <div class="hero-meta">
+        <div class="meta-item"><span>📚</span> 14 Comprehensive Labs</div>
+        <div class="meta-item"><span>🤖</span> Microsoft Copilot Studio</div>
+        <div class="meta-item"><span>⚡</span> Power Automate Cloud Flows</div>
+        <div class="meta-item"><span>🧠</span> AI Builder Form & Email Models</div>
+      </div>
+    </div>
+
+    <!-- Labs Grid -->
+    <div class="labs-grid">
+
+      <!-- Lab 1 -->
+      <div class="lab-card">
+        <div>
+          <div class="lab-badge-row">
+            <span class="lab-badge badge-flow">Power Automate</span>
+            <span class="lab-number">Lab 01</span>
+          </div>
+          <div class="lab-title">Procurement Automation</div>
+          <div class="lab-desc">
+            Automate end-to-end purchase requisition reviews, vendor onboarding validation, and automated managerial approval routing using Power Automate.
+          </div>
+        </div>
+        <div class="lab-actions">
+          <a href="lab1_procurement_automation.html" class="btn-launch"><span>🚀</span> Open Lab 1</a>
+        </div>
+      </div>
+
+      <!-- Lab 2 -->
+      <div class="lab-card">
+        <div>
+          <div class="lab-badge-row">
+            <span class="lab-badge badge-flow">Intelligent RPA</span>
+            <span class="lab-number">Lab 02</span>
+          </div>
+          <div class="lab-title">Intelligent Procurement</div>
+          <div class="lab-desc">
+            Deploy conditional decision branching, PO matching logic, and multi-tier approval policies for automated commercial procurement workflows.
+          </div>
+        </div>
+        <div class="lab-actions">
+          <a href="lab2_intelligent_procurement.html" class="btn-launch"><span>🚀</span> Open Lab 2</a>
+        </div>
+      </div>
+
+      <!-- Lab 3 -->
+      <div class="lab-card">
+        <div>
+          <div class="lab-badge-row">
+            <span class="lab-badge badge-flow">Productivity AI</span>
+            <span class="lab-number">Lab 03</span>
+          </div>
+          <div class="lab-title">Intelligent Meeting Automation</div>
+          <div class="lab-desc">
+            Automate post-meeting summaries, action-item extractions, and stakeholder notification triggers across Microsoft Teams and Outlook.
+          </div>
+        </div>
+        <div class="lab-actions">
+          <a href="lab3_intelligent_meeting_automation.html" class="btn-launch"><span>🚀</span> Open Lab 3</a>
+        </div>
+      </div>
+
+      <!-- Lab 4 -->
+      <div class="lab-card">
+        <div>
+          <div class="lab-badge-row">
+            <span class="lab-badge badge-flow">HR Automation</span>
+            <span class="lab-number">Lab 04</span>
+          </div>
+          <div class="lab-title">Employee Onboarding</div>
+          <div class="lab-desc">
+            Create automated new-hire provisioning workflows connecting HR forms, IT equipment tickets, and automated welcome briefing packages.
+          </div>
+        </div>
+        <div class="lab-actions">
+          <a href="lab4_employee_onboarding.html" class="btn-launch"><span>🚀</span> Open Lab 4</a>
+        </div>
+      </div>
+
+      <!-- Lab 5 -->
+      <div class="lab-card">
+        <div>
+          <div class="lab-badge-row">
+            <span class="lab-badge badge-copilot">Copilot Studio</span>
+            <span class="lab-number">Lab 05</span>
+          </div>
+          <div class="lab-title">Enterprise Customer Support AI Agent</div>
+          <div class="lab-desc">
+            Build, test, and publish a conversational customer service Copilot agent with generative answers grounded in enterprise knowledge sources.
+          </div>
+        </div>
+        <div class="lab-actions">
+          <a href="lab5_enterprise_customer_support_ai_agent.html" class="btn-launch"><span>🚀</span> Open Lab 5</a>
+          <a href="lab5_enterprise_customer_support_ai_agent.pdf" class="btn-pdf" download><span>📄</span> PDF</a>
+        </div>
+      </div>
+
+      <!-- Lab 6 -->
+      <div class="lab-card">
+        <div>
+          <div class="lab-badge-row">
+            <span class="lab-badge badge-copilot">Copilot Studio</span>
+            <span class="lab-number">Lab 06</span>
+          </div>
+          <div class="lab-title">Enterprise HR Service Request Agent</div>
+          <div class="lab-desc">
+            Design an intelligent HR Virtual Assistant handling PTO requests, benefit inquiries, and payroll ticket creation with fallback governance.
+          </div>
+        </div>
+        <div class="lab-actions">
+          <a href="lab6_enterprise_hr_service_request_agent.html" class="btn-launch"><span>🚀</span> Open Lab 6</a>
+          <a href="lab6_enterprise_hr_service_request_agent.pdf" class="btn-pdf" download><span>📄</span> PDF</a>
+        </div>
+      </div>
+
+      <!-- Lab 7 -->
+      <div class="lab-card">
+        <div>
+          <div class="lab-badge-row">
+            <span class="lab-badge badge-flow">Power Automate</span>
+            <span class="lab-number">Lab 07</span>
+          </div>
+          <div class="lab-title">Create HR Ticket Flow</div>
+          <div class="lab-desc">
+            Build automated Power Automate cloud flows that capture agent escalation requests, generate support tickets, and post Teams updates.
+          </div>
+        </div>
+        <div class="lab-actions">
+          <a href="lab7_create_hr_ticket_flow.html" class="btn-launch"><span>🚀</span> Open Lab 7</a>
+        </div>
+      </div>
+
+      <!-- Lab 8 -->
+      <div class="lab-card">
+        <div>
+          <div class="lab-badge-row">
+            <span class="lab-badge badge-builder">AI Builder</span>
+            <span class="lab-number">Lab 08</span>
+          </div>
+          <div class="lab-title">AI-Powered Resume Screening Automation</div>
+          <div class="lab-desc">
+            Configure AI Builder extractors and scoring workflows to parse incoming candidate resumes, extract skill profiles, and rank applicants.
+          </div>
+        </div>
+        <div class="lab-actions">
+          <a href="lab8_resume_screening_automation.html" class="btn-launch"><span>🚀</span> Open Lab 8</a>
+          <a href="lab8_resume_screening_automation.pdf" class="btn-pdf" download><span>📄</span> PDF</a>
+        </div>
+      </div>
+
+      <!-- Lab 9 -->
+      <div class="lab-card">
+        <div>
+          <div class="lab-badge-row">
+            <span class="lab-badge badge-builder">AI Builder</span>
+            <span class="lab-number">Lab 09</span>
+          </div>
+          <div class="lab-title">AI Builder Invoice Processing Model</div>
+          <div class="lab-desc">
+            Train a custom AI Builder document processing model to extract supplier names, invoice totals, tax lines, and line items from scanned PDFs.
+          </div>
+        </div>
+        <div class="lab-actions">
+          <a href="lab9_invoice_processing_model.html" class="btn-launch"><span>🚀</span> Open Lab 9</a>
+          <a href="lab9_invoice_processing_model.pdf" class="btn-pdf" download><span>📄</span> PDF</a>
+        </div>
+      </div>
+
+      <!-- Lab 10 -->
+      <div class="lab-card">
+        <div>
+          <div class="lab-badge-row">
+            <span class="lab-badge badge-builder">AI Builder</span>
+            <span class="lab-number">Lab 10</span>
+          </div>
+          <div class="lab-title">AI Email Classification Model</div>
+          <div class="lab-desc">
+            Train text classification AI models in AI Builder to tag customer emails, detect sentiment, and route urgent complaints automatically.
+          </div>
+        </div>
+        <div class="lab-actions">
+          <a href="lab10_email_classification_model.html" class="btn-launch"><span>🚀</span> Open Lab 10</a>
+          <a href="lab10_email_classification_model.pdf" class="btn-pdf" download><span>📄</span> PDF</a>
+        </div>
+      </div>
+
+      <!-- Lab 11 -->
+      <div class="lab-card">
+        <div>
+          <div class="lab-badge-row">
+            <span class="lab-badge badge-flow">Automation</span>
+            <span class="lab-number">Lab 11</span>
+          </div>
+          <div class="lab-title">Comprehensive AI Automation Workflows</div>
+          <div class="lab-desc">
+            End-to-end integration combining AI Builder models, cloud flows, and approval pipelines into multi-system enterprise automation.
+          </div>
+        </div>
+        <div class="lab-actions">
+          <a href="lab11.html" class="btn-launch"><span>🚀</span> Open Lab 11</a>
+        </div>
+      </div>
+
+      <!-- Lab 12 -->
+      <div class="lab-card">
+        <div>
+          <div class="lab-badge-row">
+            <span class="lab-badge badge-copilot">Copilot Studio</span>
+            <span class="lab-number">Lab 12</span>
+          </div>
+          <div class="lab-title">Customer Service Assistant (Copilot Studio)</div>
+          <div class="lab-desc">
+            Advanced conversational topics, variables, system fallback triggers, and knowledge base integration in Microsoft Copilot Studio.
+          </div>
+        </div>
+        <div class="lab-actions">
+          <a href="lab12_customer_service_assistant.html" class="btn-launch"><span>🚀</span> Open Lab 12</a>
+        </div>
+      </div>
+
+      <!-- Lab 13 -->
+      <div class="lab-card">
+        <div>
+          <div class="lab-badge-row">
+            <span class="lab-badge badge-prompt">Prompting</span>
+            <span class="lab-number">Lab 13</span>
+          </div>
+          <div class="lab-title">AI Prompting in Finance Workbook</div>
+          <div class="lab-desc">
+            Hands-on client practical exercises applying advanced financial prompting for variance commentary, budget modeling, and forecast analysis.
+          </div>
+        </div>
+        <div class="lab-actions">
+          <a href="lab13_finance_prompting_exercises.html" class="btn-launch"><span>🚀</span> Open Lab 13</a>
+        </div>
+      </div>
+
+      <!-- Lab 14 -->
+      <div class="lab-card">
+        <div>
+          <div class="lab-badge-row">
+            <span class="lab-badge badge-flow">Power Automate</span>
+            <span class="lab-number">Lab 14</span>
+          </div>
+          <div class="lab-title">Microsoft Workflows Automation Guide</div>
+          <div class="lab-desc">
+            Practical guide to desktop & cloud flows, scheduled triggers, Excel online data connectors, and automated email alert pipelines.
+          </div>
+        </div>
+        <div class="lab-actions">
+          <a href="lab14_microsoft_workflows_automation.html" class="btn-launch"><span>🚀</span> Open Lab 14</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>
