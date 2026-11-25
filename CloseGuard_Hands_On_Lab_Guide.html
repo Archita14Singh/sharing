@@ -1,0 +1,2076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloseGuard – AI-Powered Finance &amp; Internal Audit Assistant | Hands-On Lab Guide</title>
+  <meta name="description" content="Complete, beginner-friendly hands-on lab manual for building CloseGuard – AI-Powered Finance & Internal Audit Assistant in Microsoft Copilot Studio and Power Automate, with downloadable Word template, Knowledge Base, and sample Excel workbook.">
+  <style>
+    :root {
+      --primary: #0078d4;
+      --primary-hover: #106ebe;
+      --primary-light: #eff6fc;
+      --primary-dark: #004578;
+      --navy: #0f172a;
+      --slate-dark: #1e293b;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --border-color: #e2e8f0;
+      --border-subtle: #cbd5e1;
+      --text-main: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --code-bg: #1e293b;
+      --code-text: #f8fafc;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #6ee7b7;
+      --emerald-fg: #065f46;
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+      --amber-fg: #92400e;
+      --rose-bg: #fef2f2;
+      --rose-border: #fca5a5;
+      --rose-fg: #991b1b;
+      --indigo-bg: #eef2ff;
+      --indigo-border: #a5b4fc;
+      --indigo-fg: #3730a3;
+      --font-sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
+      --font-mono: 'Cascadia Code', Consolas, Monaco, 'Courier New', monospace;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #scroll-progress {
+      position: fixed; top: 0; left: 0; height: 4px; width: 0%;
+      background: linear-gradient(90deg, #0078d4, #00bcf2);
+      z-index: 1000; transition: width 0.1s ease;
+    }
+
+    /* Top Navbar */
+    .top-navbar {
+      position: sticky; top: 0; height: 60px; z-index: 900;
+      background-color: var(--navy); color: #ffffff;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .brand-wrapper { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 34px; height: 34px; border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, #0078d4, #00bcf2);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; color: #fff; font-size: 15px;
+    }
+    .brand-title { font-size: 15px; font-weight: 700; color: #f8fafc; }
+    .brand-badge {
+      font-size: 11px; padding: 2px 8px; border-radius: 12px;
+      background: rgba(56, 189, 248, 0.18); color: #7dd3fc;
+      font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-nav {
+      background: rgba(255,255,255,0.1); color: #fff;
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 6px 13px; border-radius: var(--radius-sm);
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.15s;
+    }
+    .btn-nav:hover { background: rgba(255,255,255,0.2); }
+    .btn-nav-primary { background: var(--primary); border-color: var(--primary); }
+    .btn-nav-primary:hover { background: var(--primary-hover); }
+
+    /* Layout */
+    .app-container { display: flex; min-height: calc(100vh - 60px); }
+    .sidebar {
+      width: 310px; min-width: 310px;
+      background: #ffffff; border-right: 1px solid var(--border-color);
+      position: sticky; top: 60px; height: calc(100vh - 60px);
+      overflow-y: auto; padding: 18px 14px;
+      display: flex; flex-direction: column; gap: 14px; z-index: 800;
+    }
+    .sidebar-search input {
+      width: 100%; padding: 8px 12px; border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm); font-size: 13px; font-family: inherit;
+    }
+    .sidebar-search input:focus {
+      outline: none; border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(0,120,212,0.18);
+    }
+    .sidebar-progress-card {
+      background: var(--primary-light); border: 1px solid #c7e0f4;
+      border-radius: var(--radius-md); padding: 12px;
+    }
+    .progress-header {
+      display: flex; justify-content: space-between;
+      font-size: 12px; font-weight: 700; color: var(--primary-dark); margin-bottom: 6px;
+    }
+    .progress-bar-bg {
+      height: 8px; background: #deecf9; border-radius: 4px; overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%; background: var(--primary); width: 0%; transition: width 0.25s ease;
+    }
+    .nav-group-title {
+      font-size: 11px; font-weight: 800; text-transform: uppercase;
+      color: var(--text-muted); letter-spacing: 0.6px; padding: 10px 8px 4px;
+    }
+    .nav-link {
+      display: flex; align-items: flex-start; gap: 8px;
+      padding: 6px 10px; border-radius: var(--radius-sm);
+      color: var(--text-body); text-decoration: none;
+      font-size: 13px; font-weight: 500; border-left: 3px solid transparent;
+      transition: all 0.15s;
+    }
+    .nav-link:hover { background: #f1f5f9; color: var(--primary-dark); }
+    .nav-link.active {
+      background: var(--primary-light); color: var(--primary);
+      border-left-color: var(--primary); font-weight: 600;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1; max-width: 1040px; margin: 0 auto;
+      padding: 36px 34px 80px; overflow-x: hidden;
+    }
+
+    /* Hero */
+    .hero-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #004578 100%);
+      color: #fff; border-radius: var(--radius-lg); padding: 40px 38px;
+      margin-bottom: 32px; box-shadow: var(--shadow-lg);
+    }
+    .hero-kicker {
+      display: inline-block; font-size: 12px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.8px;
+      background: rgba(56, 189, 248, 0.2); color: #bae6fd;
+      padding: 4px 12px; border-radius: 20px; margin-bottom: 14px;
+    }
+    .hero-banner h1 { font-size: 30px; font-weight: 800; line-height: 1.25; margin-bottom: 12px; }
+    .hero-banner p { font-size: 15.5px; color: #e2e8f0; max-width: 820px; margin-bottom: 20px; }
+    .hero-meta-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px; margin-top: 16px;
+    }
+    .hero-meta-item {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: var(--radius-sm); padding: 10px 14px;
+    }
+    .hero-meta-label { font-size: 11px; text-transform: uppercase; color: #93c5fd; font-weight: 700; }
+    .hero-meta-val { font-size: 13.5px; font-weight: 600; color: #fff; margin-top: 2px; }
+
+    /* Section & Cards */
+    .section-block { margin-bottom: 46px; scroll-margin-top: 80px; }
+    .section-header {
+      display: flex; align-items: center; gap: 12px;
+      border-bottom: 2px solid var(--border-color); padding-bottom: 10px; margin-bottom: 20px;
+    }
+    .section-num {
+      background: var(--primary); color: #fff; font-weight: 800;
+      font-size: 13px; padding: 4px 11px; border-radius: 20px;
+    }
+    .section-header h2 { font-size: 23px; font-weight: 800; color: var(--text-main); }
+    h3 { font-size: 18px; font-weight: 700; color: var(--text-main); margin: 24px 0 10px; }
+    h4 { font-size: 15.5px; font-weight: 700; color: var(--primary-dark); margin: 16px 0 8px; }
+    p { margin-bottom: 12px; }
+    ul, ol { margin: 8px 0 14px 22px; }
+    li { margin-bottom: 6px; }
+
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: var(--radius-md); padding: 22px 24px;
+      box-shadow: var(--shadow-sm); margin-bottom: 20px;
+    }
+
+    /* Side-by-Side Scenario Explain Box */
+    .scenario-box {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+      background: #f8fafc; border: 1px solid #cbd5e1;
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius-md); padding: 16px 20px; margin: 16px 0 22px;
+    }
+    .scenario-col-title {
+      font-size: 12px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.5px; color: var(--primary-dark); margin-bottom: 6px;
+    }
+    .scenario-col p { font-size: 14px; margin-bottom: 0; }
+
+    /* Download Assets Grid */
+    .download-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+      gap: 16px; margin: 16px 0 24px;
+    }
+    .download-card {
+      background: #ffffff; border: 1px solid var(--border-color);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius-md); padding: 18px;
+      box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+      justify-content: space-between; gap: 14px;
+    }
+    .download-card h4 { margin: 0 0 6px; font-size: 15px; color: var(--text-main); }
+    .download-card p { font-size: 13.5px; color: var(--text-muted); margin: 0; }
+    .download-meta {
+      font-size: 12px; font-weight: 600; color: var(--primary-dark);
+      background: var(--primary-light); display: inline-block;
+      padding: 3px 8px; border-radius: 4px; margin-bottom: 8px;
+    }
+    .btn-download {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--primary); color: #fff; text-decoration: none;
+      padding: 9px 14px; border-radius: var(--radius-sm);
+      font-size: 13.5px; font-weight: 700; transition: background 0.15s;
+    }
+    .btn-download:hover { background: var(--primary-hover); }
+    .btn-download-secondary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: #f1f5f9; color: var(--text-main); text-decoration: none;
+      padding: 7px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);
+      font-size: 12.5px; font-weight: 600; margin-top: 6px;
+    }
+    .btn-download-secondary:hover { background: #e2e8f0; }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius-md); padding: 14px 18px;
+      margin: 14px 0 18px; border: 1px solid; font-size: 14.5px;
+    }
+    .callout-title { font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+    .callout-info { background: var(--primary-light); border-color: #bae6fd; color: var(--primary-dark); }
+    .callout-success { background: var(--emerald-bg); border-color: var(--emerald-border); color: var(--emerald-fg); }
+    .callout-warn { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-fg); }
+    .callout-danger { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-fg); }
+
+    /* Step Cards */
+    .step-card {
+      background: #fff; border: 1px solid var(--border-color);
+      border-radius: var(--radius-md); padding: 18px 20px; margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .step-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 12px; padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .step-title { font-size: 15.5px; font-weight: 700; color: var(--text-main); }
+    .step-badge {
+      font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 12px;
+      background: var(--primary-light); color: var(--primary-dark);
+    }
+    .step-grid {
+      display: grid; grid-template-columns: 165px 1fr; gap: 8px 14px; font-size: 14px;
+    }
+    .step-label { font-weight: 700; color: var(--text-main); }
+
+    /* Code Blocks + Copy Button */
+    .code-wrapper {
+      position: relative; margin: 10px 0 16px;
+      border-radius: var(--radius-md); overflow: hidden;
+      border: 1px solid #334155; background: var(--code-bg);
+    }
+    .code-topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 14px; background: #0f172a; color: #94a3b8;
+      font-size: 12px; font-weight: 600; border-bottom: 1px solid #334155;
+    }
+    .copy-btn {
+      background: #334155; color: #f8fafc; border: none;
+      padding: 3px 10px; border-radius: 4px; font-size: 11.5px;
+      font-weight: 600; cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--primary); }
+    pre {
+      padding: 14px 16px; overflow-x: auto; font-family: var(--font-mono);
+      font-size: 13px; line-height: 1.55; color: var(--code-text); margin: 0;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    code {
+      font-family: var(--font-mono); font-size: 0.9em;
+      background: #f1f5f9; color: #0f172a; padding: 2px 6px; border-radius: 4px;
+    }
+    pre code { background: none; color: inherit; padding: 0; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin: 14px 0 20px; }
+    table {
+      width: 100%; border-collapse: collapse; font-size: 14px;
+      background: #fff; border: 1px solid var(--border-color);
+    }
+    th {
+      background: #f1f5f9; color: var(--text-main); font-weight: 700;
+      text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--border-subtle);
+    }
+    td {
+      padding: 10px 12px; border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Screenshot Placeholder */
+    .screenshot-box {
+      border: 2px dashed #94a3b8; background: #f8fafc;
+      border-radius: var(--radius-md); padding: 14px 18px;
+      margin: 14px 0 20px; font-size: 13.5px; color: var(--text-muted);
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    /* SVG Diagram Container */
+    .diagram-card {
+      background: #ffffff; border: 1px solid var(--border-color);
+      border-radius: var(--radius-md); padding: 18px; margin: 16px 0 22px;
+      box-shadow: var(--shadow-sm); overflow-x: auto;
+    }
+    .diagram-caption {
+      font-size: 12.5px; font-weight: 700; color: var(--text-muted);
+      text-align: center; margin-top: 8px;
+    }
+
+    /* Component Grid for Technical Explanations */
+    .tech-card {
+      background: #fff; border: 1px solid var(--border-color);
+      border-radius: var(--radius-md); padding: 18px 20px; margin-bottom: 14px;
+    }
+    .tech-card h4 { margin: 0 0 10px; font-size: 16px; color: var(--primary-dark); }
+    .tech-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px 16px; font-size: 13.5px;
+    }
+    .tech-item strong { display: block; font-size: 12px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 2px; }
+
+    /* Checklist */
+    .check-row {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 10px 12px; border-bottom: 1px solid var(--border-color);
+      font-size: 14px; cursor: pointer;
+    }
+    .check-row:last-child { border-bottom: none; }
+    .check-row input { margin-top: 4px; width: 16px; height: 16px; cursor: pointer; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .sidebar { display: none; }
+      .scenario-box { grid-template-columns: 1fr; }
+      .step-grid { grid-template-columns: 1fr; }
+      .main-content { padding: 24px 18px 60px; }
+    }
+    @media print {
+      .top-navbar, .sidebar, #scroll-progress, .copy-btn { display: none !important; }
+      .main-content { max-width: 100%; padding: 0; }
+      .card, .step-card, .tech-card { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scroll-progress"></div>
+
+  <header class="top-navbar">
+    <div class="brand-wrapper">
+      <div class="brand-logo">CG</div>
+      <div>
+        <span class="brand-title">CloseGuard – Finance &amp; Internal Audit Assistant</span>
+        <span class="brand-badge">Hands-On Lab Guide</span>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <a href="#downloads" class="btn-nav">📥 Lab Files</a>
+      <a href="index.html" class="btn-nav">🏠 Curriculum Hub</a>
+      <button class="btn-nav btn-nav-primary" onclick="window.print()">🖨️ Print / Save PDF</button>
+    </div>
+  </header>
+
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="sidebar-search">
+        <input type="text" id="navSearch" placeholder="Filter sections..." onkeyup="filterNav()">
+      </div>
+
+      <div class="sidebar-progress-card">
+        <div class="progress-header">
+          <span>Lab Completion Checklist</span>
+          <span id="progressText">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <div class="nav-group-title">Start Here</div>
+        <a href="#downloads" class="nav-link">📥 Ready-to-Upload Lab Files</a>
+        <a href="#part1" class="nav-link">1. Business Scenario &amp; Overview</a>
+        <a href="#architecture" class="nav-link">1.5 Solution Architecture</a>
+        <a href="#prerequisites" class="nav-link">1.7 Prerequisites &amp; Licensing</a>
+
+        <div class="nav-group-title">Build CloseGuard (In Exact Order)</div>
+        <a href="#lab1" class="nav-link">Lab 1: OneDrive &amp; Template Setup</a>
+        <a href="#lab2" class="nav-link">Lab 2: Agent Name, Description &amp; Instructions</a>
+        <a href="#lab3" class="nav-link">Lab 3: Topic 2 – Exception Investigation</a>
+        <a href="#lab4" class="nav-link">Lab 4: Topic 3 – Audit Workpaper &amp; Card</a>
+        <a href="#troubleshooting-lesson" class="nav-link">⚠ Raw Input vs. AI Output Fix</a>
+        <a href="#lab5" class="nav-link">Lab 5: Flow 2 – CG Audit Workpaper</a>
+        <a href="#lab6" class="nav-link">Lab 6: End-to-End Testing</a>
+
+        <div class="nav-group-title">Reference &amp; Support</div>
+        <a href="#part4" class="nav-link">Part 4: 21 Technical Explanations</a>
+        <a href="#part5" class="nav-link">Part 5: Troubleshooting (11 Issues)</a>
+
+        <div class="nav-group-title">Additional / Optional</div>
+        <a href="#part6" class="nav-link">Part 6: Optional Topic 1 &amp; Flow 1</a>
+        <a href="#part7" class="nav-link">Part 7: Validation &amp; Microsoft Learn</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <!-- HERO BANNER -->
+      <section class="hero-banner">
+        <div class="hero-kicker">Microsoft Copilot Studio &amp; Power Automate • Complete Trainer &amp; Learner Manual</div>
+        <h1>CloseGuard – AI-Powered Finance &amp; Internal Audit Assistant</h1>
+        <p>
+          A complete, beginner-friendly hands-on lab guide aligned step by step with how you build CloseGuard in Microsoft Copilot Studio: starting from the <strong>Business Scenario</strong>, uploading your <strong>Template &amp; Knowledge Base</strong>, configuring the agent's <strong>Name → Description → Instructions</strong>, building the working <strong>Topics &amp; Power Automate Flow 2</strong> with side-by-side business explanations, and validating everything end to end.
+        </p>
+        <div class="hero-meta-grid">
+          <div class="hero-meta-item">
+            <div class="hero-meta-label">Agent Build Order</div>
+            <div class="hero-meta-val">Name → Description → Instructions → Topics</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="hero-meta-label">Core Working Scope</div>
+            <div class="hero-meta-val">Topic 2 + Topic 3 + Flow 2</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="hero-meta-label">Optional Extension</div>
+            <div class="hero-meta-val">Topic 1 + Flow 1 (Section 6)</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="hero-meta-label">Target Audience</div>
+            <div class="hero-meta-val">Finance, Audit &amp; M365 Beginners</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- READY-TO-UPLOAD DOWNLOAD CENTER -->
+      <section id="downloads" class="section-block">
+        <div class="section-header">
+          <span class="section-num">FILES</span>
+          <h2>Ready-to-Upload Lab Assets (Download Directly)</h2>
+        </div>
+        <p>
+          Download these ready-made files before starting Lab 1 so you do not have to build the Word Content Controls, audit knowledge policy, or sample journal workbook manually.
+        </p>
+
+        <div class="download-grid">
+          <div class="download-card">
+            <div>
+              <span class="download-meta">Required for Lab 1 &amp; Lab 5 (Flow 2)</span>
+              <h4>1. Word Workpaper Template (.docx)</h4>
+              <p>Pre-built Microsoft Word document with Plain Text Content Controls named <code>AuditTitle</code>, <code>AuditPeriod</code>, and <code>AuditContent</code>. Upload directly to OneDrive <code>/CloseGuard/Templates/</code>.</p>
+            </div>
+            <div>
+              <a href="closeguard-assets/CloseGuard_Workpaper_Template.docx" class="btn-download" download>⬇️ Download Workpaper Template</a>
+              <a href="https://raw.githubusercontent.com/Archita14Singh/sharing/main/closeguard-assets/CloseGuard_Workpaper_Template.docx" class="btn-download-secondary" target="_blank" rel="noopener">🔗 Direct GitHub Raw Link</a>
+            </div>
+          </div>
+
+          <div class="download-card">
+            <div>
+              <span class="download-meta">Optional Knowledge Base Upload (Lab 2)</span>
+              <h4>2. Internal Audit Policy Knowledge Base (.docx)</h4>
+              <p>Structured Finance &amp; Internal Audit Control Policy covering Journal Entry rules (JE-01 to JE-05), Risk Rating Matrix, and Evidence Checklist. Upload under Copilot Studio <strong>Knowledge</strong>.</p>
+            </div>
+            <div>
+              <a href="closeguard-assets/CloseGuard_Knowledge_Base_Audit_Policy.docx" class="btn-download" download>⬇️ Download Knowledge Base (.docx)</a>
+              <a href="https://raw.githubusercontent.com/Archita14Singh/sharing/main/closeguard-assets/CloseGuard_Knowledge_Base_Audit_Policy.docx" class="btn-download-secondary" target="_blank" rel="noopener">🔗 Direct GitHub Raw Link</a>
+            </div>
+          </div>
+
+          <div class="download-card">
+            <div>
+              <span class="download-meta">Optional Extension Only (Part 6)</span>
+              <h4>3. Sample Journal Entries Workbook (.xlsx)</h4>
+              <p>Sample Excel workbook formatted with an official Excel Table named <code>JournalEntries</code>, including <code>JE-1025</code> (missing invoice, Pending approval) and other control test cases.</p>
+            </div>
+            <div>
+              <a href="closeguard-assets/CloseGuard_JournalEntries_Sample.xlsx" class="btn-download" download>⬇️ Download Sample Excel (.xlsx)</a>
+              <a href="https://raw.githubusercontent.com/Archita14Singh/sharing/main/closeguard-assets/CloseGuard_JournalEntries_Sample.xlsx" class="btn-download-secondary" target="_blank" rel="noopener">🔗 Direct GitHub Raw Link</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 1: BUSINESS SCENARIO AND SOLUTION OVERVIEW -->
+      <section id="part1" class="section-block">
+        <div class="section-header">
+          <span class="section-num">PART 1</span>
+          <h2>Business Scenario and Solution Overview</h2>
+        </div>
+
+        <h3>1.1 Business Background</h3>
+        <p>
+          During month-end close, quarter-end close, and periodic internal audits, finance and internal audit teams spend significant manual effort performing repetitive control and documentation activities:
+        </p>
+        <ul>
+          <li>Reviewing manual and automated journal entries for missing support or policy exceptions.</li>
+          <li>Investigating financial control exceptions (such as missing invoices, pending approvals, or segregation-of-duties conflicts).</li>
+          <li>Identifying and tracking required supporting audit evidence.</li>
+          <li>Documenting structured audit findings and assessing financial and operational risks.</li>
+          <li>Preparing formal audit reports and structured Word workpapers.</li>
+          <li>Recommending practical corrective actions and recording management responses.</li>
+        </ul>
+        <p>
+          Because information is often scattered across spreadsheets, emails, and ERP screens, teams face inconsistent documentation quality and high manual copy-paste effort. The organization designed <strong>CloseGuard</strong> to assist auditors through the investigation and workpaper-drafting lifecycle while keeping human auditors fully responsible for final audit conclusions.
+        </p>
+
+        <h3>1.2 What CloseGuard Is &amp; Who Uses It</h3>
+        <div class="card">
+          <p><strong>CloseGuard – AI-Powered Finance &amp; Internal Audit Assistant</strong> is a conversational AI assistant built with <strong>Microsoft Copilot Studio</strong>, <strong>Power Automate</strong>, and <strong>Microsoft 365</strong> (OneDrive for Business, Word Online, and optionally Excel Online).</p>
+          <ul>
+            <li><strong>Primary Users:</strong> Internal Auditors, Finance Controllers, Accounting Managers, and Risk &amp; Compliance Analysts.</li>
+            <li><strong>Business Problems Addressed:</strong> Speeds up exception triage, standardizes investigation checklists, prevents inconsistent workpaper formatting, and eliminates manual Word template drafting.</li>
+            <li><strong>How the Main Topics Work Together:</strong> When an auditor identifies an exception (for example, <code>JE-1025</code>), they use <strong>Topic 2</strong> conversationally to investigate root causes, risks, required evidence, and management follow-ups. Once ready to document the engagement, they trigger <strong>Topic 3</strong>, submit the 10-field Adaptive Card, let CloseGuard draft a 10-section audit narrative, and automatically generate a saved Word workpaper in OneDrive via <strong>Power Automate Flow 2</strong>.</li>
+          </ul>
+        </div>
+
+        <h3>1.3 Platform Responsibilities</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Platform / Service</th>
+                <th>Role in CloseGuard</th>
+                <th>Exact Tasks Performed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Microsoft Copilot Studio</strong></td>
+                <td>Conversational Agent &amp; AI Orchestrator</td>
+                <td>Hosts CloseGuard, matches user messages to Topics, renders the Adaptive Card form, stores user inputs in variables, builds prompts, runs <em>Create generative answers</em> to draft audit guidance and narratives, invokes Power Automate Flow 2, and displays the OneDrive document link.</td>
+              </tr>
+              <tr>
+                <td><strong>Power Automate</strong></td>
+                <td>Document &amp; Workflow Automation</td>
+                <td>Executes <strong>Flow 2 (<code>CG - Audit Workpaper Generation</code>)</strong> to merge the title, period, and AI narrative into a Word template, save the <code>.docx</code> file in OneDrive, and return <code>DocumentLink</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>OneDrive for Business</strong></td>
+                <td>Cloud Storage &amp; Link Sharing</td>
+                <td>Stores the blank Word workpaper template (<code>CloseGuard_Workpaper_Template.docx</code>), stores generated workpaper files, and generates an organization-scoped sharing URL.</td>
+              </tr>
+              <tr>
+                <td><strong>Word Online / Template</strong></td>
+                <td>Formatted Workpaper Deliverable</td>
+                <td>Provides the standardized <code>.docx</code> layout containing Content Controls (<code>AuditTitle</code>, <code>AuditPeriod</code>, <code>AuditContent</code>) populated automatically by Flow 2.</td>
+              </tr>
+              <tr>
+                <td><strong>Excel Online (Business)</strong> <em>(Optional Extension)</em></td>
+                <td>Journal Data Table Source</td>
+                <td>Used only in the optional Topic 1 / Flow 1 extension (Part 6) to read rows from the <code>JournalEntries</code> table. Not required for the core working labs.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="architecture">1.4 Working Scope vs. Optional Extension</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature Area</th>
+                <th>Components</th>
+                <th>Status</th>
+                <th>Lab Section</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Exception Investigation &amp; Evidence Tracking</strong></td>
+                <td>Topic 2 (Conversational Copilot Studio topic; no flow needed)</td>
+                <td>Working Core Solution</td>
+                <td>Lab 3 &amp; Lab 6</td>
+              </tr>
+              <tr>
+                <td><strong>Audit Report &amp; Workpaper Generation</strong></td>
+                <td>Topic 3 + Flow 2 (<code>CG - Audit Workpaper Generation</code>)</td>
+                <td>Working Core Solution (Tested end-to-end)</td>
+                <td>Labs 4, 5 &amp; 6</td>
+              </tr>
+              <tr>
+                <td><strong>Automated Excel Journal Entry Review</strong></td>
+                <td>Topic 1 + Flow 1 (<code>CG - Journal Entry Analysis</code>)</td>
+                <td>Optional / Additional (Blocked at Excel Graph <code>GetTable</code> HTTP 429)</td>
+                <td>Part 6 (Optional)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>1.5 Solution Architecture Diagram</h3>
+        <div class="diagram-card">
+          <svg viewBox="0 0 960 340" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CloseGuard Solution Architecture Diagram">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+              </marker>
+              <marker id="arrowDash" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+              </marker>
+            </defs>
+            <!-- User -->
+            <rect x="14" y="120" width="120" height="76" rx="10" fill="#0f172a"/>
+            <text x="74" y="152" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">Auditor / User</text>
+            <text x="74" y="172" text-anchor="middle" fill="#93c5fd" font-size="11">Chat &amp; Card Input</text>
+
+            <!-- CloseGuard Agent -->
+            <rect x="174" y="110" width="155" height="96" rx="10" fill="#0078d4"/>
+            <text x="251" y="145" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">CloseGuard Agent</text>
+            <text x="251" y="164" text-anchor="middle" fill="#e0f2fe" font-size="11">Name • Description</text>
+            <text x="251" y="180" text-anchor="middle" fill="#e0f2fe" font-size="11">Instructions • Topics</text>
+
+            <!-- Topic 2 -->
+            <rect x="378" y="20" width="215" height="72" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+            <text x="485" y="47" text-anchor="middle" fill="#065f46" font-size="12.5" font-weight="700">Topic 2: Exception Investigation</text>
+            <text x="485" y="66" text-anchor="middle" fill="#047857" font-size="11">Conversational AI (No Flow)</text>
+
+            <!-- Topic 3 -->
+            <rect x="378" y="118" width="215" height="82" rx="8" fill="#eff6fc" stroke="#0078d4" stroke-width="2"/>
+            <text x="485" y="144" text-anchor="middle" fill="#004578" font-size="12.5" font-weight="700">Topic 3: Workpaper Generation</text>
+            <text x="485" y="162" text-anchor="middle" fill="#334155" font-size="11">Adaptive Card → AuditPrompt</text>
+            <text x="485" y="179" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="700">→ Global.GeneratedAuditAnswer</text>
+
+            <!-- Topic 1 (Optional) -->
+            <rect x="378" y="232" width="215" height="74" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5,4"/>
+            <text x="485" y="258" text-anchor="middle" fill="#92400e" font-size="12" font-weight="700">Topic 1: Journal Review (Optional)</text>
+            <text x="485" y="277" text-anchor="middle" fill="#b45309" font-size="11">Flow 1 → Excel HTTP 429 Issue</text>
+
+            <!-- Gen AI Output for T2 -->
+            <rect x="640" y="20" width="145" height="72" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+            <text x="712" y="48" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">Generative AI</text>
+            <text x="712" y="66" text-anchor="middle" fill="#475569" font-size="11">6-Part Audit Guidance</text>
+
+            <!-- Flow 2 -->
+            <rect x="640" y="118" width="145" height="82" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+            <text x="712" y="145" text-anchor="middle" fill="#3730a3" font-size="12" font-weight="700">Power Automate</text>
+            <text x="712" y="163" text-anchor="middle" fill="#4338ca" font-size="11">Flow 2: CG - Audit</text>
+            <text x="712" y="179" text-anchor="middle" fill="#4338ca" font-size="11">Workpaper Generation</text>
+
+            <!-- OneDrive + Word -->
+            <rect x="822" y="118" width="124" height="82" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+            <text x="884" y="146" text-anchor="middle" fill="#166534" font-size="12" font-weight="700">Word + OneDrive</text>
+            <text x="884" y="165" text-anchor="middle" fill="#15803d" font-size="11">Saves .docx &amp;</text>
+            <text x="884" y="181" text-anchor="middle" fill="#15803d" font-size="11">DocumentLink</text>
+
+            <!-- Excel/OneDrive Optional -->
+            <rect x="640" y="232" width="306" height="74" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="5,4"/>
+            <text x="793" y="258" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="700">Flow 1 → OneDrive &amp; Excel (Table: JournalEntries)</text>
+            <text x="793" y="278" text-anchor="middle" fill="#b91c1c" font-size="11">Blocked at Microsoft Graph GetTable: HTTP 429 TooManyRequests</text>
+
+            <!-- Connectors -->
+            <line x1="134" y1="158" x2="172" y2="158" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+            <path d="M 329 140 L 354 140 L 354 56 L 376 56" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+            <line x1="329" y1="158" x2="376" y2="158" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+            <path d="M 329 178 L 354 178 L 354 268 L 376 268" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrowDash)"/>
+            <line x1="593" y1="56" x2="638" y2="56" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+            <line x1="593" y1="158" x2="638" y2="158" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+            <line x1="785" y1="158" x2="820" y2="158" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+            <line x1="593" y1="268" x2="638" y2="268" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arrowDash)"/>
+          </svg>
+          <div class="diagram-caption">Figure 1: CloseGuard End-to-End Architecture (Working Topic 2 &amp; Topic 3 + Flow 2 vs. Optional Topic 1 Extension)</div>
+        </div>
+
+        <h3 id="prerequisites">1.6 Prerequisites &amp; Microsoft 365 Licensing Notes</h3>
+        <div class="callout callout-warn">
+          <div class="callout-title">⚠️ Subscription &amp; Interface Variation Notice</div>
+          <p style="margin-bottom:0;">
+            Capabilities, generative AI toggles, and premium connectors vary across Microsoft 365 and Power Platform subscriptions. Specifically, Power Automate's <strong>Word Online (Business)</strong> connector (<em>Populate a Microsoft Word template</em>) is a <strong>Premium connector</strong>. Copilot Studio menu labels (such as <em>Tools</em> vs. <em>Actions</em> or <em>Agent flows</em> vs. <em>Power Automate</em>) may also vary slightly across environment release rings.
+          </p>
+        </div>
+        <ul>
+          <li><strong>Microsoft 365 Account:</strong> Access to OneDrive for Business and Microsoft Word (use the downloaded template above so you don't need Word Desktop's Developer tab).</li>
+          <li><strong>Microsoft Copilot Studio:</strong> Maker access in a Power Platform environment with Generative AI enabled.</li>
+          <li><strong>Power Automate:</strong> Maker access in the <strong>exact same Power Platform environment</strong> as your CloseGuard agent, with a license/trial covering Word Online (Business).</li>
+        </ul>
+      </section>
+      <!-- PART 2: STEP-BY-STEP BUILD LABS -->
+      <!-- LAB 1 -->
+      <section id="lab1" class="section-block">
+        <div class="section-header">
+          <span class="section-num">LAB 1</span>
+          <h2>Prepare OneDrive Storage &amp; Upload Your Ready-Made Assets</h2>
+        </div>
+
+        <div class="scenario-box">
+          <div class="scenario-col">
+            <div class="scenario-col-title">📌 Audit Business Scenario (Why We Do This)</div>
+            <p>Before CloseGuard can generate audit workpapers or reference internal audit control rules, the audit team needs a central cloud folder for templates and final workpapers, plus an approved Word template and policy document.</p>
+          </div>
+          <div class="scenario-col">
+            <div class="scenario-col-title">⚙️ What You Build in This Lab</div>
+            <p>You create <code>/CloseGuard/Templates</code> and <code>/CloseGuard/Workpapers</code> in OneDrive for Business and upload the pre-built Word template (and keep the Knowledge Base <code>.docx</code> ready for Lab 2).</p>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 1.1 — Download the Ready-to-Upload Assets</span>
+            <span class="step-badge">Preparation</span>
+          </div>
+          <div class="step-grid">
+            <div class="step-label">Where to navigate</div><div>Scroll to the <a href="#downloads">Ready-to-Upload Lab Files</a> section above.</div>
+            <div class="step-label">What to download</div><div>Download <strong><code>CloseGuard_Workpaper_Template.docx</code></strong> and <strong><code>CloseGuard_Knowledge_Base_Audit_Policy.docx</code></strong> to your computer.</div>
+            <div class="step-label">Why it is required</div><div>The template already includes the three Plain Text Content Controls (<code>AuditTitle</code>, <code>AuditPeriod</code>, <code>AuditContent</code>) required by Power Automate's Word Online connector, saving you manual Word Developer setup.</div>
+            <div class="step-label">What you should see</div><div>Both <code>.docx</code> files saved in your local Downloads folder.</div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 1.2 — Create OneDrive Folders &amp; Upload the Word Template</span>
+            <span class="step-badge">OneDrive for Business</span>
+          </div>
+          <div class="step-grid">
+            <div class="step-label">Where to navigate</div><div>Open <code>https://www.office.com</code> → App Launcher (9 dots) → <strong>OneDrive</strong> → <strong>My files</strong>.</div>
+            <div class="step-label">What to select</div><div>Click <strong>+ Add new</strong> → <strong>Folder</strong>. Create a folder named <code>CloseGuard</code>. Inside <code>CloseGuard</code>, create two subfolders: <code>Templates</code> and <code>Workpapers</code>.</div>
+            <div class="step-label">What to upload</div><div>Open <code>/CloseGuard/Templates</code> → click <strong>Upload</strong> → <strong>Files</strong> → upload <strong><code>CloseGuard_Workpaper_Template.docx</code></strong>.</div>
+            <div class="step-label">Why it is required</div><div>Power Automate Flow 2 reads the blank template from <code>/CloseGuard/Templates</code> and saves each newly generated audit workpaper into <code>/CloseGuard/Workpapers</code>. <em>(Note: If your organization uses a different folder path, adjust the path in Lab 5 accordingly.)</em></div>
+            <div class="step-label">What you should see</div><div><code>CloseGuard_Workpaper_Template.docx</code> listed inside <code>My files / CloseGuard / Templates</code>.</div>
+          </div>
+        </div>
+
+        <div class="screenshot-box">
+          <span>🖼️</span>
+          <div><strong>Screenshot Checkpoint:</strong> OneDrive for Business showing <code>/CloseGuard/Templates/CloseGuard_Workpaper_Template.docx</code> and an empty <code>/CloseGuard/Workpapers</code> folder.</div>
+        </div>
+      </section>
+
+      <!-- LAB 2 -->
+      <section id="lab2" class="section-block">
+        <div class="section-header">
+          <span class="section-num">LAB 2</span>
+          <h2>Create &amp; Configure the CloseGuard Agent (Name → Description → Instructions → Topics)</h2>
+        </div>
+
+        <div class="scenario-box">
+          <div class="scenario-col">
+            <div class="scenario-col-title">📌 Audit Business Scenario (Why We Do This)</div>
+            <p>Finance and audit teams need a single, trustworthy assistant that understands its audit persona, speaks objectively, and strictly refuses to invent fake invoice numbers, journal amounts, or management statements.</p>
+          </div>
+          <div class="scenario-col">
+            <div class="scenario-col-title">⚙️ What You Build in This Lab</div>
+            <p>You create CloseGuard in Copilot Studio following the exact configuration order: <strong>1. Agent Name → 2. Description → 3. Instructions → 4. Knowledge Base (Optional) → 5. Topic Structure</strong>.</p>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 2.1 — Open Copilot Studio &amp; Start a New Agent</span>
+            <span class="step-badge">Agent Creation</span>
+          </div>
+          <div class="step-grid">
+            <div class="step-label">Where to navigate</div><div>Open <code>https://copilotstudio.microsoft.com</code> and verify the <strong>Environment</strong> selector (top right) matches the environment you will use in Power Automate.</div>
+            <div class="step-label">What to select</div><div>Click <strong>Create</strong> (or <strong>Agents</strong>) → <strong>+ New agent</strong>. If a conversational setup screen appears, click <strong>Skip to configure</strong> (or <strong>Configure</strong>) so you can enter exact fields cleanly.</div>
+            <div class="step-label">Why it is required</div><div>Using the direct configuration view lets you set the exact Name, Description, and Instructions in sequence.</div>
+            <div class="step-label">What you should see</div><div>The agent configuration screen showing fields for <strong>Name</strong>, <strong>Description</strong>, and <strong>Instructions</strong>.</div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 2.2 — Configure 1. Name → 2. Description → 3. Instructions</span>
+            <span class="step-badge">Exact Order</span>
+          </div>
+          <p>Enter these three core fields in exact top-to-bottom order. Notice how each field shapes how CloseGuard behaves in real audit conversations:</p>
+
+          <h4>1. Agent Name</h4>
+          <p><em>Scenario role: Identifies the assistant across Teams, web chat, and audit teams as the official Finance &amp; Internal Audit close-control companion.</em></p>
+          <div class="code-wrapper">
+            <div class="code-topbar"><span>Agent Name (Copy &amp; Paste)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><code>CloseGuard – AI-Powered Finance &amp; Internal Audit Assistant</code></pre>
+          </div>
+
+          <h4>2. Agent Description</h4>
+          <p><em>Scenario role: Tells Copilot Studio's orchestrator and end users what finance and audit problems CloseGuard solves.</em></p>
+          <div class="code-wrapper">
+            <div class="code-topbar"><span>Agent Description (Copy &amp; Paste)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><code>CloseGuard is an AI-powered Finance and Internal Audit Assistant designed to help internal auditors and finance professionals investigate journal-entry control exceptions, identify and track supporting audit evidence and management responses, and generate structured audit narratives and formatted Word audit workpapers.</code></pre>
+          </div>
+
+          <h4>3. Agent Instructions</h4>
+          <p><em>Scenario role: Establishes strict fiduciary guardrails so CloseGuard never fabricates journal details, dollar amounts, evidence, or audit sign-offs.</em></p>
+          <div class="code-wrapper">
+            <div class="code-topbar"><span>Agent Instructions (Copy &amp; Paste)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><code>You are CloseGuard, an AI-powered Finance and Internal Audit Assistant.
+Your purpose is to assist internal auditors and finance teams with exception investigation, audit evidence tracking, and audit workpaper drafting.
+
+Strict Operating Rules:
+1. Maintain an objective, factual, and professional internal audit tone in every response.
+2. Base all analysis and narratives strictly on facts provided by the user or uploaded policy documents. Never invent or guess journal IDs, amounts, dates, vendor names, invoice numbers, supporting evidence, or management statements.
+3. If critical information is missing, clearly state what details or audit evidence are still needed.
+4. Always remind users that AI-generated suggestions and draft workpapers are preliminary guidance—not final audit conclusions—and must be validated by a qualified auditor before sign-off.</code></pre>
+          </div>
+
+          <div class="step-grid" style="margin-top:12px;">
+            <div class="step-label">What to select</div><div>Click <strong>Create</strong> (top right) and wait 15–30 seconds for Copilot Studio to finish provisioning.</div>
+            <div class="step-label">What you should see</div><div>The CloseGuard <strong>Overview</strong> page showing your Name, Description, Instructions, a <strong>Knowledge</strong> section, and the <strong>Test your agent</strong> pane on the right.</div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 2.3 — Upload the Knowledge Base Document &amp; Check Generative Settings</span>
+            <span class="step-badge">Knowledge &amp; Settings</span>
+          </div>
+          <div class="scenario-box" style="margin-top:4px;">
+            <div class="scenario-col">
+              <div class="scenario-col-title">📌 Audit Business Scenario</div>
+              <p>Auditors should align exception assessments with company policy (approval thresholds, segregation-of-duties rules, and risk SLAs) rather than generic assumptions.</p>
+            </div>
+            <div class="scenario-col">
+              <div class="scenario-col-title">⚙️ What This Configuration Does</div>
+              <p>Uploading <code>CloseGuard_Knowledge_Base_Audit_Policy.docx</code> grounds CloseGuard in your internal audit control rules when answering general audit policy questions.</p>
+            </div>
+          </div>
+          <div class="step-grid">
+            <div class="step-label">Where to navigate</div><div>On CloseGuard's <strong>Overview</strong> page (or <strong>Knowledge</strong> tab) → click <strong>+ Add knowledge</strong>.</div>
+            <div class="step-label">What to select</div><div>Choose <strong>Upload file</strong> → upload <strong><code>CloseGuard_Knowledge_Base_Audit_Policy.docx</code></strong> (downloaded from the Assets section) → click <strong>Add to agent</strong>.</div>
+            <div class="step-label">Verify Settings</div><div>Click <strong>Settings</strong> (top right) → <strong>Generative AI</strong>. Review whether your agent uses <strong>Classic</strong> orchestration (routes strictly via Trigger phrases) or <strong>Generative orchestration</strong> (routes using Topic Name + Description + Trigger phrases). Leave public website search disabled unless required.</div>
+            <div class="step-label">What you should see</div><div>The uploaded Knowledge Base file listed with status <em>Ready</em> (takes 1–2 minutes to index) and your saved Settings.</div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 2.4 — Understand How Topics &amp; Conversation Flow Work</span>
+            <span class="step-badge">Topics Blueprint</span>
+          </div>
+          <p>After configuring Name, Description, and Instructions, click the <strong>Topics</strong> tab on the top navigation bar. You will see built-in <strong>System</strong> topics (such as <em>Greeting</em> and <em>Fallback</em>) and an empty <strong>Custom</strong> tab where you will build CloseGuard's working workflows:</p>
+          <ul>
+            <li><strong>Topic 2 (Lab 3):</strong> <em>Exception Investigation &amp; Evidence Tracking</em> — handles conversational investigation of specific exceptions like <code>JE-1025</code> with no Power Automate flow needed.</li>
+            <li><strong>Topic 3 (Lab 4 + Lab 5):</strong> <em>Audit Report &amp; Workpaper Generation</em> — collects 10 structured inputs via an Adaptive Card, generates a 10-section audit narrative, and runs Power Automate Flow 2 to create a Word document in OneDrive.</li>
+            <li><strong>Topic 1 (Part 6 — Later Additional Section):</strong> <em>Journal Entry Review</em> — documented separately as an optional extension.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- LAB 3 -->
+      <section id="lab3" class="section-block">
+        <div class="section-header">
+          <span class="section-num">LAB 3</span>
+          <h2>Configure Topic 2: Exception Investigation &amp; Evidence Tracking</h2>
+        </div>
+
+        <div class="scenario-box">
+          <div class="scenario-col">
+            <div class="scenario-col-title">📌 Audit Business Scenario (What This Topic Does)</div>
+            <p>An auditor spots a suspicious item during close—such as journal entry <code>JE-1025</code> having no supporting invoice and a pending approval. They need help understanding why it could happen, what financial/control risks it poses, which documents to request, what steps to test next, and how to track follow-up evidence and management responses.</p>
+          </div>
+          <div class="scenario-col">
+            <div class="scenario-col-title">⚙️ Technical Design</div>
+            <p>Topic 2 is a purely conversational Copilot Studio topic. It requires <strong>no separate Power Automate flow</strong>. It captures the exception details, runs a structured <em>Create generative answers</em> node, and loops if the user wants to record new evidence or management updates.</p>
+          </div>
+        </div>
+
+        <div class="diagram-card">
+          <svg viewBox="0 0 920 120" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Topic 2 Node Flow">
+            <defs>
+              <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+              </marker>
+            </defs>
+            <rect x="8" y="25" width="128" height="58" rx="8" fill="#0f172a"/><text x="72" y="50" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">1. Trigger</text><text x="72" y="67" text-anchor="middle" fill="#93c5fd" font-size="10">Phrases &amp; Desc</text>
+            <line x1="136" y1="54" x2="156" y2="54" stroke="#334155" stroke-width="2" marker-end="url(#arr2)"/>
+            <rect x="158" y="25" width="136" height="58" rx="8" fill="#eff6fc" stroke="#0078d4" stroke-width="1.5"/><text x="226" y="50" text-anchor="middle" fill="#004578" font-size="11.5" font-weight="700">2. Message</text><text x="226" y="67" text-anchor="middle" fill="#334155" font-size="10">Governance Framing</text>
+            <line x1="294" y1="54" x2="314" y2="54" stroke="#334155" stroke-width="2" marker-end="url(#arr2)"/>
+            <rect x="316" y="25" width="150" height="58" rx="8" fill="#eff6fc" stroke="#0078d4" stroke-width="1.5"/><text x="391" y="50" text-anchor="middle" fill="#004578" font-size="11.5" font-weight="700">3. Question</text><text x="391" y="67" text-anchor="middle" fill="#334155" font-size="10">Topic.ExceptionDetails</text>
+            <line x1="466" y1="54" x2="486" y2="54" stroke="#334155" stroke-width="2" marker-end="url(#arr2)"/>
+            <rect x="488" y="25" width="175" height="58" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/><text x="575" y="49" text-anchor="middle" fill="#065f46" font-size="11.5" font-weight="700">4. Generative Answers</text><text x="575" y="67" text-anchor="middle" fill="#047857" font-size="10">6-Section Audit Guidance</text>
+            <line x1="663" y1="54" x2="683" y2="54" stroke="#334155" stroke-width="2" marker-end="url(#arr2)"/>
+            <rect x="685" y="25" width="222" height="58" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/><text x="796" y="49" text-anchor="middle" fill="#3730a3" font-size="11.5" font-weight="700">5. Follow-up Loop / End</text><text x="796" y="67" text-anchor="middle" fill="#4338ca" font-size="10">Evidence &amp; Mgmt Response Tracking</text>
+            <path d="M 796 83 L 796 108 L 391 108 L 391 85" fill="none" stroke="#4f46e5" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr2)"/>
+          </svg>
+          <div class="diagram-caption">Figure 2: Topic 2 Conversational Investigation &amp; Follow-Up Loop</div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 3.1 — Create Topic 2: Name, Description &amp; Trigger Phrases</span>
+            <span class="step-badge">Trigger Setup</span>
+          </div>
+          <div class="step-grid">
+            <div class="step-label">Where to navigate</div><div>In CloseGuard, go to <strong>Topics</strong> → <strong>+ Add a topic</strong> → <strong>From blank</strong>.</div>
+            <div class="step-label">Topic Name</div><div>Click <em>Untitled</em> at the top left and enter: <code>Exception Investigation &amp; Evidence Tracking</code></div>
+            <div class="step-label">Topic Description</div><div>Click the <strong>Trigger</strong> card → in <em>Describe what the topic does</em>, enter: <code>Helps internal auditors investigate financial control and journal entry exceptions, assess financial and control risks, identify required audit evidence, recommend follow-up steps and corrective actions, and track evidence and management responses conversationally.</code></div>
+            <div class="step-label">Why it is required</div><div>A clear Topic Name, Description, and set of Trigger Phrases ensure CloseGuard recognizes investigation requests regardless of how the auditor phrases them.</div>
+          </div>
+          <div class="code-wrapper">
+            <div class="code-topbar"><span>Trigger Phrases (Add each line separately)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><code>Investigate exception
+Investigate journal entry exception
+Help me investigate this exception
+Journal entry has no supporting invoice
+Approval status is pending
+Same preparer and approver
+Track audit evidence
+Record management response for exception</code></pre>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 3.2 — Node 1: Send a Message (Set Governance Expectations)</span>
+            <span class="step-badge">Message Node</span>
+          </div>
+          <div class="step-grid">
+            <div class="step-label">Where to navigate</div><div>Click <strong>+</strong> directly below the Trigger node → choose <strong>Send a message</strong>.</div>
+            <div class="step-label">Why it is required</div><div>In real internal audit practice, every AI-assisted review starts by reminding the auditor that automated analysis is guidance, not a final audit sign-off.</div>
+          </div>
+          <div class="code-wrapper">
+            <div class="code-topbar"><span>Message Text</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><code>I can help you investigate this control exception, assess potential risks, identify required audit evidence, and track follow-up updates. Please note that AI-generated suggestions are preliminary guidance and must be validated by an auditor.</code></pre>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 3.3 — Node 2: Ask a Question (Capture Exception Details)</span>
+            <span class="step-badge">Question Node</span>
+          </div>
+          <div class="step-grid">
+            <div class="step-label">Where to navigate</div><div>Click <strong>+</strong> below the Message node → choose <strong>Ask a question</strong>.</div>
+            <div class="step-label">Identify</div><div>Select <strong>User's entire response</strong>.</div>
+            <div class="step-label">Save user response as</div><div>Click the output variable pill (e.g., <code>Var1</code>) and rename it to <strong><code>Topic.ExceptionDetails</code></strong> (Type: String).</div>
+            <div class="step-label">Why it is required</div><div>Captures either the initial exception description (e.g., <code>JE-1025</code>) or subsequent evidence/management updates during follow-up turns.</div>
+          </div>
+          <div class="code-wrapper">
+            <div class="code-topbar"><span>Question Prompt Text</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><code>Please describe the exception you want to investigate (such as Journal ID, missing documentation, approval status, preparer/approver details) or share an evidence/management response update you would like to track:</code></pre>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 3.4 — Node 3: Create Generative Answers (6-Section Audit Analysis)</span>
+            <span class="step-badge">AI Reasoning</span>
+          </div>
+          <div class="scenario-box" style="margin-top:4px;">
+            <div class="scenario-col">
+              <div class="scenario-col-title">📌 Audit Business Scenario</div>
+              <p>Instead of writing ad-hoc notes from scratch, the auditor receives a consistent 6-part investigation brief covering summary, possible explanations, risks, required evidence, next steps, and corrective action.</p>
+            </div>
+            <div class="scenario-col">
+              <div class="scenario-col-title">⚙️ Node Configuration</div>
+              <p>Feeds <code>Topic.ExceptionDetails</code> into <em>Create generative answers</em> with strict custom instructions prohibiting fabricated details.</p>
+            </div>
+          </div>
+          <div class="step-grid">
+            <div class="step-label">Where to navigate</div><div>Click <strong>+</strong> below the Question node → <strong>Advanced</strong> → <strong>Generative answers</strong> (<em>Create generative answers</em>).</div>
+            <div class="step-label">Input</div><div>Select <code>{x}</code> → <strong><code>Topic.ExceptionDetails</code></strong>.</div>
+            <div class="step-label">Data sources</div><div>Click <strong>Edit</strong> under <em>Data sources</em> (or <strong>…</strong> → <strong>Properties</strong> → <strong>Data source</strong>). Enable <strong>Allow the AI to use its own general knowledge</strong> if required by your tenant, keep your uploaded Audit Policy Knowledge Base accessible, and paste the instructions below into <strong>Custom instructions</strong>.</div>
+            <div class="step-label">Save bot response as</div><div>Under <em>Advanced / Save bot response as</em>, save to <strong><code>Topic.InvestigationResponse</code></strong> (String), and keep <strong>Send a message</strong> checked so the analysis displays in chat immediately.</div>
+          </div>
+          <div class="code-wrapper">
+            <div class="code-topbar"><span>Custom Instructions for Topic 2 Generative Answers</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><code>You are CloseGuard, an AI-powered Finance and Internal Audit Assistant helping an auditor investigate a financial control exception and track evidence or management responses.
+
+Strict Grounding Rule:
+Analyze ONLY the facts supplied by the user (and approved internal policy knowledge if available). Never invent journal amounts, invoice numbers, vendor names, dates, or approval records.
+
+Structure every initial investigation response with these six headings:
+1. Exception Summary
+2. Possible Explanation
+3. Risk Assessment (Financial Risk and Internal Control Risk)
+4. Evidence Required
+5. Investigation Steps
+6. Recommended Corrective Action
+
+If the user is providing a follow-up update (newly collected evidence or a management response), summarize what has been resolved, highlight remaining evidence gaps, and update the recommended next steps.
+
+Always close with:
+"Validation Note: These AI-generated suggestions are preliminary investigation guidance, not final audit conclusions. Please validate all findings against primary audit evidence."</code></pre>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 3.5 — Nodes 4 &amp; 5: Follow-Up Evidence Tracking Loop &amp; Save</span>
+            <span class="step-badge">Loop &amp; Save</span>
+          </div>
+          <div class="step-grid">
+            <div class="step-label">Node 4 (Ask a question)</div><div>Below Generative answers, click <strong>+</strong> → <strong>Ask a question</strong>:<br>Prompt: <code>Would you like to record collected evidence, add a management response, or ask a follow-up question for this exception?</code><br>Identify: <strong>Multiple choice options</strong> → Add <code>Yes – add update or follow-up</code> and <code>No – investigation complete</code>.<br>Save response as: <strong><code>Topic.ContinueInvestigation</code></strong>.</div>
+            <div class="step-label">Node 5 (Branch 1: Yes)</div><div>Under the <em>Yes</em> condition branch, click <strong>+</strong> → <strong>Topic management</strong> → <strong>Go to step</strong> → select <strong>Node 2 (Ask a question for <code>Topic.ExceptionDetails</code>)</strong>. This lets the auditor track evidence and management updates iteratively!</div>
+            <div class="step-label">Node 5 (Branch 2: No)</div><div>Under the <em>No</em> branch, add <strong>Send a message</strong>: <code>Investigation logged. When you are ready to generate a formal audit narrative and Word workpaper, say "Generate audit workpaper".</code> Then add <strong>Topic management</strong> → <strong>End current topic</strong>.</div>
+            <div class="step-label">Save &amp; Quick Test</div><div>Click <strong>Save</strong> (top right). Test in the right pane using: <code>Journal entry JE-1025 has no supporting invoice, and the approval status is pending. Help me investigate this exception.</code></div>
+          </div>
+        </div>
+
+        <div class="screenshot-box">
+          <span>🖼️</span>
+          <div><strong>Screenshot Checkpoint:</strong> Topic 2 authoring canvas displaying Trigger → Message → Question (<code>Topic.ExceptionDetails</code>) → Create generative answers → Follow-up Choice Question → Loop back / End topic.</div>
+        </div>
+      </section>
+
+      <!-- LAB 4 -->
+      <section id="lab4" class="section-block">
+        <div class="section-header">
+          <span class="section-num">LAB 4</span>
+          <h2>Configure Topic 3: Audit Report &amp; Workpaper Generation</h2>
+        </div>
+
+        <div class="scenario-box">
+          <div class="scenario-col">
+            <div class="scenario-col-title">📌 Audit Business Scenario (What This Topic Does)</div>
+            <p>Once investigation work is complete, the auditor needs to formalize findings, evidence, risk ratings, recommendations, and management responses into a consistent 10-section audit narrative and produce a formatted Word workpaper saved in OneDrive.</p>
+          </div>
+          <div class="scenario-col">
+            <div class="scenario-col-title">⚙️ Technical Design (8 Components)</div>
+            <p>1. Adaptive Card → 2. 10 Topic Variables → 3. Set Variable (<code>Topic.AuditPrompt</code>) → 4. Create generative answers → 5. Global Variable (<code>Global.GeneratedAuditAnswer</code>) → 6. Condition check → 7. Call Flow 2 → 8. Display <code>DocumentLink</code>.</p>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 4.1 — Create Topic 3: Name, Description &amp; Trigger Phrases</span>
+            <span class="step-badge">Trigger Setup</span>
+          </div>
+          <div class="step-grid">
+            <div class="step-label">Where to navigate</div><div><strong>Topics</strong> → <strong>+ Add a topic</strong> → <strong>From blank</strong>.</div>
+            <div class="step-label">Topic Name</div><div><code>Audit Report &amp; Workpaper Generation</code></div>
+            <div class="step-label">Topic Description</div><div><code>Collects structured audit engagement details using an Adaptive Card, drafts a professional 10-section audit narrative with generative AI, and invokes Power Automate to generate and save a Word workpaper in OneDrive.</code></div>
+            <div class="step-label">Node 1 (Message)</div><div>Below Trigger, click <strong>+</strong> → <strong>Send a message</strong>: <code>Let's prepare your CloseGuard audit workpaper. Please complete the audit details form below using verified facts. CloseGuard will draft a structured audit narrative and save a Word workpaper in OneDrive.</code></div>
+          </div>
+          <div class="code-wrapper">
+            <div class="code-topbar"><span>Trigger Phrases for Topic 3 (Add each line separately)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><code>Generate audit workpaper
+Create audit report
+Prepare audit workpaper
+Document audit findings
+Generate workpaper
+Create audit narrative and Word document</code></pre>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 4.2 — Node 2: Ask with Adaptive Card (Collect 10 Structured Audit Fields)</span>
+            <span class="step-badge">Adaptive Card JSON</span>
+          </div>
+          <div class="scenario-box" style="margin-top:4px;">
+            <div class="scenario-col">
+              <div class="scenario-col-title">📌 Audit Business Scenario</div>
+              <p>Asking 10 separate chat questions slows auditors down and causes inconsistent data. An Adaptive Card presents all 10 standardized audit workpaper inputs in one clean form.</p>
+            </div>
+            <div class="scenario-col">
+              <div class="scenario-col-title">⚙️ Variable Capture</div>
+              <p>Each JSON <code>id</code> becomes a Copilot Studio output variable so we can combine all 10 into <code>Topic.AuditPrompt</code> and pass <code>AuditTitle</code> &amp; <code>AuditPeriod</code> cleanly to Flow 2.</p>
+            </div>
+          </div>
+
+          <div class="step-grid">
+            <div class="step-label">Where to navigate</div><div>Click <strong>+</strong> below the Message node → choose <strong>Ask with Adaptive Card</strong>.</div>
+            <div class="step-label">Edit Card Payload</div><div>Click the card placeholder (or <strong>…</strong> → <strong>Properties</strong> → <strong>Edit adaptive card</strong>) → open the <strong>Card payload editor</strong> → paste the JSON below → click <strong>Save</strong> and close the card editor.</div>
+          </div>
+
+          <div class="code-wrapper">
+            <div class="code-topbar"><span>Adaptive Card v1.5 JSON (All 10 Audit Fields)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><code>{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.5",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "CloseGuard – Audit Workpaper Intake Form",
+      "weight": "Bolder",
+      "size": "Large",
+      "wrap": true
+    },
+    {
+      "type": "TextBlock",
+      "text": "Enter verified audit facts only. All fields are required to generate the narrative.",
+      "isSubtle": true,
+      "wrap": true
+    },
+    {
+      "type": "Input.Text",
+      "id": "auditTitle",
+      "label": "1. Audit Title",
+      "placeholder": "e.g., Q4 Month-End Journal Entry &amp; AP Controls Review",
+      "isRequired": true,
+      "errorMessage": "Audit Title is required."
+    },
+    {
+      "type": "Input.Text",
+      "id": "auditPeriod",
+      "label": "2. Audit Period",
+      "placeholder": "e.g., Q4 2026 (Oct 1 – Dec 31, 2026)",
+      "isRequired": true,
+      "errorMessage": "Audit Period is required."
+    },
+    {
+      "type": "Input.Text",
+      "id": "department",
+      "label": "3. Department",
+      "placeholder": "e.g., Finance &amp; Accounts Payable",
+      "isRequired": true,
+      "errorMessage": "Department is required."
+    },
+    {
+      "type": "Input.Text",
+      "id": "journalIds",
+      "label": "4. Journal IDs",
+      "placeholder": "e.g., JE-1025",
+      "isRequired": true,
+      "errorMessage": "Journal IDs are required."
+    },
+    {
+      "type": "Input.Text",
+      "id": "exceptionIds",
+      "label": "5. Exception IDs",
+      "placeholder": "e.g., EXC-2026-014",
+      "isRequired": true,
+      "errorMessage": "Exception IDs are required."
+    },
+    {
+      "type": "Input.Text",
+      "id": "findings",
+      "label": "6. Findings",
+      "placeholder": "Summarize factual audit observations and control exceptions.",
+      "isMultiline": true,
+      "isRequired": true,
+      "errorMessage": "Findings are required."
+    },
+    {
+      "type": "Input.ChoiceSet",
+      "id": "riskLevel",
+      "label": "7. Risk Level",
+      "style": "compact",
+      "value": "High",
+      "isRequired": true,
+      "choices": [
+        { "title": "Critical", "value": "Critical" },
+        { "title": "High", "value": "High" },
+        { "title": "Medium", "value": "Medium" },
+        { "title": "Low", "value": "Low" }
+      ]
+    },
+    {
+      "type": "Input.Text",
+      "id": "supportingEvidence",
+      "label": "8. Supporting Evidence",
+      "placeholder": "List evidence reviewed or missing (e.g., GL extract, workflow log, missing invoice).",
+      "isMultiline": true,
+      "isRequired": true,
+      "errorMessage": "Supporting Evidence is required."
+    },
+    {
+      "type": "Input.Text",
+      "id": "recommendations",
+      "label": "9. Recommendations",
+      "placeholder": "State recommended corrective actions and control improvements.",
+      "isMultiline": true,
+      "isRequired": true,
+      "errorMessage": "Recommendations are required."
+    },
+    {
+      "type": "Input.Text",
+      "id": "managementResponse",
+      "label": "10. Management Response",
+      "placeholder": "Record management response, owner, and target date.",
+      "isMultiline": true,
+      "isRequired": true,
+      "errorMessage": "Management Response is required."
+    }
+  ],
+  "actions": [
+    {
+      "type": "Action.Submit",
+      "title": "Generate Audit Narrative &amp; Workpaper",
+      "style": "positive"
+    }
+  ]
+}</code></pre>
+          </div>
+
+          <h4>Rename &amp; Verify Output Variables on the Adaptive Card Node</h4>
+          <p>Click each auto-generated output variable at the bottom of the Adaptive Card node to ensure clean, consistent names:</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>#</th><th>Field Label</th><th>JSON <code>id</code></th><th>Copilot Studio Variable</th><th>Purpose in Audit Workpaper</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>Audit Title</td><td><code>auditTitle</code></td><td><code>Topic.AuditTitle</code></td><td>Engagement title (also sent to Flow 2 <code>AuditTitle</code>)</td></tr>
+                <tr><td>2</td><td>Audit Period</td><td><code>auditPeriod</code></td><td><code>Topic.AuditPeriod</code></td><td>Review timeframe (also sent to Flow 2 <code>AuditPeriod</code>)</td></tr>
+                <tr><td>3</td><td>Department</td><td><code>department</code></td><td><code>Topic.Department</code></td><td>Business unit / process owner under audit</td></tr>
+                <tr><td>4</td><td>Journal IDs</td><td><code>journalIds</code></td><td><code>Topic.JournalIds</code></td><td>Specific journal entry numbers tested</td></tr>
+                <tr><td>5</td><td>Exception IDs</td><td><code>exceptionIds</code></td><td><code>Topic.ExceptionIds</code></td><td>Audit exception tracking references</td></tr>
+                <tr><td>6</td><td>Findings</td><td><code>findings</code></td><td><code>Topic.Findings</code></td><td>Factual control failures or observations</td></tr>
+                <tr><td>7</td><td>Risk Level</td><td><code>riskLevel</code></td><td><code>Topic.RiskLevel</code></td><td>Severity rating (Critical / High / Medium / Low)</td></tr>
+                <tr><td>8</td><td>Supporting Evidence</td><td><code>supportingEvidence</code></td><td><code>Topic.SupportingEvidence</code></td><td>Documents inspected or missing</td></tr>
+                <tr><td>9</td><td>Recommendations</td><td><code>recommendations</code></td><td><code>Topic.Recommendations</code></td><td>Corrective actions proposed by audit</td></tr>
+                <tr><td>10</td><td>Management Response</td><td><code>managementResponse</code></td><td><code>Topic.ManagementResponse</code></td><td>Management commitment, owner, and target date</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 4.3 — Node 3: Set Variable Value (Construct <code>Topic.AuditPrompt</code>)</span>
+            <span class="step-badge">Prompt Construction</span>
+          </div>
+          <div class="step-grid">
+            <div class="step-label">Where to navigate</div><div>Click <strong>+</strong> below the Adaptive Card node → <strong>Variable management</strong> → <strong>Set a variable value</strong>.</div>
+            <div class="step-label">Set variable</div><div>Create a new Topic variable named <strong><code>Topic.AuditPrompt</code></strong> (Type: String).</div>
+            <div class="step-label">To value (Formula)</div><div>Switch the value box to <strong>Formula</strong> mode and paste the Power Fx <code>Concatenate</code> expression below.</div>
+            <div class="step-label">Why it is required</div><div><em>Create generative answers</em> takes one input prompt. Assembling all 10 card variables into <code>Topic.AuditPrompt</code> hands the AI a complete, structured factual brief.</div>
+          </div>
+          <div class="code-wrapper">
+            <div class="code-topbar"><span>Power Fx Formula for Topic.AuditPrompt</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><code>Concatenate(
+  "Draft a formal internal audit workpaper narrative using ONLY the factual information provided below. Do not invent any evidence, journal numbers, amounts, dates, or management statements.", Char(10), Char(10),
+  "Audit Title: ", Topic.AuditTitle, Char(10),
+  "Audit Period: ", Topic.AuditPeriod, Char(10),
+  "Department: ", Topic.Department, Char(10),
+  "Journal IDs: ", Topic.JournalIds, Char(10),
+  "Exception IDs: ", Topic.ExceptionIds, Char(10),
+  "Risk Level: ", Topic.RiskLevel, Char(10),
+  "Audit Findings: ", Topic.Findings, Char(10),
+  "Supporting Evidence: ", Topic.SupportingEvidence, Char(10),
+  "Recommendations: ", Topic.Recommendations, Char(10),
+  "Management Response: ", Topic.ManagementResponse
+)</code></pre>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 4.4 — Node 4: Create Generative Answers &amp; Save to Global Variable</span>
+            <span class="step-badge">10-Section Narrative</span>
+          </div>
+          <div class="step-grid">
+            <div class="step-label">Where to navigate</div><div>Click <strong>+</strong> below <em>Set a variable value</em> → <strong>Advanced</strong> → <strong>Generative answers</strong> (<em>Create generative answers</em>).</div>
+            <div class="step-label">Input</div><div>Select <code>{x}</code> → <strong><code>Topic.AuditPrompt</code></strong>.</div>
+            <div class="step-label">Custom Instructions</div><div>Click <strong>Edit</strong> under <em>Data sources</em> → ensure general knowledge is enabled as needed → paste the exact 10-section prompt below into <strong>Custom instructions</strong>.</div>
+            <div class="step-label">Save bot response as</div><div>Create a variable named <code>GeneratedAuditAnswer</code> → open its <strong>Properties</strong> → change Usage/Scope from <em>Topic</em> to <strong>Global (any topic can access)</strong> so it becomes <strong><code>Global.GeneratedAuditAnswer</code></strong> (or <code>bot.GeneratedAuditAnswer</code> depending on UI version). Keep <em>Send a message</em> checked to preview the narrative in chat.</div>
+          </div>
+          <div class="code-wrapper">
+            <div class="code-topbar"><span>Custom Instructions for 10-Section Audit Narrative</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><code>You are CloseGuard, an AI-powered Finance and Internal Audit Assistant.
+Generate a formal, factual, audit-ready workpaper narrative strictly based on the submitted audit details.
+
+Strict Evidence &amp; Accuracy Rules:
+- Use ONLY the facts, IDs, findings, evidence, risk rating, recommendations, and management response supplied in the prompt.
+- Do NOT invent journal details, dollar amounts, invoice numbers, dates, supporting evidence, or management statements.
+- If a detail is missing, write "Not specified in submitted audit inputs."
+
+Organize the output cleanly under these exact 10 numbered sections (plain text headings suitable for Microsoft Word):
+1. Executive Summary
+2. Audit Background
+3. Scope and Period
+4. Identified Exceptions
+5. Audit Findings
+6. Supporting Evidence
+7. Risk Assessment
+8. Recommendations
+9. Management Response
+10. Conclusion</code></pre>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 4.5 — Node 5: Add Condition Guard Before Flow 2</span>
+            <span class="step-badge">Error Guard</span>
+          </div>
+          <div class="step-grid">
+            <div class="step-label">Where to navigate</div><div>Click <strong>+</strong> below <em>Create generative answers</em> → <strong>Add a condition</strong>.</div>
+            <div class="step-label">Condition</div><div>Set condition to: <strong><code>Global.GeneratedAuditAnswer</code></strong> → <strong>is not blank</strong>.</div>
+            <div class="step-label">Else Branch</div><div>Add <strong>Send a message</strong>: <code>CloseGuard could not generate an audit narrative. Please verify your Generative AI settings and try submitting the form again.</code> Followed by <strong>End current topic</strong>.</div>
+            <div class="step-label">If Branch</div><div>Leave ready for <strong>Lab 5</strong>, where you will attach Flow 2 right inside this branch and click <strong>Save</strong>.</div>
+          </div>
+        </div>
+
+        <!-- CRITICAL TROUBLESHOOTING LESSON -->
+        <div id="troubleshooting-lesson" class="callout callout-danger" style="scroll-margin-top:80px;">
+          <div class="callout-title">⚠️ Critical Architecture Lesson: Why We Store <code>Global.GeneratedAuditAnswer</code> Instead of Passing <code>AuditPrompt</code></div>
+          <p>
+            During initial CloseGuard development, Topic 3 passed <code>AuditPrompt</code> directly into Flow 2's <code>AuditContent</code> input. As a result, the generated Word document contained the <strong>raw Adaptive Card field dump</strong> (<code>Audit Title: ... Department: ...</code>) rather than the polished 10-section audit narrative!
+          </p>
+          <p style="margin-bottom:0;">
+            <strong>Resolution:</strong> Always capture the output of <em>Create generative answers</em> in <strong><code>Global.GeneratedAuditAnswer</code></strong> and map <strong><code>Global.GeneratedAuditAnswer</code> → <code>AuditContent</code></strong> when calling Flow 2 in Lab 5.
+          </p>
+        </div>
+
+        <div class="diagram-card">
+          <svg viewBox="0 0 900 220" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Before and After Mapping Diagram">
+            <defs>
+              <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+              <marker id="arrGrn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/></marker>
+            </defs>
+            <!-- BEFORE -->
+            <text x="16" y="24" fill="#991b1b" font-size="13" font-weight="800">BEFORE (Incorrect — Raw Card Inputs Written to Word)</text>
+            <rect x="16" y="38" width="150" height="44" rx="6" fill="#fef2f2" stroke="#f87171"/><text x="91" y="64" text-anchor="middle" fill="#7f1d1d" font-size="12" font-weight="700">Adaptive Card</text>
+            <line x1="166" y1="60" x2="210" y2="60" stroke="#dc2626" stroke-width="2" marker-end="url(#arrRed)"/>
+            <rect x="212" y="38" width="175" height="44" rx="6" fill="#fef2f2" stroke="#f87171"/><text x="299" y="64" text-anchor="middle" fill="#7f1d1d" font-size="12" font-weight="700">Topic.AuditPrompt (Raw)</text>
+            <line x1="387" y1="60" x2="628" y2="60" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrRed)"/>
+            <text x="508" y="51" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="700">Wrongly mapped directly!</text>
+            <rect x="630" y="38" width="250" height="44" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/><text x="755" y="58" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="700">Flow 2: AuditContent</text><text x="755" y="74" text-anchor="middle" fill="#b91c1c" font-size="10.5">Word doc shows raw inputs</text>
+
+            <!-- AFTER -->
+            <text x="16" y="130" fill="#065f46" font-size="13" font-weight="800">AFTER (Corrected — Polished 10-Section AI Narrative Written to Word)</text>
+            <rect x="16" y="144" width="150" height="48" rx="6" fill="#ecfdf5" stroke="#34d399"/><text x="91" y="172" text-anchor="middle" fill="#065f46" font-size="12" font-weight="700">Adaptive Card</text>
+            <line x1="166" y1="168" x2="196" y2="168" stroke="#16a34a" stroke-width="2" marker-end="url(#arrGrn)"/>
+            <rect x="198" y="144" width="142" height="48" rx="6" fill="#ecfdf5" stroke="#34d399"/><text x="269" y="172" text-anchor="middle" fill="#065f46" font-size="12" font-weight="700">Topic.AuditPrompt</text>
+            <line x1="340" y1="168" x2="368" y2="168" stroke="#16a34a" stroke-width="2" marker-end="url(#arrGrn)"/>
+            <rect x="370" y="144" width="158" height="48" rx="6" fill="#d1fae5" stroke="#10b981"/><text x="449" y="165" text-anchor="middle" fill="#065f46" font-size="11.5" font-weight="700">Generative Answers</text><text x="449" y="181" text-anchor="middle" fill="#047857" font-size="10.5">Global.GeneratedAuditAnswer</text>
+            <line x1="528" y1="168" x2="628" y2="168" stroke="#16a34a" stroke-width="2.4" marker-end="url(#arrGrn)"/>
+            <text x="578" y="159" text-anchor="middle" fill="#15803d" font-size="11" font-weight="700">Correct mapping</text>
+            <rect x="630" y="144" width="250" height="48" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="755" y="165" text-anchor="middle" fill="#14532d" font-size="12" font-weight="700">Flow 2: AuditContent</text><text x="755" y="181" text-anchor="middle" fill="#166534" font-size="10.5">Word doc gets 10-section narrative!</text>
+          </svg>
+          <div class="diagram-caption">Figure 3: Before-and-After Variable Mapping Fix (AuditPrompt vs. Global.GeneratedAuditAnswer)</div>
+        </div>
+      </section>
+      <!-- LAB 5 -->
+      <section id="lab5" class="section-block">
+        <div class="section-header">
+          <span class="section-num">LAB 5</span>
+          <h2>Create &amp; Connect Power Automate Flow 2 (<code>CG - Audit Workpaper Generation</code>)</h2>
+        </div>
+
+        <div class="scenario-box">
+          <div class="scenario-col">
+            <div class="scenario-col-title">📌 Audit Business Scenario (What Flow 2 Does)</div>
+            <p>Auditors cannot deliver an audit report inside a chat bubble. They need a formatted Microsoft Word workpaper saved safely in OneDrive with a clickable link so reviewers can inspect, sign off, and archive it.</p>
+          </div>
+          <div class="scenario-col">
+            <div class="scenario-col-title">⚙️ Flow Architecture</div>
+            <p>Flow 2 receives <code>AuditTitle</code>, <code>AuditPeriod</code>, and <code>AuditContent</code> from Topic 3, merges them into your OneDrive Word template, saves the new <code>.docx</code> file, creates an organization share link, and returns <code>DocumentLink</code>.</p>
+          </div>
+        </div>
+
+        <div class="diagram-card">
+          <svg viewBox="0 0 920 110" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Power Automate Flow 2 Diagram">
+            <defs><marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker></defs>
+            <rect x="6" y="20" width="166" height="66" rx="8" fill="#0f172a"/><text x="89" y="45" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">When an agent calls flow</text><text x="89" y="63" text-anchor="middle" fill="#93c5fd" font-size="10">AuditTitle, AuditPeriod,</text><text x="89" y="76" text-anchor="middle" fill="#93c5fd" font-size="10">AuditContent</text>
+            <line x1="172" y1="53" x2="190" y2="53" stroke="#334155" stroke-width="2" marker-end="url(#arr3)"/>
+            <rect x="192" y="20" width="172" height="66" rx="8" fill="#eff6fc" stroke="#0078d4" stroke-width="1.6"/><text x="278" y="46" text-anchor="middle" fill="#004578" font-size="11" font-weight="700">Populate a Microsoft</text><text x="278" y="62" text-anchor="middle" fill="#004578" font-size="11" font-weight="700">Word template</text><text x="278" y="77" text-anchor="middle" fill="#475569" font-size="10">Word Online (Business)</text>
+            <line x1="364" y1="53" x2="382" y2="53" stroke="#334155" stroke-width="2" marker-end="url(#arr3)"/>
+            <rect x="384" y="20" width="152" height="66" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6"/><text x="460" y="47" text-anchor="middle" fill="#065f46" font-size="11" font-weight="700">Create file</text><text x="460" y="64" text-anchor="middle" fill="#047857" font-size="10">OneDrive /Workpapers</text><text x="460" y="78" text-anchor="middle" fill="#047857" font-size="10">.docx binary content</text>
+            <line x1="536" y1="53" x2="554" y2="53" stroke="#334155" stroke-width="2" marker-end="url(#arr3)"/>
+            <rect x="556" y="20" width="152" height="66" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.6"/><text x="632" y="47" text-anchor="middle" fill="#065f46" font-size="11" font-weight="700">Create share link</text><text x="632" y="64" text-anchor="middle" fill="#047857" font-size="10">Organization Scope</text><text x="632" y="78" text-anchor="middle" fill="#047857" font-size="10">Outputs Web URL</text>
+            <line x1="708" y1="53" x2="726" y2="53" stroke="#334155" stroke-width="2" marker-end="url(#arr3)"/>
+            <rect x="728" y="20" width="184" height="66" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/><text x="820" y="47" text-anchor="middle" fill="#3730a3" font-size="11" font-weight="700">Respond to the agent</text><text x="820" y="64" text-anchor="middle" fill="#4338ca" font-size="10">Output: DocumentLink</text><text x="820" y="78" text-anchor="middle" fill="#4338ca" font-size="10">(Web URL)</text>
+          </svg>
+          <div class="diagram-caption">Figure 4: Power Automate Flow 2 (<code>CG - Audit Workpaper Generation</code>)</div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 5.1 — Create Flow 2 &amp; Configure Trigger Inputs</span>
+            <span class="step-badge">Trigger</span>
+          </div>
+          <div class="step-grid">
+            <div class="step-label">Where to navigate</div><div>Open <code>https://make.powerautomate.com</code> in the <strong>same Environment</strong> as your CloseGuard agent → click <strong>Solutions</strong> → open or create a Solution (e.g., <code>CloseGuard_Solution</code>) → <strong>+ New</strong> → <strong>Automation</strong> → <strong>Cloud flow</strong> → <strong>Instant</strong> (click <em>Skip</em> if prompted).</div>
+            <div class="step-label">Flow Name</div><div>Rename the flow at the top left to: <code>CG - Audit Workpaper Generation</code></div>
+            <div class="step-label">Add Trigger</div><div>Click <strong>Add a trigger</strong> → search <strong>Microsoft Copilot Studio</strong> → select <strong>When an agent calls the flow</strong>.</div>
+            <div class="step-label">Add 3 Text Inputs</div><div>Click <strong>+ Add an input</strong> → <strong>Text</strong> three times:<br>1. <code>AuditTitle</code><br>2. <code>AuditPeriod</code><br>3. <code>AuditContent</code></div>
+            <div class="step-label">What you should see</div><div>A Copilot Studio trigger exposing <code>AuditTitle</code>, <code>AuditPeriod</code>, and <code>AuditContent</code> as Dynamic Content.</div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 5.2 — Action 1: Populate a Microsoft Word Template</span>
+            <span class="step-badge">Word Online (Business)</span>
+          </div>
+          <div class="step-grid">
+            <div class="step-label">Where to navigate</div><div>Click <strong>+</strong> below the trigger → search <strong>Word Online (Business)</strong> → select <strong>Populate a Microsoft Word template</strong>.</div>
+            <div class="step-label">Select Template</div><div><strong>Location:</strong> <code>OneDrive for Business</code><br><strong>Document Library:</strong> <code>OneDrive</code><br><strong>File:</strong> Browse to <code>/CloseGuard/Templates/CloseGuard_Workpaper_Template.docx</code></div>
+            <div class="step-label">Map Content Controls</div><div>Once loaded, map the three detected Word fields:<br>• <code>AuditTitle</code> ← Dynamic Content <code>AuditTitle</code><br>• <code>AuditPeriod</code> ← Dynamic Content <code>AuditPeriod</code><br>• <code>AuditContent</code> ← Dynamic Content <code>AuditContent</code></div>
+            <div class="step-label">Why it is required</div><div>Merges the engagement header and AI-generated narrative cleanly into your formatted <code>.docx</code> layout.</div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 5.3 — Action 2: Create File in OneDrive for Business</span>
+            <span class="step-badge">OneDrive Storage</span>
+          </div>
+          <div class="step-grid">
+            <div class="step-label">Where to navigate</div><div>Click <strong>+</strong> below Word action → search <strong>OneDrive for Business</strong> → select <strong>Create file</strong>.</div>
+            <div class="step-label">Folder Path</div><div>Browse to <code>/CloseGuard/Workpapers</code> (or your environment's target workpapers folder).</div>
+            <div class="step-label">File Name</div><div>Switch to <strong>Expression</strong> and enter the safe timestamped filename expression below (avoids invalid characters such as <code>/</code> or <code>:</code> from Audit Titles).</div>
+            <div class="step-label">File Content</div><div>Select Dynamic Content <strong><code>Microsoft Word document</code></strong> (output from <em>Populate a Microsoft Word template</em>).</div>
+          </div>
+          <div class="code-wrapper">
+            <div class="code-topbar"><span>Power Automate Expression for Unique Safe Filename</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><code>concat('CloseGuard_Workpaper_', utcNow('yyyyMMdd_HHmmss'), '.docx')</code></pre>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 5.4 — Actions 3 &amp; 4: Create Share Link &amp; Respond to the Agent</span>
+            <span class="step-badge">Return DocumentLink</span>
+          </div>
+          <div class="step-grid">
+            <div class="step-label">Action 3 (Share Link)</div><div>Click <strong>+</strong> → <strong>OneDrive for Business</strong> → <strong>Create share link</strong>.<br>• <strong>File:</strong> Dynamic Content <code>Id</code> (from <em>Create file</em>)<br>• <strong>Link type:</strong> <code>Edit</code> (or <code>View</code>)<br>• <strong>Link scope:</strong> <code>Organization</code> (keeps audit files restricted to authenticated colleagues)</div>
+            <div class="step-label">Action 4 (Respond)</div><div>Click <strong>+</strong> → <strong>Microsoft Copilot Studio</strong> → <strong>Respond to the agent</strong>.<br>• Click <strong>+ Add an output</strong> → <strong>Text</strong><br>• <strong>Name:</strong> <code>DocumentLink</code><br>• <strong>Value:</strong> Dynamic Content <strong><code>Web URL</code></strong> (from <em>Create share link</em>)</div>
+            <div class="step-label">Sync Settings</div><div>Open <em>Respond to the agent</em> → <strong>Settings</strong> → verify <strong>Asynchronous response</strong> is <strong>Off</strong> so the link returns in real time.</div>
+            <div class="step-label">Save &amp; Standalone Test</div><div>Click <strong>Save</strong> and ensure the flow is <strong>Turned On / Published</strong>. Click <strong>Test</strong> → <strong>Manually</strong> → enter sample text for <code>AuditTitle</code>, <code>AuditPeriod</code>, and <code>AuditContent</code> → verify green checkmarks and confirm a <code>.docx</code> appears in <code>/CloseGuard/Workpapers</code>.</div>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 5.5 — Connect Flow 2 Inside Topic 3 &amp; Display <code>DocumentLink</code></span>
+            <span class="step-badge">Integration</span>
+          </div>
+          <div class="step-grid">
+            <div class="step-label">Where to navigate</div><div>Return to Copilot Studio → <strong>CloseGuard</strong> → <strong>Topics</strong> → <strong>Audit Report &amp; Workpaper Generation</strong> (Topic 3) → inside the <code>If Global.GeneratedAuditAnswer is not blank</code> branch (from Lab 4).</div>
+            <div class="step-label">Add Flow Action</div><div>Click <strong>+</strong> → <strong>Call an action</strong> (or <strong>Add a tool</strong> → <strong>Flow</strong>) → select <strong><code>CG - Audit Workpaper Generation</code></strong>.</div>
+            <div class="step-label">Map Inputs</div><div>• <code>AuditTitle</code> ← <strong><code>Topic.AuditTitle</code></strong><br>• <code>AuditPeriod</code> ← <strong><code>Topic.AuditPeriod</code></strong><br>• <code>AuditContent</code> ← <strong><code>Global.GeneratedAuditAnswer</code></strong> <em>(Verify you did NOT map <code>Topic.AuditPrompt</code>!)</em></div>
+            <div class="step-label">Map Output</div><div>Under Outputs, verify <code>DocumentLink</code> maps to <strong><code>Topic.DocumentLink</code></strong>.</div>
+            <div class="step-label">Final Message Node</div><div>Below the Flow 2 node, click <strong>+</strong> → <strong>Send a message</strong> and paste the confirmation text below, followed by <strong>Topic management</strong> → <strong>End current topic</strong> → click <strong>Save</strong>.</div>
+          </div>
+          <div class="code-wrapper">
+            <div class="code-topbar"><span>Final Confirmation Message in Topic 3</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><code>Your CloseGuard audit workpaper has been generated and saved to OneDrive.
+
+Audit Title: {Topic.AuditTitle}
+Audit Period: {Topic.AuditPeriod}
+Workpaper Link: {Topic.DocumentLink}
+
+Governance Reminder: Please open the Word workpaper, verify every section against primary audit evidence, and complete formal auditor sign-off before issuing.</code></pre>
+          </div>
+        </div>
+
+        <div class="screenshot-box">
+          <span>🖼️</span>
+          <div><strong>Screenshot Checkpoint:</strong> Topic 3 action card showing <code>AuditContent</code> mapped to <code>Global.GeneratedAuditAnswer</code> and Flow 2's run history showing all actions succeeded.</div>
+        </div>
+      </section>
+
+      <!-- LAB 6 -->
+      <section id="lab6" class="section-block">
+        <div class="section-header">
+          <span class="section-num">LAB 6</span>
+          <h2>End-to-End Testing &amp; Verification</h2>
+        </div>
+
+        <div class="scenario-box">
+          <div class="scenario-col">
+            <div class="scenario-col-title">📌 Audit Business Scenario</div>
+            <p>Walk through a complete real-world audit workflow: first investigating an anomalous journal entry (<code>JE-1025</code>) in Topic 2, then compiling the verified findings into a formal Word workpaper via Topic 3 and Flow 2.</p>
+          </div>
+          <div class="scenario-col">
+            <div class="scenario-col-title">✅ Success Criteria</div>
+            <p>Topic 2 delivers all 6 investigation sections and tracks a follow-up update; Topic 3 drafts the 10-section narrative; OneDrive contains a new <code>.docx</code> showing the polished narrative—not raw card fields.</p>
+          </div>
+        </div>
+
+        <h3>Scenario A — Topic 2: Journal Entry Exception Investigation (<code>JE-1025</code>)</h3>
+        <div class="card">
+          <p><strong>1. Refresh the Test Pane</strong> in Copilot Studio and enter this exact prompt:</p>
+          <div class="code-wrapper">
+            <div class="code-topbar"><span>Scenario A Initial Prompt</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><code>Journal entry JE-1025 has no supporting invoice, and the approval status is pending. Help me investigate this exception.</code></pre>
+          </div>
+          <p><strong>2. Expected Agent Output:</strong> Confirm CloseGuard replies with 6 clear sections (<em>Exception Summary</em>, <em>Possible Explanation</em>, <em>Risk Assessment</em>, <em>Evidence Required</em>, <em>Investigation Steps</em>, <em>Recommended Corrective Action</em>) plus the auditor validation reminder, without inventing fake invoice numbers or dollar figures.</p>
+          <p><strong>3. Test Evidence &amp; Management Response Tracking:</strong> When asked if you want to record an update, select <strong>Yes – add update or ask follow-up</strong> and enter:</p>
+          <div class="code-wrapper">
+            <div class="code-topbar"><span>Scenario A Follow-Up Update</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><code>Update on JE-1025: The preparer confirmed this was an $18,500 consulting accrual for December IT advisory services. Management response from the Controller: We will obtain the signed SOW and vendor invoice by Friday and complete ERP approval.</code></pre>
+          </div>
+          <p style="margin-bottom:0;">Confirm CloseGuard summarizes the update, identifies remaining evidence gaps (vendor invoice + completed ERP approval), and then select <strong>No – investigation complete</strong>.</p>
+        </div>
+
+        <h3>Scenario B — Topic 3 + Flow 2: Audit Workpaper Generation</h3>
+        <div class="card">
+          <p><strong>1. Trigger Topic 3</strong> by entering:</p>
+          <div class="code-wrapper">
+            <div class="code-topbar"><span>Scenario B Trigger Prompt</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><code>Generate audit workpaper</code></pre>
+          </div>
+          <p><strong>2. Enter Sample Audit Information into the Adaptive Card:</strong></p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Adaptive Card Field</th><th>Sample Value to Paste</th></tr></thead>
+              <tbody>
+                <tr><td><strong>1. Audit Title</strong></td><td><code>Q4 Month-End Journal Entry &amp; AP Controls Review</code></td></tr>
+                <tr><td><strong>2. Audit Period</strong></td><td><code>Q4 2026 (Oct 1 – Dec 31, 2026)</code></td></tr>
+                <tr><td><strong>3. Department</strong></td><td><code>Finance &amp; Accounts Payable</code></td></tr>
+                <tr><td><strong>4. Journal IDs</strong></td><td><code>JE-1025</code></td></tr>
+                <tr><td><strong>5. Exception IDs</strong></td><td><code>EXC-2026-014</code></td></tr>
+                <tr><td><strong>6. Findings</strong></td><td><code>Manual accrual journal entry JE-1025 ($18,500 for December IT advisory services) was recorded without an attached vendor invoice and remained in Pending Approval status at close.</code></td></tr>
+                <tr><td><strong>7. Risk Level</strong></td><td><code>High</code></td></tr>
+                <tr><td><strong>8. Supporting Evidence</strong></td><td><code>General Ledger manual journal export, ERP approval workflow log showing Pending status, preparer email confirmation; vendor invoice not yet provided.</code></td></tr>
+                <tr><td><strong>9. Recommendations</strong></td><td><code>Obtain signed SOW, vendor statement, or invoice prior to final sign-off; require system-enforced approval before manual accruals post to the General Ledger.</code></td></tr>
+                <tr><td><strong>10. Management Response</strong></td><td><code>Controller agreed to collect the signed SOW and vendor invoice and complete ERP approval before Jan 10, 2027.</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>3. Verify Generated Document &amp; OneDrive Storage:</strong></p>
+          <ol>
+            <li>Confirm CloseGuard outputs the structured <strong>10-section audit narrative</strong> (<em>Executive Summary</em> through <em>Conclusion</em>) and then posts the clickable <code>DocumentLink</code>.</li>
+            <li>Click the <code>DocumentLink</code> (or open OneDrive → <code>/CloseGuard/Workpapers/</code>) and open the newly generated <code>.docx</code> file.</li>
+            <li>Verify <strong>Audit Title</strong>, <strong>Audit Period</strong>, and <strong>Audit Narrative</strong> are populated cleanly—and confirm the body shows the polished 10-section narrative rather than raw Adaptive Card inputs.</li>
+          </ol>
+        </div>
+      </section>
+      <!-- PART 4: TECHNICAL EXPLANATIONS -->
+      <section id="part4" class="section-block">
+        <div class="section-header">
+          <span class="section-num">PART 4</span>
+          <h2>Technical Explanations (All 21 Components for Beginners)</h2>
+        </div>
+        <p>Every building block used in CloseGuard is explained below in plain language: what it is, why we use it, where it appears, a real-world analogy, and what breaks if it is misconfigured.</p>
+
+        <div class="tech-card">
+          <h4>1. Microsoft Copilot Studio</h4>
+          <div class="tech-grid">
+            <div class="tech-item"><strong>What it is</strong>A low-code Microsoft platform for building, testing, and publishing conversational AI agents.</div>
+            <div class="tech-item"><strong>Why we use it</strong>Lets finance and audit teams build guided forms, AI prompts, and workflow integrations without writing web code.</div>
+            <div class="tech-item"><strong>Where in CloseGuard</strong>Hosts the CloseGuard agent, Topic 2, Topic 3, variables, Adaptive Card, and Generative Answers nodes.</div>
+            <div class="tech-item"><strong>Real-world example</strong>Like the front reception desk of an audit department that greets users, hands out intake forms, and routes work to the back office.</div>
+            <div class="tech-item"><strong>If misconfigured</strong>Creating the agent in a different environment than Power Automate prevents CloseGuard from seeing Flow 2.</div>
+          </div>
+        </div>
+
+        <div class="tech-card">
+          <h4>2. Agents</h4>
+          <div class="tech-grid">
+            <div class="tech-item"><strong>What it is</strong>A specialized AI assistant configured with a Name, Description, Instructions, Knowledge, and Topics.</div>
+            <div class="tech-item"><strong>Why we use it</strong>Unifies CloseGuard's personality, factual audit rules, and workflows in one assistant.</div>
+            <div class="tech-item"><strong>Where in CloseGuard</strong><em>CloseGuard – AI-Powered Finance &amp; Internal Audit Assistant</em> configured in Lab 2.</div>
+            <div class="tech-item"><strong>Real-world example</strong>Like hiring a dedicated Junior Audit Assistant trained on your department's style guide and templates.</div>
+            <div class="tech-item"><strong>If misconfigured</strong>Missing instructions can cause overly casual answers or ungrounded assumptions.</div>
+          </div>
+        </div>
+
+        <div class="tech-card">
+          <h4>3. Topics</h4>
+          <div class="tech-grid">
+            <div class="tech-item"><strong>What it is</strong>Modular conversation paths inside an agent, each handling one focused workflow.</div>
+            <div class="tech-item"><strong>Why we use it</strong>Keeps exception investigation separate from workpaper generation so each flow stays clean and maintainable.</div>
+            <div class="tech-item"><strong>Where in CloseGuard</strong>Topic 2 (Investigation), Topic 3 (Workpaper Generation), and optional Topic 1 (Journal Review).</div>
+            <div class="tech-item"><strong>Real-world example</strong>Like separate chapters in an audit procedures binder—one for investigation, one for workpaper drafting.</div>
+            <div class="tech-item"><strong>If misconfigured</strong>Overlapping or turned-off topics prevent the agent from entering the right workflow.</div>
+          </div>
+        </div>
+
+        <div class="tech-card">
+          <h4>4. Trigger Phrases</h4>
+          <div class="tech-grid">
+            <div class="tech-item"><strong>What it is</strong>Sample phrases attached to a Topic's Trigger node that help match user messages to that Topic.</div>
+            <div class="tech-item"><strong>Why we use it</strong>Allows CloseGuard to recognize audit intent naturally (e.g., <em>"Create audit report"</em>).</div>
+            <div class="tech-item"><strong>Where in CloseGuard</strong>Top Trigger nodes of Topic 2 (Lab 3) and Topic 3 (Lab 4).</div>
+            <div class="tech-item"><strong>Real-world example</strong>Like voice commands on a smart assistant that launch the right skill immediately.</div>
+            <div class="tech-item"><strong>If misconfigured</strong>Too few or conflicting phrases cause the agent to hit the Fallback topic or open the wrong Topic.</div>
+          </div>
+        </div>
+
+        <div class="tech-card">
+          <h4>5. Message Nodes</h4>
+          <div class="tech-grid">
+            <div class="tech-item"><strong>What it is</strong>Canvas nodes (<em>Send a message</em>) that display text and variable values to the user.</div>
+            <div class="tech-item"><strong>Why we use it</strong>Delivers governance disclaimers, user guidance, and the final clickable OneDrive workpaper link.</div>
+            <div class="tech-item"><strong>Where in CloseGuard</strong>Opening notices in Topics 2 &amp; 3 and the final <code>{Topic.DocumentLink}</code> confirmation in Lab 5.</div>
+            <div class="tech-item"><strong>Real-world example</strong>Like a printed counter receipt showing your filing reference number and link.</div>
+            <div class="tech-item"><strong>If misconfigured</strong>Forgetting to insert the <code>{Topic.DocumentLink}</code> pill hides the generated file link from the auditor.</div>
+          </div>
+        </div>
+
+        <div class="tech-card">
+          <h4>6. Adaptive Cards</h4>
+          <div class="tech-grid">
+            <div class="tech-item"><strong>What it is</strong>Interactive JSON-powered mini-forms rendered directly inside chat.</div>
+            <div class="tech-item"><strong>Why we use it</strong>Collects all 10 audit fields at once instead of forcing 10 slow chat turns.</div>
+            <div class="tech-item"><strong>Where in CloseGuard</strong>Node 2 (<em>Ask with Adaptive Card</em>) in Topic 3 (Lab 4).</div>
+            <div class="tech-item"><strong>Real-world example</strong>Like completing a structured online intake form instead of answering 10 separate text messages.</div>
+            <div class="tech-item"><strong>If misconfigured</strong>Invalid JSON or missing <code>Action.Submit</code> stops the card from rendering or submitting.</div>
+          </div>
+        </div>
+
+        <div class="tech-card">
+          <h4>7. Variables</h4>
+          <div class="tech-grid">
+            <div class="tech-item"><strong>What it is</strong>Named containers holding values (text, choices, URLs) during a conversation.</div>
+            <div class="tech-item"><strong>Why we use it</strong>Stores what the auditor entered so later nodes and flows can reuse it.</div>
+            <div class="tech-item"><strong>Where in CloseGuard</strong><code>Topic.ExceptionDetails</code>, the 10 card variables (<code>Topic.AuditTitle</code>, etc.), <code>Topic.AuditPrompt</code>, and <code>Topic.DocumentLink</code>.</div>
+            <div class="tech-item"><strong>Real-world example</strong>Like labeled desk folders holding intake sheets while you draft a report.</div>
+            <div class="tech-item"><strong>If misconfigured</strong>Misnamed variables cause blank inputs in prompts or flows.</div>
+          </div>
+        </div>
+
+        <div class="tech-card">
+          <h4>8. Global Variables</h4>
+          <div class="tech-grid">
+            <div class="tech-item"><strong>What it is</strong>Variables scoped across all topics in a session (<code>Global.*</code> / <code>bot.*</code>).</div>
+            <div class="tech-item"><strong>Why we use it</strong>Keeps key generated artifacts accessible across topics and preserves them reliably for downstream flows.</div>
+            <div class="tech-item"><strong>Where in CloseGuard</strong><code>Global.GeneratedAuditAnswer</code> storing the 10-section audit narrative from <em>Create generative answers</em>.</div>
+            <div class="tech-item"><strong>Real-world example</strong>Like a shared engagement whiteboard visible to everyone working on the audit, not locked in one drawer.</div>
+            <div class="tech-item"><strong>If misconfigured</strong>Saving to the wrong variable or omitting it from Flow 2 leaves the Word file without AI narrative.</div>
+          </div>
+        </div>
+
+        <div class="tech-card">
+          <h4>9. Set Variable Nodes</h4>
+          <div class="tech-grid">
+            <div class="tech-item"><strong>What it is</strong>A node (<em>Set a variable value</em>) that assigns text or a Power Fx formula to a variable.</div>
+            <div class="tech-item"><strong>Why we use it</strong>Combines 10 separate Adaptive Card variables into one unified prompt string.</div>
+            <div class="tech-item"><strong>Where in CloseGuard</strong>Node 3 of Topic 3, assembling <code>Topic.AuditPrompt</code> via <code>Concatenate(...)</code>.</div>
+            <div class="tech-item"><strong>Real-world example</strong>Like stapling 10 individual sticky notes into one organized briefing memo.</div>
+            <div class="tech-item"><strong>If misconfigured</strong>Missing a variable in the formula omits that audit detail from the generated narrative.</div>
+          </div>
+        </div>
+
+        <div class="tech-card">
+          <h4>10. Generative Answers</h4>
+          <div class="tech-grid">
+            <div class="tech-item"><strong>What it is</strong>An AI node (<em>Create generative answers</em>) that drafts grounded responses using an input query, custom instructions, and knowledge sources.</div>
+            <div class="tech-item"><strong>Why we use it</strong>Turns brief auditor inputs into 6-part investigation guidance (Topic 2) and 10-section audit narratives (Topic 3).</div>
+            <div class="tech-item"><strong>Where in CloseGuard</strong>Node 3 of Topic 2 and Node 4 of Topic 3.</div>
+            <div class="tech-item"><strong>Real-world example</strong>Like handing factual notes and an outline to an audit report writer who drafts clean prose without inventing facts.</div>
+            <div class="tech-item"><strong>If misconfigured</strong>Pointing Input to the wrong variable or leaving general knowledge disabled causes blank or off-topic replies.</div>
+          </div>
+        </div>
+
+        <div class="tech-card">
+          <h4>11. Prompt Construction</h4>
+          <div class="tech-grid">
+            <div class="tech-item"><strong>What it is</strong>Structuring facts, formatting headings, and anti-hallucination constraints into clear AI input text.</div>
+            <div class="tech-item"><strong>Why we use it</strong>Controls output structure (exact 6 or 10 sections) and enforces strict audit accuracy.</div>
+            <div class="tech-item"><strong>Where in CloseGuard</strong><code>Topic.AuditPrompt</code> assembly plus Custom Instructions inside Topics 2 &amp; 3.</div>
+            <div class="tech-item"><strong>Real-world example</strong>Like giving an analyst a checklist of required headings and the exact rule "do not guess missing numbers."</div>
+            <div class="tech-item"><strong>If misconfigured</strong>Unstructured prompts produce inconsistent headings or speculative statements.</div>
+          </div>
+        </div>
+
+        <div class="tech-card">
+          <h4>12. Power Automate</h4>
+          <div class="tech-grid">
+            <div class="tech-item"><strong>What it is</strong>Microsoft's cloud workflow engine connecting Microsoft 365 apps and Copilot Studio.</div>
+            <div class="tech-item"><strong>Why we use it</strong>Handles back-office document creation (Word templates, OneDrive files, share links) that chat alone cannot perform.</div>
+            <div class="tech-item"><strong>Where in CloseGuard</strong>Hosts Flow 2 (<code>CG - Audit Workpaper Generation</code>) and optional Flow 1.</div>
+            <div class="tech-item"><strong>Real-world example</strong>Like the back-office clerk who types approved text onto official letterhead and files it in the cabinet.</div>
+            <div class="tech-item"><strong>If misconfigured</strong>Unpublished flows or flows in the wrong environment fail to run from Copilot Studio.</div>
+          </div>
+        </div>
+
+        <div class="tech-card">
+          <h4>13. Cloud Flows</h4>
+          <div class="tech-grid">
+            <div class="tech-item"><strong>What it is</strong>Workflows executing in Microsoft's cloud service rather than on a user's local desktop.</div>
+            <div class="tech-item"><strong>Why we use it</strong>Works reliably anytime any auditor uses CloseGuard from any browser or Teams client.</div>
+            <div class="tech-item"><strong>Where in CloseGuard</strong>Both Flow 2 and optional Flow 1 are solution-aware cloud flows.</div>
+            <div class="tech-item"><strong>Real-world example</strong>An automated 24/7 cloud print-and-archive desk.</div>
+            <div class="tech-item"><strong>If misconfigured</strong>Turning a flow off stops Copilot Studio from invoking it.</div>
+          </div>
+        </div>
+
+        <div class="tech-card">
+          <h4>14. Agent-Triggered Flows</h4>
+          <div class="tech-grid">
+            <div class="tech-item"><strong>What it is</strong>Flows starting with <em>When an agent calls the flow</em> and ending with <em>Respond to the agent</em>.</div>
+            <div class="tech-item"><strong>Why we use it</strong>Creates a real-time two-way handoff between chat and OneDrive/Word automation.</div>
+            <div class="tech-item"><strong>Where in CloseGuard</strong>Flow 2 (<code>CG - Audit Workpaper Generation</code>) and optional Flow 1.</div>
+            <div class="tech-item"><strong>Real-world example</strong>Handing an order slip to the kitchen and waiting briefly for the finished tray to come back.</div>
+            <div class="tech-item"><strong>If misconfigured</strong>Missing <em>Respond to the agent</em> or exceeding 100 seconds causes timeouts or missing links.</div>
+          </div>
+        </div>
+
+        <div class="tech-card">
+          <h4>15. Flow Inputs and Outputs</h4>
+          <div class="tech-grid">
+            <div class="tech-item"><strong>What it is</strong>Named parameters received by the trigger (Inputs) and returned by <em>Respond to the agent</em> (Outputs).</div>
+            <div class="tech-item"><strong>Why we use it</strong>Defines the clean data contract between Topic 3 and Flow 2.</div>
+            <div class="tech-item"><strong>Where in CloseGuard</strong>Flow 2 Inputs: <code>AuditTitle</code>, <code>AuditPeriod</code>, <code>AuditContent</code>. Output: <code>DocumentLink</code>.</div>
+            <div class="tech-item"><strong>Real-world example</strong>Labeled boxes on a courier slip (<em>To, Period, Report Text</em>) and the returned tracking link.</div>
+            <div class="tech-item"><strong>If misconfigured</strong>Passing <code>Topic.AuditPrompt</code> into <code>AuditContent</code> writes raw card data instead of AI prose.</div>
+          </div>
+        </div>
+
+        <div class="tech-card">
+          <h4>16. Excel Online (Business) Connector</h4>
+          <div class="tech-grid">
+            <div class="tech-item"><strong>What it is</strong>Power Automate connector interacting with Excel tables in OneDrive/SharePoint via Microsoft Graph.</div>
+            <div class="tech-item"><strong>Why we use it</strong>Used in optional Flow 1 to read rows from the <code>JournalEntries</code> table.</div>
+            <div class="tech-item"><strong>Where in CloseGuard</strong>Optional Part 6 only (not used in working Topic 2 or Topic 3).</div>
+            <div class="tech-item"><strong>Real-world example</strong>An automated clerk opening an Excel workbook to extract rows flagged "Pending."</div>
+            <div class="tech-item"><strong>If misconfigured</strong>Rapid calls or querying newly created files can trigger Graph <code>HTTP 429 – TooManyRequests</code> on <code>GetTable</code>.</div>
+          </div>
+        </div>
+
+        <div class="tech-card">
+          <h4>17. OneDrive for Business</h4>
+          <div class="tech-grid">
+            <div class="tech-item"><strong>What it is</strong>Microsoft 365's enterprise cloud file storage and sharing service.</div>
+            <div class="tech-item"><strong>Why we use it</strong>Hosts the Word template, archives generated workpapers, and supplies tenant-scoped sharing links.</div>
+            <div class="tech-item"><strong>Where in CloseGuard</strong><code>/CloseGuard/Templates</code> and <code>/CloseGuard/Workpapers</code> in Labs 1 &amp; 5.</div>
+            <div class="tech-item"><strong>Real-world example</strong>A secure corporate filing room in the cloud.</div>
+            <div class="tech-item"><strong>If misconfigured</strong>Moving the template breaks Flow 2; choosing <em>Anonymous</em> link scope violates audit privacy.</div>
+          </div>
+        </div>
+
+        <div class="tech-card">
+          <h4>18. Word Templates</h4>
+          <div class="tech-grid">
+            <div class="tech-item"><strong>What it is</strong>A <code>.docx</code> file containing named Plain Text Content Controls acting as dynamic placeholders.</div>
+            <div class="tech-item"><strong>Why we use it</strong>Guarantees every generated workpaper shares consistent audit headers, fonts, and disclaimers.</div>
+            <div class="tech-item"><strong>Where in CloseGuard</strong><code>CloseGuard_Workpaper_Template.docx</code> populated in Flow 2.</div>
+            <div class="tech-item"><strong>Real-world example</strong>Pre-printed corporate audit stationery with labeled fill-in fields.</div>
+            <div class="tech-item"><strong>If misconfigured</strong>Saving as <code>.dotx</code> or using Rich Text controls causes Flow 2 template errors.</div>
+          </div>
+        </div>
+
+        <div class="tech-card">
+          <h4>19. Dynamic Content</h4>
+          <div class="tech-grid">
+            <div class="tech-item"><strong>What it is</strong>Clickable runtime tokens in Power Automate representing outputs from earlier steps.</div>
+            <div class="tech-item"><strong>Why we use it</strong>Passes live values (such as <code>AuditContent</code>, file binary, and <code>Web URL</code>) automatically.</div>
+            <div class="tech-item"><strong>Where in CloseGuard</strong>Throughout Flow 2 (trigger → Word → OneDrive → Share link → Respond to agent).</div>
+            <div class="tech-item"><strong>Real-world example</strong>Mail-merge placeholders that automatically swap in each engagement's real title and link.</div>
+            <div class="tech-item"><strong>If misconfigured</strong>Typing literal text instead of selecting a Dynamic Content token outputs static words instead of real links.</div>
+          </div>
+        </div>
+
+        <div class="tech-card">
+          <h4>20. Data Mapping</h4>
+          <div class="tech-grid">
+            <div class="tech-item"><strong>What it is</strong>Connecting each source variable or output field to its exact destination parameter.</div>
+            <div class="tech-item"><strong>Why we use it</strong>Ensures the right data travels from Adaptive Card → Prompt → Global Narrative → Flow 2 → Word.</div>
+            <div class="tech-item"><strong>Where in CloseGuard</strong>Adaptive Card outputs (Lab 4), Flow 2 inputs in Topic 3 (Lab 5), and Word Content Controls (Lab 5).</div>
+            <div class="tech-item"><strong>Real-world example</strong>Plugging labeled audio/video cables into matching ports so the right signal reaches the screen.</div>
+            <div class="tech-item"><strong>If misconfigured</strong>Crossed mappings—like <code>AuditPrompt</code> → <code>AuditContent</code>—produce raw input dumps in Word.</div>
+          </div>
+        </div>
+
+        <div class="tech-card">
+          <h4>21. JSON and Adaptive Card Schemas</h4>
+          <div class="tech-grid">
+            <div class="tech-item"><strong>What it is</strong>JSON is structured key-value text; the Adaptive Card schema defines valid form controls and version rules.</div>
+            <div class="tech-item"><strong>Why we use it</strong>Copilot Studio reads the JSON blueprint to render interactive fields and submit buttons.</div>
+            <div class="tech-item"><strong>Where in CloseGuard</strong>The Card Payload Editor inside Topic 3's <em>Ask with Adaptive Card</em> node.</div>
+            <div class="tech-item"><strong>Real-world example</strong>An architectural blueprint specifying exact dimensions and labels for every box on a form.</div>
+            <div class="tech-item"><strong>If misconfigured</strong>A single missing comma, duplicate <code>id</code>, or unsupported version breaks card rendering.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PART 5: TROUBLESHOOTING GUIDE -->
+      <section id="part5" class="section-block">
+        <div class="section-header">
+          <span class="section-num">PART 5</span>
+          <h2>Troubleshooting Guide (All 11 Issues)</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:18%;">Issue</th>
+                <th style="width:24%;">Possible Causes</th>
+                <th style="width:20%;">How to Identify</th>
+                <th style="width:24%;">Recommended Fix</th>
+                <th style="width:14%;">How to Verify</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Topic not triggering</strong></td>
+                <td>Topic toggled Off; unsaved changes; prompt doesn't match trigger phrases or Topic Description.</td>
+                <td>Agent hits <em>Fallback</em> topic or opens the wrong topic in Activity Map.</td>
+                <td>Turn topic <strong>On</strong>, click <strong>Save</strong>, add clear Trigger phrases and Topic Description.</td>
+                <td>Refresh test chat and send exact trigger phrase (e.g., <code>Generate audit workpaper</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>2. Adaptive Card not displaying</strong></td>
+                <td>Invalid JSON syntax; missing <code>Action.Submit</code>; unsupported schema version (&gt; 1.5 in some channels).</td>
+                <td>Red syntax error in Card Payload Editor or skipped card in test pane.</td>
+                <td>Paste validated v1.5 JSON from Lab 4; verify brackets, commas, and <code>Action.Submit</code>.</td>
+                <td>Re-save Topic 3, refresh chat, and confirm all 10 fields render cleanly.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Card values not captured correctly</strong></td>
+                <td>Duplicate or missing JSON <code>id</code> attributes; stale node output bindings.</td>
+                <td>Submit fails or Variables watcher shows wrong/missing field values.</td>
+                <td>Ensure all 10 JSON <code>id</code>s are unique; re-save card and verify all 10 output variables appear.</td>
+                <td>Submit Scenario B and inspect Copilot Studio's <em>Variables</em> pane.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Variables showing blank values</strong></td>
+                <td><code>Set variable</code> formula references wrong variable names or plain text instead of <code>{x}</code> pills.</td>
+                <td>Variables pane shows <code>Topic.AuditPrompt</code> blank or containing literal variable names.</td>
+                <td>Switch Node 3 to <strong>Formula</strong> mode and paste the exact <code>Concatenate(...)</code> formula from Lab 4.</td>
+                <td>Re-run Topic 3 and verify <code>Topic.AuditPrompt</code> holds all 10 lines.</td>
+              </tr>
+              <tr>
+                <td><strong>5. Generative answers producing unexpected output</strong></td>
+                <td>Node Input left as <code>System.Activity.Text</code>; general knowledge disabled with no files; missing custom instructions.</td>
+                <td>AI replies <em>"I couldn't find an answer"</em>, omits headings, or guesses details.</td>
+                <td>Set Input to <code>Topic.AuditPrompt</code> (or <code>Topic.ExceptionDetails</code>), enable general knowledge as needed, paste Custom Instructions.</td>
+                <td>Run Scenario A/B and confirm 6 or 10 sections appear grounded strictly in input facts.</td>
+              </tr>
+              <tr>
+                <td><strong>6. Global variable not receiving generated content</strong></td>
+                <td>Output saved to a local variable instead of <code>Global.GeneratedAuditAnswer</code>; scope left as Topic; AI node returned empty.</td>
+                <td>Condition node takes <code>Else</code> branch or Variables watcher shows <code>Global.GeneratedAuditAnswer</code> blank.</td>
+                <td>Bind <em>Save bot response as</em> to <code>Global.GeneratedAuditAnswer</code> and set Usage/Scope to <strong>Global</strong>.</td>
+                <td>Run Topic 3 and verify <code>Global.GeneratedAuditAnswer</code> holds the full narrative.</td>
+              </tr>
+              <tr>
+                <td><strong>7. Incorrect Power Automate input mapping</strong> <em>(Known Issue)</em></td>
+                <td>Flow 2's <code>AuditContent</code> mapped to raw <code>Topic.AuditPrompt</code> instead of <code>Global.GeneratedAuditAnswer</code>.</td>
+                <td>Generated Word document contains raw card inputs (<code>Audit Title: ...</code>) instead of AI prose.</td>
+                <td>Open Topic 3's Flow 2 action node and remap <code>AuditContent</code> ← <strong><code>Global.GeneratedAuditAnswer</code></strong>.</td>
+                <td>Re-run Scenario B and open the new <code>.docx</code> in OneDrive to confirm 10-section prose.</td>
+              </tr>
+              <tr>
+                <td><strong>8. Flow failing to trigger</strong></td>
+                <td>Flow 2 in different environment than agent; flow not in a Solution or Turned Off; expired connector auth; 100s timeout.</td>
+                <td>Flow missing from <em>Call an action</em> list or chat shows <em>FlowActionBadRequest</em> / error.</td>
+                <td>Confirm matching environment, Turn On/Publish flow, re-authenticate OneDrive &amp; Word connections.</td>
+                <td>Run manual test in Power Automate first, then re-test inside Topic 3.</td>
+              </tr>
+              <tr>
+                <td><strong>9. Word document not generated</strong></td>
+                <td>Template is <code>.dotx</code>/<code>.docm</code> instead of <code>.docx</code>; Rich Text controls used; missing Premium license; invalid filename characters (<code>/</code>, <code>:</code>).</td>
+                <td>Flow 2 run history shows red X on <em>Populate a Microsoft Word template</em> or <em>Create file</em>.</td>
+                <td>Use downloaded <code>CloseGuard_Workpaper_Template.docx</code>, verify Word Online license, use <code>utcNow()</code> filename expression.</td>
+                <td>Re-run Flow 2 and confirm green checkmarks and new <code>.docx</code> in <code>/CloseGuard/Workpapers</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>10. Document link not returned</strong></td>
+                <td><code>Respond to the agent</code> missing <code>DocumentLink</code> or <code>Web URL</code>; Topic 3 message omits <code>{Topic.DocumentLink}</code>; org policy blocks Anonymous links.</td>
+                <td>File exists in OneDrive, but chat link is blank or <em>Create share link</em> fails.</td>
+                <td>Set <em>Link scope</em> to <code>Organization</code>, map <code>Web URL</code> → <code>DocumentLink</code>, insert <code>{Topic.DocumentLink}</code> in Topic 3 message.</td>
+                <td>Run Scenario B and click the returned URL in chat to open the file.</td>
+              </tr>
+              <tr>
+                <td><strong>11. Excel Online Business HTTP 429 – TooManyRequests / Graph <code>GetTable</code></strong> <em>(Optional Flow 1)</em></td>
+                <td>Microsoft Graph rate throttling; calling <code>List rows present in a table</code> milliseconds after <code>Create file</code> on a brand-new workbook.</td>
+                <td>Flow 1 fails at <em>List rows present in a table</em> with status <code>429 TooManyRequests</code> on <code>GetTable</code>.</td>
+                <td>Keep Topic 1 optional; add 15–30s Delay after <code>Create file</code>, configure exponential Retry Policy, or test Fixed-Workbook design (Part 6).</td>
+                <td>If testing in an eligible tenant, re-run Flow 1 with sample workbook and check for HTTP 200.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <!-- PART 6: ADDITIONAL / OPTIONAL SECTION: TOPIC 1 AND FLOW 1 -->
+      <section id="part6" class="section-block">
+        <div class="section-header">
+          <span class="section-num" style="background:#d97706;">OPTIONAL</span>
+          <h2>Additional Extension: Topic 1 &amp; Flow 1 (<code>CG - Journal Entry Analysis</code>)</h2>
+        </div>
+
+        <div class="callout callout-warn">
+          <div class="callout-title">⚠️ Optional Advanced Section — Not Required to Complete the Main Lab</div>
+          <p style="margin-bottom:0;">
+            Topic 1 and Flow 1 are documented here as an optional extension. In the reference environment, Flow 1 encountered an <strong><code>HTTP 429 – TooManyRequests</code></strong> error during the Microsoft Graph <strong><code>GetTable</code></strong> operation when reading Excel rows, which prevented end-to-end Excel reading from completing. Because service throttling, permissions, and connector limits vary across Microsoft 365 tenants, attempt this section only as an optional exercise after completing Labs 1–6.
+          </p>
+        </div>
+
+        <div class="scenario-box">
+          <div class="scenario-col">
+            <div class="scenario-col-title">📌 Audit Business Scenario (Journal Entry Screening)</div>
+            <p>Before investigating individual items in Topic 2, auditors often receive a batch Excel export of journal entries and want to flag exceptions automatically: missing supporting documents, pending/rejected approvals, same preparer &amp; approver (SoD conflict), high-value entries, and duplicate references.</p>
+          </div>
+          <div class="scenario-col">
+            <div class="scenario-col-title">📊 Required Excel Structure</div>
+            <p>The uploaded workbook must store rows inside a formatted Excel Table named <strong><code>JournalEntries</code></strong>. You can download our pre-formatted sample workbook (<code>CloseGuard_JournalEntries_Sample.xlsx</code>) in the <a href="#downloads">Assets section</a>.</p>
+          </div>
+        </div>
+
+        <h3>6.1 Flow 1 Architecture — <code>CG - Journal Entry Analysis</code></h3>
+        <div class="diagram-card">
+          <svg viewBox="0 0 920 115" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flow 1 Architecture Diagram">
+            <defs><marker id="arr4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker></defs>
+            <rect x="6" y="20" width="160" height="68" rx="8" fill="#0f172a"/><text x="86" y="47" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">1. When an agent</text><text x="86" y="63" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">calls the flow</text><text x="86" y="79" text-anchor="middle" fill="#93c5fd" font-size="10">Copilot Studio Trigger</text>
+            <line x1="166" y1="54" x2="184" y2="54" stroke="#334155" stroke-width="2" marker-end="url(#arr4)"/>
+            <rect x="186" y="20" width="155" height="68" rx="8" fill="#eff6fc" stroke="#0078d4" stroke-width="1.5"/><text x="263" y="48" text-anchor="middle" fill="#004578" font-size="11" font-weight="700">2. Create file</text><text x="263" y="65" text-anchor="middle" fill="#334155" font-size="10">OneDrive for Business</text><text x="263" y="79" text-anchor="middle" fill="#334155" font-size="10">Saves uploaded .xlsx</text>
+            <line x1="341" y1="54" x2="359" y2="54" stroke="#334155" stroke-width="2" marker-end="url(#arr4)"/>
+            <rect x="361" y="20" width="205" height="68" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/><text x="463" y="45" text-anchor="middle" fill="#991b1b" font-size="11" font-weight="700">3. List rows present in table</text><text x="463" y="61" text-anchor="middle" fill="#b91c1c" font-size="10">Table: JournalEntries</text><text x="463" y="77" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="700">HTTP 429 on Graph GetTable</text>
+            <line x1="566" y1="54" x2="584" y2="54" stroke="#334155" stroke-width="2" marker-end="url(#arr4)"/>
+            <rect x="586" y="20" width="146" height="68" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/><text x="659" y="48" text-anchor="middle" fill="#92400e" font-size="11" font-weight="700">4. Filter array</text><text x="659" y="65" text-anchor="middle" fill="#b45309" font-size="10">Isolate control</text><text x="659" y="79" text-anchor="middle" fill="#b45309" font-size="10">exception rows</text>
+            <line x1="732" y1="54" x2="750" y2="54" stroke="#334155" stroke-width="2" marker-end="url(#arr4)"/>
+            <rect x="752" y="20" width="160" height="68" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/><text x="832" y="48" text-anchor="middle" fill="#3730a3" font-size="11" font-weight="700">5. Respond to agent</text><text x="832" y="65" text-anchor="middle" fill="#4338ca" font-size="10">Returns flagged</text><text x="832" y="79" text-anchor="middle" fill="#4338ca" font-size="10">exceptions to Topic 1</text>
+          </svg>
+          <div class="diagram-caption">Figure 5: Optional Flow 1 (<code>CG - Journal Entry Analysis</code>) &amp; Microsoft Graph HTTP 429 Bottleneck</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Step</th><th>Action Name</th><th>Why It Was Included</th><th>What It Receives</th><th>What It Returns</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1</strong></td>
+                <td><code>When an agent calls the flow</code></td>
+                <td>Triggers Flow 1 when Topic 1 passes workbook upload data or review parameters.</td>
+                <td>File payload / metadata from Copilot Studio Topic 1.</td>
+                <td>Trigger inputs available as Dynamic Content.</td>
+              </tr>
+              <tr>
+                <td><strong>2</strong></td>
+                <td><code>Create file</code> <em>(OneDrive for Business)</em></td>
+                <td>Stores the uploaded Excel workbook in OneDrive so Excel Online can read it via Microsoft Graph.</td>
+                <td>Destination folder path, <code>.xlsx</code> filename, and binary file content.</td>
+                <td>OneDrive file <code>Id</code> and <code>Path</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>3</strong></td>
+                <td><code>List rows present in a table</code> <em>(Excel Online Business)</em></td>
+                <td>Reads structured rows from the <code>JournalEntries</code> table (up to 256 rows by default unless Pagination is enabled).</td>
+                <td>Location, Document Library, File (<code>Id</code> from Step 2), and Table name (<code>JournalEntries</code>).</td>
+                <td>Row array (<code>value</code>) — currently fails at Graph <code>GetTable</code> with <code>HTTP 429</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>4</strong></td>
+                <td><code>Filter array</code> <em>(Data Operation)</em></td>
+                <td>Filters out clean entries so only exceptions (missing support, pending/rejected approval, SoD conflict, high value, duplicates) return to the agent.</td>
+                <td><code>value</code> array from Step 3 + exception condition expression.</td>
+                <td>Filtered JSON array (<code>Body</code>) of flagged entries.</td>
+              </tr>
+              <tr>
+                <td><strong>5</strong></td>
+                <td><code>Respond to the agent</code></td>
+                <td>Sends the flagged journal exceptions back to Topic 1 so the auditor can review them and drill into Topic 2.</td>
+                <td>Formatted exception summary / JSON text output.</td>
+                <td>Output variable consumed in Topic 1 chat response.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>6.2 Understanding the HTTP 429 Error &amp; Alternative Fixed-Workbook Design</h3>
+        <div class="card">
+          <p><strong>Why HTTP 429 – TooManyRequests Occurs on <code>GetTable</code>:</strong> Calling <em>List rows present in a table</em> immediately after uploading a brand-new workbook via <em>Create file</em> forces Microsoft Graph to provision a fresh Excel workbook session while OneDrive/SharePoint indexing is still completing, or exceeds per-user/per-file Graph throttling windows.</p>
+          <p><strong>Alternative Fixed-Workbook Design &amp; Trade-Offs:</strong></p>
+          <ul>
+            <li><strong>Approach:</strong> Instead of uploading a new workbook per chat session (<em>Create file</em>), store one pre-existing <code>JournalEntries</code> workbook permanently in OneDrive/SharePoint and point Flow 1 directly to that fixed file ID.</li>
+            <li><strong>Pros:</strong> Eliminates dynamic file-creation timing collisions on <code>GetTable</code> and simplifies table metadata discovery.</li>
+            <li><strong>Cons / Trade-offs:</strong> Two auditors running tests simultaneously can overwrite each other's data; requires manually updating the OneDrive workbook before chatting; stale data risk if an auditor forgets to refresh the file; still subject to Graph 429 throttling under heavy concurrent loops.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- PART 7: VALIDATION CHECKLIST, CONCLUSION & REFERENCES -->
+      <section id="part7" class="section-block">
+        <div class="section-header">
+          <span class="section-num">PART 7</span>
+          <h2>Final Validation Checklist, Learning Outcomes &amp; References</h2>
+        </div>
+
+        <h3>7.1 Interactive Final Validation Checklist</h3>
+        <p>Check off each item as you verify your CloseGuard build (your progress saves automatically in your browser):</p>
+        <div class="card" style="padding:8px 16px;" id="checklistContainer">
+          <label class="check-row"><input type="checkbox" class="lab-check" data-id="c1"><span><strong>Lab 1:</strong> Created OneDrive <code>/CloseGuard/Templates</code> &amp; <code>/CloseGuard/Workpapers</code> and uploaded <code>CloseGuard_Workpaper_Template.docx</code>.</span></label>
+          <label class="check-row"><input type="checkbox" class="lab-check" data-id="c2"><span><strong>Lab 2:</strong> Created agent <code>CloseGuard – AI-Powered Finance &amp; Internal Audit Assistant</code> with Description, Instructions, and optional Knowledge Base <code>.docx</code>.</span></label>
+          <label class="check-row"><input type="checkbox" class="lab-check" data-id="c3"><span><strong>Lab 3 (Topic 2):</strong> Built <em>Exception Investigation &amp; Evidence Tracking</em> (no flow required) and tested <code>JE-1025</code> + follow-up loop.</span></label>
+          <label class="check-row"><input type="checkbox" class="lab-check" data-id="c4"><span><strong>Lab 4 (Topic 3):</strong> Built <em>Audit Report &amp; Workpaper Generation</em> with 10-field Adaptive Card, <code>Topic.AuditPrompt</code>, and 10-section output saved to <code>Global.GeneratedAuditAnswer</code>.</span></label>
+          <label class="check-row"><input type="checkbox" class="lab-check" data-id="c5"><span><strong>Lab 5 (Flow 2):</strong> Built and manually tested <code>CG - Audit Workpaper Generation</code> in the same environment, returning <code>DocumentLink</code>.</span></label>
+          <label class="check-row"><input type="checkbox" class="lab-check" data-id="c6"><span><strong>Critical Mapping:</strong> Connected Flow 2 inside Topic 3 mapping <code>Global.GeneratedAuditAnswer</code> (not <code>Topic.AuditPrompt</code>) to <code>AuditContent</code>.</span></label>
+          <label class="check-row"><input type="checkbox" class="lab-check" data-id="c7"><span><strong>Lab 6 (End-to-End):</strong> Verified Scenario A &amp; Scenario B end-to-end and opened the generated Word file in OneDrive to confirm polished 10-section narrative content.</span></label>
+        </div>
+
+        <h3>7.2 Conclusion &amp; Learning Outcomes</h3>
+        <div class="callout callout-success">
+          <div class="callout-title">🎓 What You Accomplished</div>
+          <ul style="margin-bottom:0;">
+            <li>Understood how CloseGuard separates conversational investigation (<strong>Topic 2</strong>) from structured narrative drafting and document automation (<strong>Topic 3 + Flow 2</strong>).</li>
+            <li>Configured an enterprise Copilot Studio agent in exact sequence (<strong>Name → Description → Instructions → Knowledge → Topics</strong>) with anti-fabrication audit guardrails.</li>
+            <li>Built a 10-field Adaptive Card form, assembled prompt variables, captured AI output in a global variable (<code>Global.GeneratedAuditAnswer</code>), and eliminated the raw-input Word mapping bug.</li>
+            <li>Connected a solution-aware Power Automate flow to populate a Word template in OneDrive and deliver a live <code>DocumentLink</code> back in chat.</li>
+          </ul>
+        </div>
+
+        <h3>7.3 Official Microsoft Learn References</h3>
+        <ul>
+          <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-variables" target="_blank" rel="noopener">Work with variables in Microsoft Copilot Studio</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-generative-answers" target="_blank" rel="noopener">Add a generative answers node in Copilot Studio</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-adaptive-cards" target="_blank" rel="noopener">Use Adaptive Cards in Copilot Studio</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-adaptive-cards-ask" target="_blank" rel="noopener">Ask questions with Adaptive Cards</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-flow" target="_blank" rel="noopener">Agent flows overview in Copilot Studio</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-flow-call" target="_blank" rel="noopener">Call an agent flow from an agent</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/connectors/wordonlinebusiness/" target="_blank" rel="noopener">Word Online (Business) Connector Reference</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/connectors/onedriveforbusiness/" target="_blank" rel="noopener">OneDrive for Business Connector Reference</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/connectors/excelonlinebusiness/" target="_blank" rel="noopener">Excel Online (Business) Connector Reference</a></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Scroll Progress Bar & Active Sidebar Link
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      document.getElementById('scroll-progress').style.width = pct + '%';
+
+      const sections = document.querySelectorAll('.section-block');
+      let currentId = '';
+      sections.forEach(sec => {
+        if (scrollTop >= sec.offsetTop - 120) {
+          currentId = sec.getAttribute('id');
+        }
+      });
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+      });
+    });
+
+    // Sidebar Filter
+    function filterNav() {
+      const q = document.getElementById('navSearch').value.toLowerCase();
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.style.display = link.textContent.toLowerCase().includes(q) ? 'flex' : 'none';
+      });
+    }
+
+    // Copy Code Button
+    function copyCode(btn) {
+      const pre = btn.closest('.code-wrapper').querySelector('pre');
+      navigator.clipboard.writeText(pre.innerText).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    }
+
+    // Persistent Validation Checklist
+    const checks = document.querySelectorAll('.lab-check');
+    function updateChecklistProgress() {
+      const total = checks.length;
+      const done = Array.from(checks).filter(c => c.checked).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progressBar').style.width = pct + '%';
+      document.getElementById('progressText').textContent = pct + '%';
+    }
+    checks.forEach(chk => {
+      const key = 'closeguard_lab_' + chk.dataset.id;
+      chk.checked = localStorage.getItem(key) === 'true';
+      chk.addEventListener('change', () => {
+        localStorage.setItem(key, chk.checked);
+        updateChecklistProgress();
+      });
+    });
+    updateChecklistProgress();
+  </script>
+</body>
+</html>

@@ -58,6 +58,7 @@
 * **Lab 14 — Microsoft Workflows Lab Guide:** [`lab14_microsoft_workflows_automation.html`](https://archita14singh.github.io/sharing/powerautomate%20and%20copilot%20studio/lab14_microsoft_workflows_automation.html)
 
 ### 6. 📋 Executive Architecture & Training Guides
+* **CloseGuard – AI-Powered Finance & Internal Audit Assistant (Hands-On Lab Guide):** [`CloseGuard_Hands_On_Lab_Guide.html`](https://archita14singh.github.io/sharing/CloseGuard_Hands_On_Lab_Guide.html) • [Markdown](https://github.com/Archita14Singh/sharing/blob/main/CloseGuard_Hands_On_Lab_Guide.md) • [Assets Folder](https://github.com/Archita14Singh/sharing/tree/main/closeguard-assets)
 * **Finance & Internal Audit Assistant Training Guide:** [`Finance_Internal_Audit_Assistant_Training_Guide.html`](https://archita14singh.github.io/sharing/Finance_Internal_Audit_Assistant_Training_Guide.html)
 * **Internal Audit & Risk Assistant Implementation Guide:** [`Internal_Audit_Risk_Assistant_Implementation_Guide.html`](https://archita14singh.github.io/sharing/Internal_Audit_Risk_Assistant_Implementation_Guide.html)
 
