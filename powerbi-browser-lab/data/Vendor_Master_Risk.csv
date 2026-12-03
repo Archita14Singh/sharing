@@ -1,0 +1,16 @@
+Vendor_ID,Vendor_Name,Vendor_Category,Country,Risk_Tier,Payment_Terms_Days,Approved_Vendor_Flag
+V-101,Apex Cloud Solutions,Cloud & Software,USA,Low,30,Yes
+V-102,Northstar Advisory LLP,Audit & Advisory,USA,Low,45,Yes
+V-103,Meridian Travel Partners,Travel & Lodging,USA,Medium,15,Yes
+V-104,Vanguard Cyber Defense,Cloud & Software,UK,Medium,30,Yes
+V-105,Summit Office Depot,Office Supplies,USA,Low,30,Yes
+V-106,Zenith Global Logistics,Facilities & Maintenance,Germany,Medium,45,Yes
+V-107,Silverline Hardware Corp,Equipment & Hardware,USA,Low,30,Yes
+V-108,Keystone Legal Counsel,Audit & Advisory,USA,Low,60,Yes
+V-109,Cascade Event Studios,Marketing & Events,Canada,High,15,Yes
+V-110,Orion Offshore Consulting,Audit & Advisory,Singapore,High,30,No
+V-111,BrightPath Staffing,Professional Services,USA,Medium,30,Yes
+V-112,Atlas Facility Services,Facilities & Maintenance,USA,Low,30,Yes
+V-113,Delta QuickPrint LLC,Office Supplies,USA,Low,15,Yes
+V-114,ShadowPeak Holdings,Marketing & Events,Cayman Islands,High,7,No
+V-115,BlueRidge Telecom,Cloud & Software,USA,Low,30,Yes

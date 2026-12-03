@@ -1,0 +1,121 @@
+Transaction_ID,Invoice_Number,Invoice_Date,Vendor_ID,Cost_Center_ID,Department,Expense_Category,Invoice_Amount,Tax_Amount,Approval_Status,Approver_Name,Payment_Method
+TXN-1001,INV-2026-001,2026-01-05,V-102,CC305,Technology,Audit & Advisory,4868.37,389.47,Approved,Priya Nair (CIO),ACH
+TXN-1002,INV-2026-002,2026-01-06,V-104,CC501,Legal,Cloud & Software,5736.83,458.95,Approved,Elena Rostova (General Counsel),Check
+TXN-1003,INV-2026-003,2026-01-07,V-112,CC501,Legal,Facilities & Maintenance,2735.09,218.81,Approved,Elena Rostova (General Counsel),Check
+TXN-1004,INV-2026-004,2026-01-09,V-112,CC402,Operations,Facilities & Maintenance,957.81,76.62,Approved,David Thorne (COO),ACH
+TXN-1005,INV-2026-005,2026-01-12,V-102,CC305,Technology,Audit & Advisory,7162.36,572.99,Approved,Priya Nair (CIO),Check
+TXN-1006,INV-2026-006,2026-01-12,V-101,CC601,Human Resources,Cloud & Software,4779.09,382.33,Approved,Kevin Patel (CHRO),Corporate Card
+TXN-1007,INV-2026-007,2026-01-13,V-104,CC402,Operations,Cloud & Software,3036.05,242.88,Approved,David Thorne (COO),Corporate Card
+TXN-1008,INV-2026-008,2026-01-15,V-107,CC601,Human Resources,Equipment & Hardware,4949.19,395.94,Approved,Kevin Patel (CHRO),ACH
+TXN-1009,INV-2026-009,2026-01-16,V-115,CC305,Technology,Cloud & Software,1854.55,148.36,Approved,Priya Nair (CIO),Corporate Card
+TXN-1010,INV-2026-010,2026-01-19,V-105,CC402,Operations,Office Supplies,665.62,53.25,Approved,David Thorne (COO),Corporate Card
+TXN-1011,INV-2026-011,2026-01-19,V-101,CC601,Human Resources,Cloud & Software,3892.57,311.41,Approved,Kevin Patel (CHRO),Check
+TXN-1012,INV-2026-012,2026-01-20,V-109,CC402,Operations,Marketing & Events,517.52,41.4,Approved,David Thorne (COO),Check
+TXN-1013,INV-2026-013,2026-01-22,V-102,CC402,Operations,Audit & Advisory,4896.42,391.71,Approved,David Thorne (COO),Check
+TXN-1014,INV-2026-014,2026-01-23,V-107,CC501,Legal,Equipment & Hardware,3088.1,247.05,Approved,Elena Rostova (General Counsel),Check
+TXN-1015,INV-2026-015,2026-01-26,V-112,CC402,Operations,Facilities & Maintenance,1763.2,141.06,Approved,David Thorne (COO),ACH
+TXN-1016,INV-2026-016,2026-01-26,V-112,CC204,Procurement,Facilities & Maintenance,2509.19,200.74,Approved,Marcus Vance (VP Supply Chain),ACH
+TXN-1017,INV-2026-017,2026-01-28,V-115,CC501,Legal,Cloud & Software,7673.82,613.91,Approved,Elena Rostova (General Counsel),ACH
+TXN-1018,INV-2026-018,2026-01-29,V-114,CC601,Human Resources,Marketing & Events,11856.17,948.49,Pending / Missing,,Wire
+TXN-1019,INV-2026-019,2026-02-02,V-108,CC204,Procurement,Audit & Advisory,4719.43,377.55,Approved,Marcus Vance (VP Supply Chain),Wire
+TXN-1020,INV-2026-020,2026-02-02,V-102,CC601,Human Resources,Audit & Advisory,6315.16,505.21,Approved,Kevin Patel (CHRO),Check
+TXN-1021,INV-2026-021,2026-02-03,V-115,CC501,Legal,Cloud & Software,3032.35,242.59,Approved,Elena Rostova (General Counsel),Check
+TXN-1022,INV-2026-022,2026-02-04,V-113,CC305,Technology,Office Supplies,1867.04,149.36,Approved,Priya Nair (CIO),Check
+TXN-1023,INV-2026-023,2026-02-05,V-107,CC402,Operations,Equipment & Hardware,2678.48,214.28,Approved,David Thorne (COO),Corporate Card
+TXN-1024,INV-2026-024,2026-02-09,V-101,CC101,Finance,Cloud & Software,2293.86,183.51,Approved,Sarah Jenkins (Controller),Check
+TXN-1025,INV-2026-025,2026-02-09,V-111,CC402,Operations,Professional Services,1311.81,104.94,Approved,David Thorne (COO),Wire
+TXN-1026,INV-2026-026,2026-02-10,V-105,CC601,Human Resources,Office Supplies,1682.43,134.59,Approved,Kevin Patel (CHRO),Check
+TXN-1027,INV-2026-027,2026-02-11,V-110,CC402,Operations,Audit & Advisory,7456.54,596.52,Pending / Missing,,Wire
+TXN-1028,INV-2026-028,2026-02-13,V-101,CC305,Technology,Cloud & Software,3511.6,280.93,Approved,Priya Nair (CIO),ACH
+TXN-1029,INV-2026-029,2026-02-16,V-108,CC601,Human Resources,Audit & Advisory,6430.58,514.45,Approved,Kevin Patel (CHRO),Corporate Card
+TXN-1030,INV-2026-030,2026-02-16,V-108,CC204,Procurement,Audit & Advisory,8261.05,660.88,Approved,Marcus Vance (VP Supply Chain),Check
+TXN-1031,INV-2026-031,2026-02-17,V-102,CC601,Human Resources,Audit & Advisory,3145.2,251.62,Approved,Kevin Patel (CHRO),Check
+TXN-1032,INV-2026-032,2026-02-18,V-106,CC101,Finance,Facilities & Maintenance,824.03,65.92,Approved,Sarah Jenkins (Controller),Check
+TXN-1033,INV-2026-033,2026-02-20,V-103,CC402,Operations,Travel & Lodging,2953.62,236.29,Approved,David Thorne (COO),ACH
+TXN-1034,INV-2026-034,2026-02-21,V-101,CC402,Operations,Cloud & Software,5438.67,435.09,Pending / Missing,,ACH
+TXN-1035,INV-2026-035,2026-02-23,V-112,CC204,Procurement,Facilities & Maintenance,981.12,78.49,Approved,Marcus Vance (VP Supply Chain),ACH
+TXN-1036,INV-2026-036,2026-02-24,V-111,CC305,Technology,Professional Services,2222.01,177.76,Approved,Priya Nair (CIO),Corporate Card
+TXN-1037,INV-2026-037,2026-02-26,V-103,CC101,Finance,Travel & Lodging,1174.66,93.97,Approved,Sarah Jenkins (Controller),Check
+TXN-1038,INV-2026-038,2026-02-27,V-115,CC601,Human Resources,Cloud & Software,8043.85,643.51,Approved,Kevin Patel (CHRO),Wire
+TXN-1039,INV-2026-039,2026-03-02,V-108,CC501,Legal,Audit & Advisory,2157.88,172.63,Approved,Elena Rostova (General Counsel),Corporate Card
+TXN-1040,INV-2026-040,2026-03-02,V-102,CC402,Operations,Audit & Advisory,6080.45,486.44,Approved,David Thorne (COO),Wire
+TXN-1041,INV-2026-041,2026-03-04,V-109,CC501,Legal,Marketing & Events,1152.71,92.22,Approved,Elena Rostova (General Counsel),Check
+TXN-1042,INV-2026-042,2026-03-05,V-107,CC204,Procurement,Equipment & Hardware,4996.23,399.7,Approved,Marcus Vance (VP Supply Chain),Wire
+TXN-1043,INV-2026-043,2026-03-06,V-107,CC101,Finance,Equipment & Hardware,8199.42,655.95,Approved,Sarah Jenkins (Controller),Check
+TXN-1044,INV-2026-044,2026-03-09,V-102,CC101,Finance,Audit & Advisory,7286.74,582.94,Approved,Sarah Jenkins (Controller),Corporate Card
+TXN-1045,INV-2026-045,2026-03-09,V-101,CC101,Finance,Cloud & Software,4925.83,394.07,Approved,Sarah Jenkins (Controller),Corporate Card
+TXN-1046,INV-2026-046,2026-03-11,V-113,CC305,Technology,Office Supplies,1577.91,126.23,Approved,Priya Nair (CIO),ACH
+TXN-1047,INV-2026-047,2026-03-12,V-108,CC402,Operations,Audit & Advisory,5372.81,429.82,Approved,David Thorne (COO),Wire
+TXN-1048,INV-2026-048,2026-03-16,V-103,CC501,Legal,Travel & Lodging,1782.86,142.63,Approved,Elena Rostova (General Counsel),Check
+TXN-1049,INV-2026-049,2026-03-16,V-112,CC305,Technology,Facilities & Maintenance,1603.51,128.28,Approved,Priya Nair (CIO),Wire
+TXN-1050,INV-2026-050,2026-03-17,V-113,CC601,Human Resources,Office Supplies,455.05,36.4,Approved,Kevin Patel (CHRO),Check
+TXN-1051,INV-2026-051,2026-03-18,V-101,CC204,Procurement,Cloud & Software,5924.78,473.98,Approved,Marcus Vance (VP Supply Chain),Wire
+TXN-1052,INV-2026-052,2026-03-19,V-114,CC101,Finance,Marketing & Events,12037.62,963.01,Pending / Missing,,Wire
+TXN-1053,INV-2026-053,2026-03-23,V-101,CC402,Operations,Cloud & Software,7537.1,602.97,Approved,David Thorne (COO),Wire
+TXN-1054,INV-2026-054,2026-03-23,V-108,CC601,Human Resources,Audit & Advisory,6154.03,492.32,Approved,Kevin Patel (CHRO),ACH
+TXN-1055,INV-2026-055,2026-03-24,V-103,CC601,Human Resources,Travel & Lodging,1813.31,145.06,Approved,Kevin Patel (CHRO),Wire
+TXN-1056,INV-2026-056,2026-03-25,V-103,CC601,Human Resources,Travel & Lodging,2740.91,219.27,Approved,Kevin Patel (CHRO),Check
+TXN-1057,INV-2026-057,2026-03-27,V-105,CC402,Operations,Office Supplies,1822.38,145.79,Approved,David Thorne (COO),ACH
+TXN-1058,INV-2026-058,2026-03-30,V-107,CC305,Technology,Equipment & Hardware,2566.55,205.32,Approved,Priya Nair (CIO),Wire
+TXN-1059,INV-2026-059,2026-03-30,V-105,CC402,Operations,Office Supplies,1717.93,137.43,Approved,David Thorne (COO),Check
+TXN-1060,INV-2026-060,2026-03-31,V-105,CC402,Operations,Office Supplies,772.04,61.76,Approved,David Thorne (COO),Check
+TXN-1061,INV-2026-061,2026-04-02,V-108,CC101,Finance,Audit & Advisory,5048.94,403.92,Approved,Sarah Jenkins (Controller),Corporate Card
+TXN-1062,INV-2026-062,2026-04-03,V-102,CC204,Procurement,Audit & Advisory,2888.74,231.1,Approved,Marcus Vance (VP Supply Chain),ACH
+TXN-1063,INV-2026-063,2026-04-06,V-110,CC402,Operations,Audit & Advisory,7922.1,633.77,Pending / Missing,,Wire
+TXN-1064,INV-2026-064,2026-04-06,V-107,CC501,Legal,Equipment & Hardware,6918.19,553.46,Approved,Elena Rostova (General Counsel),Wire
+TXN-1065,INV-2026-065,2026-04-07,V-101,CC305,Technology,Cloud & Software,7379.74,590.38,Approved,Priya Nair (CIO),Corporate Card
+TXN-1066,INV-2026-066,2026-04-09,V-111,CC601,Human Resources,Professional Services,1938.38,155.07,Approved,Kevin Patel (CHRO),Wire
+TXN-1067,INV-2026-067,2026-04-10,V-102,CC501,Legal,Audit & Advisory,6426.89,514.15,Approved,Elena Rostova (General Counsel),Wire
+TXN-1068,INV-2026-068,2026-04-13,V-112,CC305,Technology,Facilities & Maintenance,1910.35,152.83,Approved,Priya Nair (CIO),Wire
+TXN-1069,INV-2026-069,2026-04-13,V-102,CC305,Technology,Audit & Advisory,1903.94,152.32,Approved,Priya Nair (CIO),Check
+TXN-1070,INV-2026-070,2026-04-15,V-103,CC101,Finance,Travel & Lodging,2269.41,181.55,Approved,Sarah Jenkins (Controller),Corporate Card
+TXN-1071,INV-2026-071,2026-04-16,V-109,CC601,Human Resources,Marketing & Events,2616.84,209.35,Approved,Kevin Patel (CHRO),ACH
+TXN-1072,INV-2026-072,2026-04-17,V-111,CC305,Technology,Professional Services,1066.52,85.32,Approved,Priya Nair (CIO),ACH
+TXN-1073,INV-2026-073,2026-04-20,V-105,CC305,Technology,Office Supplies,726.1,58.09,Approved,Priya Nair (CIO),Corporate Card
+TXN-1074,INV-2026-074,2026-04-20,V-102,CC101,Finance,Audit & Advisory,4204.99,336.4,Approved,Sarah Jenkins (Controller),Corporate Card
+TXN-1075,INV-2026-075,2026-04-22,V-107,CC101,Finance,Equipment & Hardware,1618.37,129.47,Approved,Sarah Jenkins (Controller),Wire
+TXN-1076,INV-2026-076,2026-04-23,V-101,CC305,Technology,Cloud & Software,2098.05,167.84,Approved,Priya Nair (CIO),Corporate Card
+TXN-1077,INV-2026-077,2026-04-27,V-106,CC402,Operations,Facilities & Maintenance,2041.4,163.31,Approved,David Thorne (COO),ACH
+TXN-1078,INV-2026-078,2026-04-27,V-107,CC305,Technology,Equipment & Hardware,5636.84,450.95,Approved,Priya Nair (CIO),Check
+TXN-1079,INV-2026-079,2026-04-28,V-107,CC601,Human Resources,Equipment & Hardware,7612.34,608.99,Pending / Missing,,Corporate Card
+TXN-1080,INV-2026-080,2026-04-29,V-111,CC601,Human Resources,Professional Services,3124.15,249.93,Approved,Kevin Patel (CHRO),Corporate Card
+TXN-1081,INV-2026-081,2026-05-01,V-107,CC305,Technology,Equipment & Hardware,8113.56,649.08,Approved,Priya Nair (CIO),Corporate Card
+TXN-1082,INV-2026-082,2026-05-04,V-101,CC601,Human Resources,Cloud & Software,6420.76,513.66,Approved,Kevin Patel (CHRO),ACH
+TXN-1083,INV-2026-083,2026-05-04,V-105,CC601,Human Resources,Office Supplies,1225.12,98.01,Approved,Kevin Patel (CHRO),ACH
+TXN-1084,INV-2026-084,2026-05-05,V-105,CC402,Operations,Office Supplies,1190.7,95.26,Approved,David Thorne (COO),ACH
+TXN-1085,INV-2026-085,2026-05-06,V-111,CC305,Technology,Professional Services,832.47,66.6,Approved,Priya Nair (CIO),ACH
+TXN-1086,INV-2026-086,2026-05-08,V-115,CC101,Finance,Cloud & Software,2383.51,190.68,Approved,Sarah Jenkins (Controller),ACH
+TXN-1087,INV-2026-087,2026-05-11,V-102,CC101,Finance,Audit & Advisory,2117.48,169.4,Approved,Sarah Jenkins (Controller),Corporate Card
+TXN-1088,INV-2026-088,2026-05-11,V-109,CC501,Legal,Marketing & Events,2161.29,172.9,Approved,Elena Rostova (General Counsel),Corporate Card
+TXN-1089,INV-2026-088,2026-05-12,V-109,CC501,Legal,Marketing & Events,2161.29,172.9,Approved,David Thorne (COO),Corporate Card
+TXN-1090,INV-2026-090,2026-05-14,V-107,CC402,Operations,Equipment & Hardware,3953.43,316.27,Approved,David Thorne (COO),Check
+TXN-1091,INV-2026-091,2026-05-15,V-113,CC204,Procurement,Office Supplies,2535.98,202.88,Approved,Marcus Vance (VP Supply Chain),Wire
+TXN-1092,INV-2026-092,2026-05-18,V-111,CC101,Finance,Professional Services,2201.61,176.13,Approved,Sarah Jenkins (Controller),Check
+TXN-1093,INV-2026-093,2026-05-18,V-105,CC204,Procurement,Office Supplies,923.35,73.87,Approved,Marcus Vance (VP Supply Chain),ACH
+TXN-1094,INV-2026-094,2026-05-19,V-105,CC501,Legal,Office Supplies,1662.59,133.01,Approved,Elena Rostova (General Counsel),Corporate Card
+TXN-1095,INV-2026-095,2026-05-21,V-114,CC305,Technology,Marketing & Events,8470.6,677.65,Pending / Missing,,Wire
+TXN-1096,INV-2026-096,2026-05-22,V-113,CC501,Legal,Office Supplies,513.87,41.11,Approved,Elena Rostova (General Counsel),Wire
+TXN-1097,INV-2026-097,2026-05-25,V-111,CC101,Finance,Professional Services,2168.13,173.45,Approved,Sarah Jenkins (Controller),Corporate Card
+TXN-1098,INV-2026-098,2026-05-25,V-106,CC601,Human Resources,Facilities & Maintenance,1785.32,142.83,Approved,Kevin Patel (CHRO),Corporate Card
+TXN-1099,INV-2026-099,2026-05-27,V-101,CC601,Human Resources,Cloud & Software,7336.76,586.94,Approved,Kevin Patel (CHRO),Wire
+TXN-1100,INV-2026-100,2026-05-28,V-108,CC101,Finance,Audit & Advisory,8282.41,662.59,Approved,Sarah Jenkins (Controller),Wire
+TXN-1101,INV-2026-101,2026-06-01,V-115,CC402,Operations,Cloud & Software,6363.07,509.05,Approved,David Thorne (COO),Corporate Card
+TXN-1102,INV-2026-102,2026-06-01,V-104,CC501,Legal,Cloud & Software,7252.08,580.17,Approved,Elena Rostova (General Counsel),Corporate Card
+TXN-1103,INV-2026-103,2026-06-01,V-104,CC305,Technology,Cloud & Software,3821.49,305.72,Approved,Priya Nair (CIO),Check
+TXN-1104,INV-2026-104,2026-06-03,V-110,CC501,Legal,Audit & Advisory,8800.62,704.05,Approved,Elena Rostova (General Counsel),Wire
+TXN-1105,INV-2026-105,2026-06-04,V-113,CC501,Legal,Office Supplies,1170.97,93.68,Approved,Elena Rostova (General Counsel),Wire
+TXN-1106,INV-2026-106,2026-06-08,V-113,CC402,Operations,Office Supplies,703.65,56.29,Approved,David Thorne (COO),ACH
+TXN-1107,INV-2026-107,2026-06-08,V-106,CC501,Legal,Facilities & Maintenance,2321.93,185.75,Approved,Elena Rostova (General Counsel),ACH
+TXN-1108,INV-2026-108,2026-06-09,V-113,CC204,Procurement,Office Supplies,498.41,39.87,Approved,Marcus Vance (VP Supply Chain),Corporate Card
+TXN-1109,INV-2026-109,2026-06-10,V-109,CC501,Legal,Marketing & Events,2406.47,192.52,Approved,Elena Rostova (General Counsel),Wire
+TXN-1110,INV-2026-110,2026-06-12,V-115,CC601,Human Resources,Cloud & Software,1935.49,154.84,Approved,Kevin Patel (CHRO),ACH
+TXN-1111,INV-2026-111,2026-06-15,V-111,CC204,Procurement,Professional Services,2756.94,220.56,Approved,Marcus Vance (VP Supply Chain),Corporate Card
+TXN-1112,INV-2026-112,2026-06-15,V-110,CC501,Legal,Audit & Advisory,4736.61,378.93,Pending / Missing,,Wire
+TXN-1113,INV-2026-113,2026-06-16,V-107,CC402,Operations,Equipment & Hardware,5134.56,410.76,Approved,David Thorne (COO),Wire
+TXN-1114,INV-2026-114,2026-06-17,V-111,CC101,Finance,Professional Services,502.33,40.19,Approved,Sarah Jenkins (Controller),Check
+TXN-1115,INV-2026-115,2026-06-19,V-106,CC501,Legal,Facilities & Maintenance,1021.26,81.7,Approved,Elena Rostova (General Counsel),ACH
+TXN-1116,INV-2026-116,2026-06-22,V-115,CC501,Legal,Cloud & Software,6034.53,482.76,Approved,Elena Rostova (General Counsel),Wire
+TXN-1117,INV-2026-117,2026-06-22,V-103,CC305,Technology,Travel & Lodging,1121.11,89.69,Approved,Priya Nair (CIO),Corporate Card
+TXN-1118,INV-2026-118,2026-06-23,V-106,CC204,Procurement,Facilities & Maintenance,3119.62,249.57,Approved,Marcus Vance (VP Supply Chain),Wire
+TXN-1119,INV-2026-119,2026-06-25,V-115,CC601,Human Resources,Cloud & Software,1268.98,101.52,Approved,Kevin Patel (CHRO),Check
+TXN-1120,INV-2026-120,2026-06-26,V-107,CC305,Technology,Equipment & Hardware,7128.54,570.28,Approved,Priya Nair (CIO),Wire

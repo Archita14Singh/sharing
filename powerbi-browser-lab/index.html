@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Power BI in the Browser – Finance &amp; Internal Audit Hands-On Lab Guide</title>
+  <meta name="description" content="Beginner-friendly, 100% browser-based Power BI hands-on lab guide for Finance and Internal Audit professionals, grounded in Microsoft Learn and Dashboard in a Day, with embedded downloadable CSV datasets.">
+  <style>
+    :root {
+      --primary: #0078d4;
+      --primary-hover: #106ebe;
+      --primary-light: #eff6fc;
+      --primary-dark: #004578;
+      --pbi-gold: #f2c811;
+      --pbi-amber: #b45309;
+      --navy: #0f172a;
+      --slate-dark: #1e293b;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --border-color: #e2e8f0;
+      --border-subtle: #cbd5e1;
+      --text-main: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --code-bg: #1e293b;
+      --code-text: #f8fafc;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #6ee7b7;
+      --emerald-fg: #065f46;
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+      --amber-fg: #92400e;
+      --rose-bg: #fef2f2;
+      --rose-border: #fca5a5;
+      --rose-fg: #991b1b;
+      --indigo-bg: #eef2ff;
+      --indigo-border: #a5b4fc;
+      --indigo-fg: #3730a3;
+      --font-sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
+      --font-mono: 'Cascadia Code', Consolas, Monaco, 'Courier New', monospace;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #scroll-progress {
+      position: fixed; top: 0; left: 0; height: 4px; width: 0%;
+      background: linear-gradient(90deg, #f2c811, #0078d4);
+      z-index: 1000; transition: width 0.1s ease;
+    }
+
+    /* Top Navbar */
+    .top-navbar {
+      position: sticky; top: 0; height: 62px; z-index: 900;
+      background-color: var(--navy); color: #ffffff;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      gap: 12px;
+    }
+    .brand-wrapper { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, #f2c811, #d97706);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; color: #0f172a; font-size: 14px; flex-shrink: 0;
+    }
+    .brand-title { font-size: 15px; font-weight: 700; color: #f8fafc; }
+    .brand-badge {
+      font-size: 11px; padding: 2px 8px; border-radius: 12px;
+      background: rgba(242, 200, 17, 0.2); color: #fde047;
+      font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px;
+      margin-left: 6px;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .btn-nav {
+      background: rgba(255,255,255,0.1); color: #fff;
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 6px 12px; border-radius: var(--radius-sm);
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.15s;
+    }
+    .btn-nav:hover { background: rgba(255,255,255,0.2); }
+    .btn-nav-primary { background: var(--primary); border-color: var(--primary); }
+    .btn-nav-primary:hover { background: var(--primary-hover); }
+
+    /* Layout */
+    .app-container { display: flex; min-height: calc(100vh - 62px); }
+    .sidebar {
+      width: 305px; min-width: 305px;
+      background: #ffffff; border-right: 1px solid var(--border-color);
+      position: sticky; top: 62px; height: calc(100vh - 62px);
+      overflow-y: auto; padding: 18px 14px;
+      display: flex; flex-direction: column; gap: 12px; z-index: 800;
+    }
+    .sidebar-search input {
+      width: 100%; padding: 8px 12px; border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm); font-size: 13px; font-family: inherit;
+    }
+    .sidebar-search input:focus {
+      outline: none; border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(0,120,212,0.18);
+    }
+    .sidebar-progress-card {
+      background: var(--primary-light); border: 1px solid #c7e0f4;
+      border-radius: var(--radius-md); padding: 12px;
+    }
+    .progress-header {
+      display: flex; justify-content: space-between;
+      font-size: 12px; font-weight: 700; color: var(--primary-dark); margin-bottom: 6px;
+    }
+    .progress-bar-bg {
+      height: 8px; background: #deecf9; border-radius: 4px; overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%; background: var(--primary); width: 0%; transition: width 0.25s ease;
+    }
+    .nav-group-title {
+      font-size: 11px; font-weight: 800; text-transform: uppercase;
+      color: var(--text-muted); letter-spacing: 0.6px; padding: 10px 8px 4px;
+    }
+    .nav-link {
+      display: flex; align-items: flex-start; gap: 8px;
+      padding: 6px 10px; border-radius: var(--radius-sm);
+      color: var(--text-body); text-decoration: none;
+      font-size: 13px; font-weight: 500; border-left: 3px solid transparent;
+      transition: all 0.15s;
+    }
+    .nav-link:hover { background: #f1f5f9; color: var(--primary-dark); }
+    .nav-link.active {
+      background: var(--primary-light); color: var(--primary);
+      border-left-color: var(--primary); font-weight: 600;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1; max-width: 1040px; margin: 0 auto;
+      padding: 34px 34px 80px; overflow-x: hidden;
+    }
+
+    /* Hero */
+    .hero-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #004578 100%);
+      color: #fff; border-radius: var(--radius-lg); padding: 38px 36px;
+      margin-bottom: 30px; box-shadow: var(--shadow-lg);
+    }
+    .hero-kicker {
+      display: inline-block; font-size: 12px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.8px;
+      background: rgba(242, 200, 17, 0.2); color: #fde047;
+      padding: 4px 12px; border-radius: 20px; margin-bottom: 14px;
+    }
+    .hero-banner h1 { font-size: 30px; font-weight: 800; line-height: 1.25; margin-bottom: 12px; }
+    .hero-banner p { font-size: 15.5px; color: #e2e8f0; max-width: 840px; margin-bottom: 20px; }
+    .hero-meta-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px; margin-top: 16px;
+    }
+    .hero-meta-item {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: var(--radius-sm); padding: 10px 14px;
+    }
+    .hero-meta-label { font-size: 11px; text-transform: uppercase; color: #93c5fd; font-weight: 700; }
+    .hero-meta-val { font-size: 13.5px; font-weight: 600; color: #fff; margin-top: 2px; }
+
+    /* Section & Cards */
+    .section-block { margin-bottom: 46px; scroll-margin-top: 82px; }
+    .section-header {
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      border-bottom: 2px solid var(--border-color); padding-bottom: 10px; margin-bottom: 20px;
+    }
+    .section-num {
+      background: var(--primary); color: #fff; font-weight: 800;
+      font-size: 12.5px; padding: 4px 11px; border-radius: 20px;
+    }
+    .section-num-gold { background: #b45309; }
+    .section-header h2 { font-size: 22.5px; font-weight: 800; color: var(--text-main); }
+    h3 { font-size: 18px; font-weight: 700; color: var(--text-main); margin: 22px 0 10px; }
+    h4 { font-size: 15.5px; font-weight: 700; color: var(--primary-dark); margin: 14px 0 8px; }
+    p { margin-bottom: 12px; }
+    ul, ol { margin: 8px 0 14px 22px; }
+    li { margin-bottom: 6px; }
+
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: var(--radius-md); padding: 20px 22px;
+      box-shadow: var(--shadow-sm); margin-bottom: 18px;
+    }
+
+    /* Download Assets Grid */
+    .download-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px; margin: 16px 0 20px;
+    }
+    .download-card {
+      background: #ffffff; border: 1px solid var(--border-color);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius-md); padding: 18px;
+      box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+      justify-content: space-between; gap: 12px;
+    }
+    .download-card.card-gold { border-top-color: #d97706; }
+    .download-card.card-emerald { border-top-color: #059669; }
+    .download-card h4 { margin: 0 0 6px; font-size: 15.5px; color: var(--text-main); }
+    .download-card p { font-size: 13.5px; color: var(--text-muted); margin: 0; }
+    .download-meta {
+      font-size: 11.5px; font-weight: 700; color: var(--primary-dark);
+      background: var(--primary-light); display: inline-block;
+      padding: 3px 8px; border-radius: 4px; margin-bottom: 8px;
+    }
+    .download-meta.meta-gold { background: var(--amber-bg); color: var(--amber-fg); }
+    .download-meta.meta-emerald { background: var(--emerald-bg); color: var(--emerald-fg); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-download {
+      flex: 1; min-width: 135px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: var(--primary); color: #fff; border: none; cursor: pointer;
+      padding: 9px 12px; border-radius: var(--radius-sm);
+      font-size: 13px; font-weight: 700; transition: background 0.15s;
+    }
+    .btn-download:hover { background: var(--primary-hover); }
+    .btn-secondary-act {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      background: #f1f5f9; color: var(--text-main); border: 1px solid var(--border-subtle);
+      padding: 8px 11px; border-radius: var(--radius-sm);
+      font-size: 12.5px; font-weight: 600; cursor: pointer; transition: background 0.15s;
+    }
+    .btn-secondary-act:hover { background: #e2e8f0; }
+
+    /* Embedded CSV Preview Box */
+    .csv-preview-box {
+      display: none; margin-top: 12px; border: 1px solid var(--border-color);
+      border-radius: var(--radius-md); background: #fff; overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .csv-preview-bar {
+      background: #0f172a; color: #f8fafc; padding: 8px 14px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12.5px; font-weight: 700;
+    }
+    .csv-preview-scroll { max-height: 290px; overflow: auto; }
+    .csv-preview-scroll table { font-size: 12px; border: none; }
+    .csv-preview-scroll th { position: sticky; top: 0; background: #e2e8f0; z-index: 2; padding: 7px 10px; }
+    .csv-preview-scroll td { padding: 6px 10px; white-space: nowrap; }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius-md); padding: 14px 18px;
+      margin: 14px 0 18px; border: 1px solid; font-size: 14.5px;
+    }
+    .callout-title { font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+    .callout-info { background: var(--primary-light); border-color: #bae6fd; color: var(--primary-dark); }
+    .callout-success { background: var(--emerald-bg); border-color: var(--emerald-border); color: var(--emerald-fg); }
+    .callout-warn { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-fg); }
+    .callout-danger { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-fg); }
+
+    /* Step Cards */
+    .step-card {
+      background: #fff; border: 1px solid var(--border-color);
+      border-radius: var(--radius-md); padding: 18px 20px; margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .step-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 12px; padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-color); flex-wrap: wrap;
+    }
+    .step-title { font-size: 16px; font-weight: 700; color: var(--text-main); }
+    .step-badge {
+      font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 12px;
+      background: var(--primary-light); color: var(--primary-dark);
+    }
+
+    /* Code Blocks + Copy Button */
+    .code-wrapper {
+      position: relative; margin: 10px 0 14px;
+      border-radius: var(--radius-md); overflow: hidden;
+      border: 1px solid #334155; background: var(--code-bg);
+    }
+    .code-topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 14px; background: #0f172a; color: #94a3b8;
+      font-size: 12px; font-weight: 600; border-bottom: 1px solid #334155;
+    }
+    .copy-btn {
+      background: #334155; color: #f8fafc; border: none;
+      padding: 3px 10px; border-radius: 4px; font-size: 11.5px;
+      font-weight: 600; cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--primary); }
+    pre {
+      padding: 13px 16px; overflow-x: auto; font-family: var(--font-mono);
+      font-size: 13px; line-height: 1.55; color: var(--code-text); margin: 0;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    code {
+      font-family: var(--font-mono); font-size: 0.9em;
+      background: #f1f5f9; color: #0f172a; padding: 2px 6px; border-radius: 4px;
+    }
+    pre code { background: none; color: inherit; padding: 0; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin: 12px 0 18px; }
+    table {
+      width: 100%; border-collapse: collapse; font-size: 14px;
+      background: #fff; border: 1px solid var(--border-color);
+    }
+    th {
+      background: #f1f5f9; color: var(--text-main); font-weight: 700;
+      text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--border-subtle);
+    }
+    td {
+      padding: 10px 12px; border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* KPI Preview Strip */
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px; margin: 14px 0 20px;
+    }
+    .kpi-tile {
+      background: #fff; border: 1px solid var(--border-color);
+      border-left: 4px solid var(--primary); border-radius: var(--radius-md);
+      padding: 14px 16px; box-shadow: var(--shadow-sm);
+    }
+    .kpi-tile.kpi-warn { border-left-color: #d97706; }
+    .kpi-tile.kpi-danger { border-left-color: #dc2626; }
+    .kpi-tile.kpi-emerald { border-left-color: #059669; }
+    .kpi-label { font-size: 11.5px; text-transform: uppercase; font-weight: 700; color: var(--text-muted); }
+    .kpi-val { font-size: 22px; font-weight: 800; color: var(--text-main); margin: 4px 0 2px; }
+    .kpi-sub { font-size: 12px; color: var(--text-muted); }
+
+    /* SVG Diagram Container */
+    .diagram-card {
+      background: #ffffff; border: 1px solid var(--border-color);
+      border-radius: var(--radius-md); padding: 18px; margin: 16px 0 22px;
+      box-shadow: var(--shadow-sm); overflow-x: auto;
+    }
+    .diagram-caption {
+      font-size: 12.5px; font-weight: 700; color: var(--text-muted);
+      text-align: center; margin-top: 8px;
+    }
+
+    /* Checklist */
+    .check-row {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 10px 12px; border-bottom: 1px solid var(--border-color);
+      font-size: 14px; cursor: pointer;
+    }
+    .check-row:last-child { border-bottom: none; }
+    .check-row input { margin-top: 4px; width: 16px; height: 16px; cursor: pointer; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .sidebar { display: none; }
+      .main-content { padding: 22px 16px 60px; }
+      .brand-badge { display: none; }
+    }
+    @media print {
+      .top-navbar, .sidebar, #scroll-progress, .copy-btn, .btn-row { display: none !important; }
+      .main-content { max-width: 100%; padding: 0; }
+      .card, .step-card { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scroll-progress"></div>
+
+  <header class="top-navbar">
+    <div class="brand-wrapper">
+      <div class="brand-logo">PBI</div>
+      <div style="min-width:0;">
+        <span class="brand-title">Power BI in the Browser – Finance &amp; Internal Audit Lab</span>
+        <span class="brand-badge">Self-Contained HTML + CSVs</span>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <a href="#downloads" class="btn-nav">📥 Download Datasets</a>
+      <a href="../index.html" class="btn-nav">🏠 Curriculum Hub</a>
+      <button class="btn-nav btn-nav-primary" onclick="window.print()">🖨️ Print / PDF</button>
+    </div>
+  </header>
+
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="sidebar-search">
+        <input type="text" id="navSearch" placeholder="Filter lab sections..." onkeyup="filterNav()">
+      </div>
+
+      <div class="sidebar-progress-card">
+        <div class="progress-header">
+          <span>Lab Completion Tracker</span>
+          <span id="progressText">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <div class="nav-group-title">Datasets (Embedded)</div>
+        <a href="#downloads" class="nav-link">📥 Download Embedded CSV Data</a>
+
+        <div class="nav-group-title">Part 1: Read First (MS Learn)</div>
+        <a href="#part1" class="nav-link">1.1 What Is Power BI &amp; Why Use It?</a>
+        <a href="#desktop-vs-service" class="nav-link">1.3 Desktop vs. Browser Service</a>
+        <a href="#core-concepts" class="nav-link">1.4 Workspaces, Models, Reports, Dashboards</a>
+        <a href="#prerequisites" class="nav-link">1.5 Licensing &amp; Tenant Prerequisites</a>
+        <a href="#diad-map" class="nav-link">1.6 Dashboard in a Day Mapping</a>
+
+        <div class="nav-group-title">Part 2: Scenario &amp; Schema</div>
+        <a href="#part2" class="nav-link">2.1 AP &amp; Vendor Risk Audit Scenario</a>
+        <a href="#data-issues" class="nav-link">2.3 Issues to Clean vs. Audit Exceptions</a>
+
+        <div class="nav-group-title">Part 3: Browser Hands-On Labs</div>
+        <a href="#phase1" class="nav-link">Phase 1: Sign In &amp; Bring Data</a>
+        <a href="#phase2" class="nav-link">Phase 2: Clean Data (Power Query Online)</a>
+        <a href="#phase3" class="nav-link">Phase 3: Model &amp; DAX Measures</a>
+        <a href="#phase4" class="nav-link">Phase 4: Build Audit Report Visuals</a>
+        <a href="#phase5" class="nav-link">Phase 5: Dashboards &amp; Data Alerts</a>
+        <a href="#phase6" class="nav-link">Phase 6: Export, Sharing &amp; Refresh</a>
+
+        <div class="nav-group-title">Verify &amp; Troubleshoot</div>
+        <a href="#part4" class="nav-link">Part 4: Answer Key &amp; Checklist</a>
+        <a href="#part5" class="nav-link">Part 5: Troubleshooting Guide</a>
+        <a href="#part6" class="nav-link">Part 6: MS Learn References</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <!-- HERO -->
+      <section class="hero-banner">
+        <div class="hero-kicker">100% Browser-Based • Finance &amp; Internal Audit • Grounded in Microsoft Learn</div>
+        <h1>Power BI in the Browser: Hands-On Lab Guide</h1>
+        <p>
+          A beginner-friendly, step-by-step workshop built for Finance, Accounting, and Internal Audit teams.
+          Read the Microsoft Learn foundations first, download the embedded datasets directly from this page, clean a messy ERP export in <strong>Power Query Online</strong>, model relationships and DAX measures in your browser, and publish an executive <strong>Audit Control Tower</strong> dashboard.
+        </p>
+        <div class="hero-meta-grid">
+          <div class="hero-meta-item">
+            <div class="hero-meta-label">Platform</div>
+            <div class="hero-meta-val">Power BI Service (app.powerbi.com)</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="hero-meta-label">Skill Level</div>
+            <div class="hero-meta-val">Beginner (No Desktop Install)</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="hero-meta-label">Workshop Model</div>
+            <div class="hero-meta-val">Adapted from Dashboard in a Day</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="hero-meta-label">Audit Dataset</div>
+            <div class="hero-meta-val">120 Clean AP Invoices + 15 Vendors</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EMBEDDED DOWNLOADABLE DATASETS -->
+      <section id="downloads" class="section-block">
+        <div class="section-header">
+          <span class="section-num section-num-gold">DATASETS</span>
+          <h2>Download Embedded Finance &amp; Audit Datasets</h2>
+        </div>
+        <p>
+          All three CSV datasets are <strong>embedded directly inside this single HTML file</strong>—no external server or separate zip folder is needed. Click <strong>Download CSV</strong> to save each file to your computer, <strong>Copy CSV</strong> if you are using Power BI's <em>Paste or manually enter data</em> option, or <strong>Preview Rows</strong> to inspect the data right here.
+        </p>
+
+        <div class="download-grid">
+          <div class="download-card card-gold">
+            <div>
+              <span class="download-meta meta-gold">Use in Phases 1 &amp; 2 (Raw ERP Export)</span>
+              <h4>1. AP_Invoice_Transactions_Raw.csv</h4>
+              <p>122 raw invoice rows + 2 ERP top banner rows. Contains 6 realistic data-quality flaws (duplicates, currency text, messy cost centers, blank approvals) to clean in Power Query Online.</p>
+            </div>
+            <div class="btn-row">
+              <button class="btn-download" onclick="downloadCsv('csv-raw', 'AP_Invoice_Transactions_Raw.csv')">⬇ Download CSV</button>
+              <button class="btn-secondary-act" onclick="copyCsv('csv-raw', this)">📋 Copy</button>
+              <button class="btn-secondary-act" onclick="togglePreview('csv-raw', 'AP_Invoice_Transactions_Raw.csv')">👁 Preview</button>
+            </div>
+          </div>
+
+          <div class="download-card">
+            <div>
+              <span class="download-meta">Use in Phases 1 &amp; 3 (Dimension Table)</span>
+              <h4>2. Vendor_Master_Risk.csv</h4>
+              <p>15 vendors with Legal Name, Category, Country, Inherent Risk Tier (High/Medium/Low), Payment Terms, and Approved Vendor Flag (<code>Yes</code>/<code>No</code>).</p>
+            </div>
+            <div class="btn-row">
+              <button class="btn-download" onclick="downloadCsv('csv-vendor', 'Vendor_Master_Risk.csv')">⬇ Download CSV</button>
+              <button class="btn-secondary-act" onclick="copyCsv('csv-vendor', this)">📋 Copy</button>
+              <button class="btn-secondary-act" onclick="togglePreview('csv-vendor', 'Vendor_Master_Risk.csv')">👁 Preview</button>
+            </div>
+          </div>
+
+          <div class="download-card card-emerald">
+            <div>
+              <span class="download-meta meta-emerald">Backup / Verification Only</span>
+              <h4>3. AP_Invoice_Transactions_Clean.csv</h4>
+              <p>120 post-cleaning invoice rows. Use this if your tenant restricts Power Query Online uploads and you take the Quick-Start Fallback Path into Phase 3 or 4.</p>
+            </div>
+            <div class="btn-row">
+              <button class="btn-download" onclick="downloadCsv('csv-clean', 'AP_Invoice_Transactions_Clean.csv')">⬇ Download CSV</button>
+              <button class="btn-secondary-act" onclick="copyCsv('csv-clean', this)">📋 Copy</button>
+              <button class="btn-secondary-act" onclick="togglePreview('csv-clean', 'AP_Invoice_Transactions_Clean.csv')">👁 Preview</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="csvPreviewBox" class="csv-preview-box">
+          <div class="csv-preview-bar">
+            <span id="csvPreviewTitle">Dataset Preview</span>
+            <button class="copy-btn" onclick="document.getElementById('csvPreviewBox').style.display='none'">✕ Close Preview</button>
+          </div>
+          <div class="csv-preview-scroll" id="csvPreviewTableWrap"></div>
+        </div>
+      </section>
+
+      <!-- PART 1: DOCUMENTATION & FOUNDATIONS -->
+      <section id="part1" class="section-block">
+        <div class="section-header">
+          <span class="section-num">PART 1</span>
+          <h2>Read First: Power BI Foundations (Microsoft Learn)</h2>
+        </div>
+
+        <div class="callout callout-info">
+          <div class="callout-title">📘 Why Read Documentation First?</div>
+          Everything in Part 1 summarizes official <strong>Microsoft Learn</strong> documentation so you understand <em>what</em> Power BI is, <em>why</em> finance and audit teams adopt it, and <em>how</em> browser-based Power BI differs from Power BI Desktop before clicking a single button.
+        </div>
+
+        <h3>1.1 What Is Power BI?</h3>
+        <div class="card">
+          <p>
+            According to Microsoft Learn (<em>What is Power BI?</em>), <strong>Power BI</strong> is Microsoft's business analytics and data visualization platform built to turn unrelated data sources into coherent, visually immersive, and interactive insights. It consists of three main components:
+          </p>
+          <ul>
+            <li><strong>Power BI Desktop:</strong> A free Windows desktop application installed locally for deep data modeling and report design.</li>
+            <li><strong>Power BI Service (<code>app.powerbi.com</code>):</strong> The cloud-based Software-as-a-Service (SaaS) web platform. Power BI is also a core workload within <strong>Microsoft Fabric</strong> (Microsoft's all-in-one analytics platform) and integrates closely with Microsoft 365, Excel, and Teams.</li>
+            <li><strong>Power BI Mobile Apps:</strong> Native apps on Windows, iOS, and Android for viewing reports and dashboards on the go.</li>
+          </ul>
+          <p style="margin-bottom:0;"><strong>In this lab, you work 100% inside the Power BI Service in your web browser.</strong></p>
+        </div>
+
+        <h3>1.2 Why Power BI for Finance &amp; Internal Audit?</h3>
+        <div class="card">
+          <ol>
+            <li><strong>Non-Destructive Audit Trail (Power Query):</strong> Cleaning steps never overwrite your raw ERP export. Every transformation (removing top rows, fixing data types, trimming spaces) is saved sequentially under <strong>Applied steps</strong>, creating a transparent, repeatable audit trail.</li>
+            <li><strong>Multi-Table Relationships Without Fragile VLOOKUPs:</strong> Instead of maintaining brittle Excel <code>VLOOKUP</code>/<code>XLOOKUP</code> formulas, Power BI links transactions to master tables (such as Vendor Risk Master) inside a semantic model.</li>
+            <li><strong>Single Source of Truth via DAX:</strong> Key metrics like <em>Unapproved Spend</em> or <em>High-Risk Vendor Spend %</em> are defined once as reusable <strong>DAX measures</strong>.</li>
+            <li><strong>Interactive Exception Testing:</strong> Auditors can slice by department, filter unapproved vendors, and export filtered exception lists directly to Excel/CSV workpapers.</li>
+          </ol>
+        </div>
+
+        <h3 id="desktop-vs-service">1.3 Power BI Desktop vs. Power BI Service (Browser)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Task</th>
+                <th>Power BI Desktop (Windows App)</th>
+                <th>Power BI Service (Browser — <code>app.powerbi.com</code>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Where it runs</strong></td>
+                <td>Local Windows PC installation</td>
+                <td>Any modern web browser (Windows or Mac)</td>
+              </tr>
+              <tr>
+                <td><strong>Connect &amp; Clean Data</strong></td>
+                <td>Full Power Query Desktop editor</td>
+                <td><strong>Power Query Online</strong> (via modern <em>Get data</em> semantic model creation, Upload, or Dataflows)</td>
+              </tr>
+              <tr>
+                <td><strong>Data Modeling &amp; DAX</strong></td>
+                <td>Full modeling &amp; DAX capabilities</td>
+                <td><strong>Web Model Editor</strong> (<code>Open semantic model</code>): relationships, DAX measures, and RLS <em>(subject to admin/workspace settings)</em></td>
+              </tr>
+              <tr>
+                <td><strong>Interactive Reports</strong></td>
+                <td>Full report canvas authoring</td>
+                <td><strong>Web Report Editor:</strong> <em>Start from scratch</em> or <em>Auto-create</em> quick reports</td>
+              </tr>
+              <tr>
+                <td><strong>Single-Page Dashboards</strong></td>
+                <td>❌ Not available in Desktop</td>
+                <td><strong>Yes</strong> — Dashboards (pinned report tiles &amp; data alerts) exist <strong>only</strong> in the Power BI Service</td>
+              </tr>
+              <tr>
+                <td><strong>Sharing &amp; Refresh</strong></td>
+                <td>❌ Local <code>.pbix</code> file sharing only</td>
+                <td><strong>Yes</strong> — Workspaces, Apps, permissions, and scheduled refresh</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="core-concepts">1.4 Core Building Blocks of the Power BI Service</h3>
+        <div class="card">
+          <p>Microsoft Learn (<em>Power BI service basics: key concepts and terms</em>) defines two user roles—<strong>Designers</strong> (creators) and <strong>Consumers</strong> (viewers)—and five core concepts:</p>
+          <ul>
+            <li><strong>Workspaces:</strong> Containers for organizing your items. <strong>My workspace</strong> is your personal sandbox; shared workspaces enable team collaboration.</li>
+            <li><strong>Semantic Models</strong> <em>(formerly Datasets)</em>: The underlying data tables, relationships, and DAX measures feeding your reports.</li>
+            <li><strong>Reports:</strong> Multi-page interactive visualizations built from <strong>one</strong> semantic model.</li>
+            <li><strong>Dashboards:</strong> A <strong>single-page canvas</strong> unique to the Power BI service where you pin key visual <strong>tiles</strong> from one or more reports.</li>
+            <li><strong>Apps:</strong> Packaged collections of dashboards and reports distributed cleanly to wider business audiences.</li>
+          </ul>
+        </div>
+
+        <div class="diagram-card">
+          <svg viewBox="0 0 920 185" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Browser Power BI End-to-End Flow">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0078d4"/>
+              </marker>
+            </defs>
+            <rect x="10" y="25" width="160" height="125" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+            <text x="90" y="54" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="800" fill="#92400e">1. Raw CSV Sources</text>
+            <text x="90" y="78" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#78350f">AP_Transactions_Raw</text>
+            <text x="90" y="96" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#78350f">Vendor_Master_Risk</text>
+            <text x="90" y="124" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#b45309">Upload / Get Data</text>
+
+            <line x1="172" y1="88" x2="205" y2="88" stroke="#0078d4" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+            <rect x="208" y="25" width="165" height="125" rx="10" fill="#eff6fc" stroke="#0078d4" stroke-width="2"/>
+            <text x="290" y="54" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="800" fill="#004578">2. Power Query Online</text>
+            <text x="290" y="78" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#334155">Profile Data Quality</text>
+            <text x="290" y="96" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#334155">Clean &amp; Split Columns</text>
+            <text x="290" y="124" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#0078d4">Applied Steps Audit Trail</text>
+
+            <line x1="375" y1="88" x2="408" y2="88" stroke="#0078d4" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+            <rect x="411" y="25" width="165" height="125" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+            <text x="493" y="54" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="800" fill="#3730a3">3. Semantic Model</text>
+            <text x="493" y="78" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#334155">Star Schema (1:* Link)</text>
+            <text x="493" y="96" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#334155">5 Audit DAX Measures</text>
+            <text x="493" y="124" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#4f46e5">Open Semantic Model</text>
+
+            <line x1="578" y1="88" x2="611" y2="88" stroke="#0078d4" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+            <rect x="614" y="25" width="140" height="125" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+            <text x="684" y="54" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="800" fill="#065f46">4. Report</text>
+            <text x="684" y="78" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#334155">2 Interactive Pages</text>
+            <text x="684" y="96" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#334155">Slicers &amp; Filters</text>
+            <text x="684" y="124" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#059669">Export Evidence</text>
+
+            <line x1="756" y1="88" x2="788" y2="88" stroke="#0078d4" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+            <rect x="791" y="25" width="120" height="125" rx="10" fill="#0f172a" stroke="#0f172a" stroke-width="2"/>
+            <text x="851" y="54" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="800" fill="#fde047">5. Dashboard</text>
+            <text x="851" y="78" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#e2e8f0">Pinned Tiles</text>
+            <text x="851" y="96" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#e2e8f0">Data Alerts</text>
+            <text x="851" y="124" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#7dd3fc">Control Tower</text>
+          </svg>
+          <div class="diagram-caption">Figure 1 — End-to-End Browser Workflow in the Power BI Service (app.powerbi.com)</div>
+        </div>
+
+        <h3 id="prerequisites">1.5 Licensing &amp; Tenant Prerequisites (Microsoft Learn)</h3>
+        <div class="callout callout-warn">
+          <div class="callout-title">⚠️ Know Your License &amp; Tenant Settings Before Starting</div>
+          <ul style="margin-bottom:0;">
+            <li><strong>Sign-In Account:</strong> Power BI Service requires a work or school Microsoft Entra ID account at <code>https://app.powerbi.com</code>.</li>
+            <li><strong>Fabric (Free) License:</strong> Allows personal creation of semantic models, reports, and dashboards inside <strong>My workspace</strong>. Free users cannot author Dataflows in shared workspaces or share content with colleagues unless the workspace sits on qualifying capacity (e.g., Fabric F64+ / Premium capacity, and creators still require Pro/PPU to publish).</li>
+            <li><strong>Web Model Editing Setting:</strong> To edit relationships and DAX in the browser (<code>Open semantic model</code>), your admin must allow the tenant setting <em>"Users can edit semantic models in the Power BI service"</em>.</li>
+            <li><strong>OneDrive for Work or School Upload:</strong> When uploading a local CSV/Excel via Power Query Online's <strong>Upload</strong> option, Microsoft Learn notes the file is stored in your <strong>OneDrive for work or school</strong> and connected via <em>Organizational account</em> authentication.</li>
+          </ul>
+        </div>
+
+        <h3 id="diad-map">1.6 How This Lab Mirrors Microsoft's "Dashboard in a Day" (DIAD)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Dashboard in a Day (DIAD) Module</th>
+                <th>Our Browser Lab Phase</th>
+                <th>Finance &amp; Audit Activity</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Module 1: Intro &amp; Prerequisites</td><td><strong>Part 1</strong></td><td>Learn Power BI Service architecture, workspaces, and licensing</td></tr>
+              <tr><td>Module 2: Connect to Data</td><td><strong>Phase 1</strong></td><td>Bring raw AP Transactions and Vendor Risk Master CSVs into Power BI</td></tr>
+              <tr><td>Module 3: Prepare Data</td><td><strong>Phase 2</strong></td><td>Profile and clean messy ERP data in <strong>Power Query Online</strong></td></tr>
+              <tr><td>Module 4: Create a Data Model</td><td><strong>Phase 3A</strong></td><td>Link <code>Vendor_Master_Risk</code> to <code>AP_Invoice_Transactions</code> (<code>1:*</code>)</td></tr>
+              <tr><td>Module 5: Calculations with DAX</td><td><strong>Phase 3B</strong></td><td>Write 5 Audit DAX measures (<code>SUM</code>, <code>COUNTROWS</code>, <code>CALCULATE</code>, <code>DIVIDE</code>)</td></tr>
+              <tr><td>Module 6: Create Visualizations</td><td><strong>Phase 4</strong></td><td>Build a 2-page interactive report with Cards, Charts, Slicers &amp; Filters</td></tr>
+              <tr><td>Module 7: Build Dashboards</td><td><strong>Phase 5</strong></td><td>Pin tiles to <em>Audit Control Tower</em> dashboard &amp; configure a Data Alert</td></tr>
+              <tr><td>Module 8: Publish &amp; Share</td><td><strong>Phase 6</strong></td><td>Export exception tables to Excel/CSV &amp; review sharing/refresh rules</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PART 2: SCENARIO & SCHEMA -->
+      <section id="part2" class="section-block">
+        <div class="section-header">
+          <span class="section-num">PART 2</span>
+          <h2>Audit Scenario, Schema &amp; Data Quality Issues</h2>
+        </div>
+
+        <p>
+          You are performing an <strong>Internal Audit &amp; Spend Control Review</strong> on Q1–Q2 2026 Accounts Payable (AP) transactions (<code>2026-01-05</code> to <code>2026-06-28</code>). Your dataset contains a <strong>Fact Table</strong> (<code>AP_Invoice_Transactions</code>) and a <strong>Dimension Table</strong> (<code>Vendor_Master_Risk</code>) linked on <code>Vendor_ID</code>.
+        </p>
+
+        <div class="kpi-strip">
+          <div class="kpi-tile">
+            <div class="kpi-label">Total Spend (Clean)</div>
+            <div class="kpi-val">$445,854.66</div>
+            <div class="kpi-sub">120 unique transactions</div>
+          </div>
+          <div class="kpi-tile kpi-warn">
+            <div class="kpi-label">Unapproved Spend</div>
+            <div class="kpi-val">$65,530.65</div>
+            <div class="kpi-sub">8 unapproved invoices</div>
+          </div>
+          <div class="kpi-tile kpi-danger">
+            <div class="kpi-label">High-Risk Vendor Spend</div>
+            <div class="kpi-val">$72,296.38</div>
+            <div class="kpi-sub">16.22% of total spend</div>
+          </div>
+          <div class="kpi-tile kpi-emerald">
+            <div class="kpi-label">Unapproved Vendors</div>
+            <div class="kpi-val">$61,280.26</div>
+            <div class="kpi-sub">7 wire payments (V-110, V-114)</div>
+          </div>
+        </div>
+
+        <h3 id="data-issues">2.3 Six Data Quality Flaws You Will Clean vs. Real Audit Exceptions</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Issue in Raw CSV</th>
+                <th>Type</th>
+                <th>How You Handle It in This Lab</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Rows 1–2 contain ERP export banner &amp; blank row</td>
+                <td>Technical ETL Flaw</td>
+                <td><strong>Remove top rows (2)</strong> + <strong>Use first row as headers</strong> (Phase 2.2)</td>
+              </tr>
+              <tr>
+                <td>Unneeded <code>Internal_Temp_Note</code> column</td>
+                <td>Clutter</td>
+                <td><strong>Remove column</strong> (Phase 2.3)</td>
+              </tr>
+              <tr>
+                <td>Exact duplicate rows for <code>TXN-1005</code> &amp; <code>TXN-1042</code> (122 → 120)</td>
+                <td>Technical Export Glitch</td>
+                <td><strong>Remove duplicates</strong> on <code>Transaction_ID</code> (Phase 2.4)</td>
+              </tr>
+              <tr>
+                <td><code>Invoice_Amount</code> formatted as <code>"$4,868.37"</code> (Text)</td>
+                <td>Formatting Flaw</td>
+                <td><strong>Replace values</strong> (<code>$</code> and <code>,</code> → blank) + set <strong>Decimal number</strong> (Phase 2.5)</td>
+              </tr>
+              <tr>
+                <td><code>CostCenter_Code</code> combined + messy casing (<code>"  CC305-technology "</code>)</td>
+                <td>Standardization Flaw</td>
+                <td><strong>Trim</strong> + <strong>Split by delimiter (<code>-</code>)</strong> + <strong>Capitalize each word</strong> (Phase 2.6)</td>
+              </tr>
+              <tr>
+                <td>Blank/null values in <code>Approval_Status</code> (8 rows)</td>
+                <td>Missing Label</td>
+                <td><strong>Replace values</strong> (blank/null → <code>Pending / Missing</code>) (Phase 2.7)</td>
+              </tr>
+              <tr>
+                <td><strong>Double-Billed Invoice <code>INV-2026-088</code></strong> (<code>TXN-1088</code> &amp; <code>TXN-1089</code>)</td>
+                <td><strong>REAL AUDIT EXCEPTION</strong></td>
+                <td><strong>Keep!</strong> Uncover on Report Page 2 (same vendor, invoice #, and $2,161.29 amount)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PART 3: HANDS-ON LABS -->
+      <section id="phase1" class="section-block">
+        <div class="section-header">
+          <span class="section-num">PHASE 1</span>
+          <h2>Sign In &amp; Bring Data into Power BI (Browser)</h2>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 1.1 – 1.3: Sign In &amp; Upload <code>AP_Invoice_Transactions_Raw.csv</code></span>
+            <span class="step-badge">DIAD Module 2</span>
+          </div>
+          <ol>
+            <li>Download <strong><code>AP_Invoice_Transactions_Raw.csv</code></strong> and <strong><code>Vendor_Master_Risk.csv</code></strong> from the <a href="#downloads">Datasets section</a> above.</li>
+            <li>Open <code>https://app.powerbi.com</code> in Edge or Chrome and sign in with your Microsoft 365 work/school account.</li>
+            <li>In the left pane, click <strong>Workspaces</strong> &gt; <strong>My workspace</strong>.</li>
+            <li>Select <strong>+ New item</strong> &gt; <strong>Semantic model</strong> &gt; <strong>Get data</strong> (or <strong>Create</strong> &gt; <strong>Get data</strong>) to launch Power Query Online.</li>
+            <li>Choose <strong>Upload file</strong> (or <strong>Text/CSV</strong> &gt; <strong>Upload file</strong>) and upload <code>AP_Invoice_Transactions_Raw.csv</code>.</li>
+            <li>When prompted for credentials, choose <strong>Organizational account</strong>, sign in, and click <strong>Next</strong> / <strong>Transform data</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="callout callout-info">
+          <div class="callout-title">💡 Quick-Start Fallback Path (If Upload / Power Query Online Is Restricted)</div>
+          If your organization blocks Power Query Online file upload: click <strong>+ New item</strong> &gt; <strong>Semantic model</strong> &gt; <strong>CSV</strong> (or <strong>Paste or manually enter data</strong>). Note from Microsoft Learn: <em>Paste or manually enter data</em> supports up to <strong>512 KB</strong> per paste, table names up to <strong>80 chars</strong>, column names up to <strong>512 chars</strong>, and has no scheduled refresh. Use <code>AP_Invoice_Transactions_Clean.csv</code> + <code>Vendor_Master_Risk.csv</code>, read Phase 2 to learn the concepts, and continue at Phase 3 or 4!
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 1.4: Add <code>Vendor_Master_Risk.csv</code> into the Same Query Editor</span>
+            <span class="step-badge">Multi-Table Setup</span>
+          </div>
+          <ol>
+            <li>Inside Power Query Online, click <strong>Home</strong> &gt; <strong>Get data</strong> &gt; <strong>Upload file</strong>.</li>
+            <li>Upload <strong><code>Vendor_Master_Risk.csv</code></strong> using the same <strong>Organizational account</strong> credential and click <strong>Next</strong>.</li>
+            <li>Confirm both queries appear in the left <strong>Queries</strong> pane, and rename <code>AP_Invoice_Transactions_Raw</code> to <strong><code>AP_Invoice_Transactions</code></strong>.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- PHASE 2 -->
+      <section id="phase2" class="section-block">
+        <div class="section-header">
+          <span class="section-num">PHASE 2</span>
+          <h2>Profile, Clean &amp; Transform Data in Power Query Online</h2>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 2.1: Turn On Data Profiling Tools</span>
+            <span class="step-badge">DIAD Module 3</span>
+          </div>
+          <ol>
+            <li>Select <strong><code>AP_Invoice_Transactions</code></strong> in the left Queries pane.</li>
+            <li>Go to the <strong>View</strong> tab &gt; <strong>Data view</strong> &gt; enable <strong>Column quality</strong>, <strong>Column distribution</strong>, and <strong>Column profile</strong>.</li>
+            <li><em>MS Learn Tip:</em> On large real-world audits (&gt;1,000 rows), click <code>Column profiling based on top 1000 rows</code> in the bottom-left status bar and switch to <strong>Column profiling based on entire data set</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Steps 2.2 – 2.4: Remove Banner Rows, Promote Headers, Drop Clutter &amp; Deduplicate</span>
+            <span class="step-badge">Structural Cleaning</span>
+          </div>
+          <ol>
+            <li><strong>Remove Top Rows:</strong> On the <strong>Home</strong> tab, select <strong>Remove rows</strong> &gt; <strong>Remove top rows</strong> &gt; enter <code>2</code> &gt; <strong>OK</strong>.</li>
+            <li><strong>Promote Headers:</strong> On the <strong>Home</strong> tab, click <strong>Use first row as headers</strong>.</li>
+            <li><strong>Remove Clutter Column:</strong> Scroll right, right-click <code>Internal_Temp_Note</code> &gt; <strong>Remove columns</strong>.</li>
+            <li><strong>Remove Export Duplicates:</strong> Click <code>Transaction_ID</code>. Column distribution shows <code>120 distinct, 118 unique</code> (<code>TXN-1005</code> and <code>TXN-1042</code> appear twice). Right-click <code>Transaction_ID</code> &gt; <strong>Remove duplicates</strong>. Confirm it now shows <code>120 distinct, 120 unique</code>.</li>
+          </ol>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Steps 2.5 – 2.9: Fix Currency/Date Types, Split Cost Center, Clean Nulls &amp; Save</span>
+            <span class="step-badge">Data Types &amp; Standardization</span>
+          </div>
+          <ol>
+            <li><strong>Clean <code>Invoice_Amount</code>:</strong> Right-click <code>Invoice_Amount</code> &gt; <strong>Replace values</strong>: find <code>$</code>, replace with <em>(blank)</em> &gt; <strong>OK</strong>. Repeat to replace <code>,</code> with <em>(blank)</em>. Then click its header icon (<code>ABC</code>) and select <strong>Decimal number</strong>.</li>
+            <li><strong>Fix Other Types:</strong> Set <code>Tax_Amount</code> to <strong>Decimal number</strong> and <code>Invoice_Date</code> to <strong>Date</strong>.</li>
+            <li><strong>Trim &amp; Split <code>CostCenter_Code</code>:</strong> Right-click <code>CostCenter_Code</code> &gt; <strong>Transform</strong> &gt; <strong>Trim</strong>. Then right-click &gt; <strong>Split column</strong> &gt; <strong>By delimiter</strong> &gt; enter <code>-</code> &gt; <strong>OK</strong>.</li>
+            <li><strong>Rename &amp; Capitalize:</strong> Rename <code>CostCenter_Code.1</code> to <strong><code>Cost_Center_ID</code></strong> (optional: <em>Transform &gt; Uppercase</em>). Rename <code>CostCenter_Code.2</code> to <strong><code>Department</code></strong>, then right-click <code>Department</code> &gt; <strong>Transform</strong> &gt; <strong>Capitalize each word</strong> (confirm <strong>6 distinct values</strong>).</li>
+            <li><strong>Handle Blanks in <code>Approval_Status</code>:</strong> Right-click <code>Approval_Status</code> &gt; <strong>Replace values</strong> &gt; find <code>null</code> (or blank if empty text) &gt; replace with <code>Pending / Missing</code> &gt; <strong>OK</strong>.</li>
+            <li><strong>Verify Vendor Table:</strong> Select <code>Vendor_Master_Risk</code> (15 rows) and verify <code>Payment_Terms_Days</code> is <strong>Whole number</strong>.</li>
+            <li><strong>Save:</strong> Click <strong>Create a semantic model only</strong>, name it <strong><code>FinAudit_AP_Control_Model</code></strong>, and save to <strong>My workspace</strong>.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- PHASE 3 -->
+      <section id="phase3" class="section-block">
+        <div class="section-header">
+          <span class="section-num">PHASE 3</span>
+          <h2>Model Relationships &amp; Audit DAX Measures in the Browser</h2>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Steps 3.1 – 3.2: Open Semantic Model &amp; Verify Star Schema Relationship</span>
+            <span class="step-badge">DIAD Module 4</span>
+          </div>
+          <ol>
+            <li>In <strong>My workspace</strong>, click <strong>More options (<code>...</code>)</strong> next to <code>FinAudit_AP_Control_Model</code> &gt; <strong>Open semantic model</strong> and ensure <strong>Editing</strong> mode is active.</li>
+            <li>Click <strong>Manage relationships</strong> on the <strong>Home</strong> ribbon.</li>
+            <li>Verify (or create) an active relationship: <strong><code>Vendor_Master_Risk[Vendor_ID]</code></strong> &rarr; <strong><code>AP_Invoice_Transactions[Vendor_ID]</code></strong>, Cardinality = <strong>One to many (<code>1:*</code>)</strong>, Cross-filter direction = <strong>Single</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 3.3: Create 5 Finance &amp; Audit DAX Measures</span>
+            <span class="step-badge">DIAD Module 5</span>
+          </div>
+          <p>Highlight <code>AP_Invoice_Transactions</code> in the <strong>Data</strong> pane, click <strong>New measure</strong> on the <strong>Home</strong> ribbon for each formula below, paste, press <strong>Enter</strong>, and apply formatting:</p>
+
+          <div class="code-wrapper">
+            <div class="code-topbar"><span>Measure 1 — Currency ($), 2 decimals</span><button class="copy-btn" onclick="copyCode(this)">Copy DAX</button></div>
+            <pre><code>Total Spend = SUM(AP_Invoice_Transactions[Invoice_Amount])</code></pre>
+          </div>
+
+          <div class="code-wrapper">
+            <div class="code-topbar"><span>Measure 2 — Whole number with comma</span><button class="copy-btn" onclick="copyCode(this)">Copy DAX</button></div>
+            <pre><code>Invoice Count = COUNTROWS(AP_Invoice_Transactions)</code></pre>
+          </div>
+
+          <div class="code-wrapper">
+            <div class="code-topbar"><span>Measure 3 — Currency ($), 2 decimals</span><button class="copy-btn" onclick="copyCode(this)">Copy DAX</button></div>
+            <pre><code>Unapproved Spend =
+CALCULATE(
+    [Total Spend],
+    AP_Invoice_Transactions[Approval_Status] = "Pending / Missing"
+)</code></pre>
+          </div>
+
+          <div class="code-wrapper">
+            <div class="code-topbar"><span>Measure 4 — Currency ($), 2 decimals (filters across 1:* relationship)</span><button class="copy-btn" onclick="copyCode(this)">Copy DAX</button></div>
+            <pre><code>High Risk Vendor Spend =
+CALCULATE(
+    [Total Spend],
+    Vendor_Master_Risk[Risk_Tier] = "High"
+)</code></pre>
+          </div>
+
+          <div class="code-wrapper">
+            <div class="code-topbar"><span>Measure 5 — Percentage (%), 2 decimals (MS Learn safe DIVIDE)</span><button class="copy-btn" onclick="copyCode(this)">Copy DAX</button></div>
+            <pre><code>High Risk Spend % = DIVIDE([High Risk Vendor Spend], [Total Spend], 0)</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- PHASE 4 -->
+      <section id="phase4" class="section-block">
+        <div class="section-header">
+          <span class="section-num">PHASE 4</span>
+          <h2>Build Interactive Finance &amp; Audit Report Visuals</h2>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Steps 4.1 – 4.2: Page 1 — Executive Spend &amp; Risk Overview</span>
+            <span class="step-badge">DIAD Module 6</span>
+          </div>
+          <ol>
+            <li>Click <strong>New report</strong> from the model editor ribbon (or <code>...</code> &gt; <strong>Create report</strong> &gt; <strong>Start from scratch</strong>).</li>
+            <li>Rename <code>Page 1</code> to <strong><code>Executive Spend &amp; Risk Overview</code></strong>.</li>
+            <li><strong>4 KPI Cards (Top Row):</strong> Add 4 <strong>Card</strong> visuals for <code>Total Spend</code> (<code>$445,854.66</code>), <code>Invoice Count</code> (<code>120</code>), <code>Unapproved Spend</code> (<code>$65,530.65</code>), and <code>High Risk Spend %</code> (<code>16.22%</code>). <em>Tip: Set Callout value Display units = None to view exact cents.</em></li>
+            <li><strong>Bar Chart:</strong> Clustered bar chart with Y-axis = <code>Department</code>, X-axis = <code>[Total Spend]</code>.</li>
+            <li><strong>Donut Chart:</strong> Donut chart with Legend = <code>Vendor_Master_Risk[Risk_Tier]</code>, Values = <code>[Total Spend]</code>.</li>
+            <li><strong>Line Chart:</strong> Line chart with X-axis = <code>Invoice_Date</code> (Month), Y-axis = <code>[Total Spend]</code>.</li>
+            <li><strong>Slicers:</strong> Add two <strong>Slicer</strong> visuals for <code>Department</code> and <code>Vendor_Master_Risk[Approved_Vendor_Flag]</code>. Test clicking <code>No</code> on <code>Approved_Vendor_Flag</code>—you should see <code>$61,280.26</code> across <code>7</code> invoices! Clear the slicer afterward.</li>
+          </ol>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Steps 4.3 – 4.4: Page 2 — Audit Exception Workbench &amp; Save</span>
+            <span class="step-badge">Filters Pane Testing</span>
+          </div>
+          <ol>
+            <li>Click <strong><code>+</code></strong> to add a second page and name it <strong><code>Audit Exception Workbench</code></strong>.</li>
+            <li>Add a <strong>Table</strong> visual with: <code>Transaction_ID</code>, <code>Invoice_Number</code>, <code>Invoice_Date</code>, <code>Vendor_Name</code>, <code>Risk_Tier</code>, <code>Approved_Vendor_Flag</code>, <code>Department</code>, <code>Invoice_Amount</code>, <code>Approval_Status</code>, and <code>Payment_Method</code>.</li>
+            <li><strong>Use the Filters Pane:</strong> Drag <code>Approval_Status</code> to <em>Filters on this page</em> (check <code>Pending / Missing</code>) and drag <code>Invoice_Amount</code> to <em>Filters on this visual</em> (<code>is greater than 5000</code>). You immediately isolate the <strong>7 high-value unapproved invoices</strong>!</li>
+            <li>Clear those filters and sort by <code>Invoice_Number</code> (or add an <code>Invoice_Number</code> slicer) to catch <strong><code>INV-2026-088</code></strong> billed twice (<code>TXN-1088</code> &amp; <code>TXN-1089</code>).</li>
+            <li>Click <strong>File</strong> &gt; <strong>Save</strong> and name the report <strong><code>FinAudit Spend &amp; Control Report</code></strong>.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- PHASE 5 -->
+      <section id="phase5" class="section-block">
+        <div class="section-header">
+          <span class="section-num">PHASE 5</span>
+          <h2>Build an Executive Audit Dashboard &amp; Set Data Alerts</h2>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Steps 5.1 – 5.3: Pin Tiles, Configure Data Alert &amp; Quick Insights</span>
+            <span class="step-badge">DIAD Module 7</span>
+          </div>
+          <ol>
+            <li>In <code>FinAudit Spend &amp; Control Report</code> (Page 1), click <strong>Edit</strong> from the top bar if in Reading view.</li>
+            <li>Hover over the <strong><code>Total Spend</code></strong> Card and click the <strong>Pin</strong> icon (<code>📌</code>) &gt; <strong>New dashboard</strong> &gt; name it <strong><code>Audit Control Tower</code></strong> &gt; <strong>Pin</strong>.</li>
+            <li>Pin the <strong><code>Unapproved Spend</code></strong> Card, <strong>Department Bar Chart</strong>, and <strong>Risk Tier Donut Chart</strong> to Existing dashboard &gt; <code>Audit Control Tower</code>.</li>
+            <li>Open <strong><code>Audit Control Tower</code></strong>, arrange the 4 tiles, then hover over the <code>Unapproved Spend</code> Card tile &gt; <code>...</code> &gt; <strong>Manage alerts</strong> &gt; <strong>+ Add alert rule</strong> (<code>Above 50000</code>) &gt; <strong>Save and close</strong>. <em>(MS Learn: Alerts work only on Card, Gauge, and KPI tiles and notify only you upon refresh.)</em></li>
+            <li>Back in <strong>My workspace</strong>, click <code>...</code> on <code>FinAudit_AP_Control_Model</code> &gt; <strong>Get quick insights</strong> to inspect automated statistical outliers. <em>(MS Learn Note: Legacy dashboard Q&amp;A is scheduled for deprecation in February 2027 in favor of Copilot for Power BI.)</em></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- PHASE 6 -->
+      <section id="phase6" class="section-block">
+        <div class="section-header">
+          <span class="section-num">PHASE 6</span>
+          <h2>Export Audit Evidence, Sharing Rules &amp; Refresh</h2>
+        </div>
+
+        <div class="card">
+          <ol>
+            <li><strong>Export Audit Workpapers:</strong> On Page 2 (filtered to <code>Pending / Missing</code>), hover over the Table visual &gt; <code>...</code> &gt; <strong>Export data</strong> &gt; <strong>Summarized data</strong> (<code>.xlsx</code> or <code>.csv</code>).</li>
+            <li><strong>Sharing Governance (MS Learn):</strong> <em>My workspace</em> is private. Sharing via shared workspaces or Apps requires <strong>Power BI Pro</strong> or <strong>PPU</strong> for creators, and either Pro or a <strong>Fabric F64+ / Premium</strong> capacity for Free viewers.</li>
+            <li><strong>Refresh Rules:</strong> Connecting to files in <strong>OneDrive for work or school</strong> / <strong>SharePoint</strong> supports automatic sync/scheduled refresh; <em>Paste or manually enter data</em> has no live refresh link.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- PART 4: ANSWER KEY & CHECKLIST -->
+      <section id="part4" class="section-block">
+        <div class="section-header">
+          <span class="section-num">PART 4</span>
+          <h2>Answer Key &amp; Interactive Completion Checklist</h2>
+        </div>
+
+        <h3>4.1 Exact Verification Numbers</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Department</th><th>Exact Total Spend</th><th>Risk Tier / Month</th><th>Exact Total Spend</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Human Resources</td><td>$97,521.68</td><td>Low / 2026-01</td><td>$310,618.04 / $72,941.95</td></tr>
+              <tr><td>Operations</td><td>$82,287.36</td><td>High / 2026-02</td><td>$72,296.38 / $74,343.49</td></tr>
+              <tr><td>Legal</td><td>$80,948.23</td><td>Medium / 2026-03</td><td>$62,940.24 / $88,678.05</td></tr>
+              <tr><td>Technology</td><td>$77,443.21</td><td>2026-04</td><td>$75,352.28</td></tr>
+              <tr><td>Finance</td><td>$67,539.34</td><td>2026-05</td><td>$66,440.23</td></tr>
+              <tr><td>Procurement</td><td>$40,114.84</td><td>2026-06</td><td>$68,098.66</td></tr>
+              <tr><td><strong>Grand Total (120 rows)</strong></td><td><strong>$445,854.66</strong></td><td><strong>Unapproved (8 rows)</strong></td><td><strong>$65,530.65</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-danger">
+          <div class="callout-title">🚨 Audit Exceptions You Should Flag</div>
+          <ul style="margin-bottom:0;">
+            <li><strong>7 High-Value Unapproved Invoices (&gt; $5,000):</strong> <code>TXN-1018</code> ($11,856.17), <code>TXN-1027</code> ($7,456.54), <code>TXN-1034</code> ($5,438.67 — Saturday <code>2026-02-21</code>), <code>TXN-1052</code> ($12,037.62), <code>TXN-1063</code> ($7,922.10), <code>TXN-1079</code> ($7,612.34), and <code>TXN-1095</code> ($8,470.60) — plus <code>TXN-1112</code> ($4,736.61).</li>
+            <li><strong>Duplicate Invoice Number:</strong> <code>INV-2026-088</code> paid twice (<code>TXN-1088</code> &amp; <code>TXN-1089</code>, Cascade Event Studios, Legal, $2,161.29 each).</li>
+          </ul>
+        </div>
+
+        <h3>4.2 Interactive Lab Checklist (Saves in Your Browser)</h3>
+        <div class="card" style="padding:8px 16px;">
+          <label class="check-row"><input type="checkbox" class="lab-check" data-id="p1"><span><strong>Phase 1:</strong> Signed in to <code>app.powerbi.com</code> and loaded both CSV datasets into <code>My workspace</code>.</span></label>
+          <label class="check-row"><input type="checkbox" class="lab-check" data-id="p2"><span><strong>Phase 2:</strong> Enabled Data Profiling, removed 2 top rows, dropped clutter, deduplicated <code>Transaction_ID</code> (120 rows), fixed types, split <code>CostCenter_Code</code>, and replaced blank approvals.</span></label>
+          <label class="check-row"><input type="checkbox" class="lab-check" data-id="p3"><span><strong>Phase 3:</strong> Verified <code>1:*</code> relationship on <code>Vendor_ID</code> and created all 5 formatted DAX measures.</span></label>
+          <label class="check-row"><input type="checkbox" class="lab-check" data-id="p4"><span><strong>Phase 4:</strong> Built Page 1 (KPIs + 3 charts + 2 slicers) and Page 2 (Exception Table + Filters), matching <code>$445,854.66</code> total spend.</span></label>
+          <label class="check-row"><input type="checkbox" class="lab-check" data-id="p5"><span><strong>Phase 5:</strong> Pinned 4 tiles to <code>Audit Control Tower</code> dashboard and configured a Data Alert on <code>Unapproved Spend</code>.</span></label>
+          <label class="check-row"><input type="checkbox" class="lab-check" data-id="p6"><span><strong>Phase 6:</strong> Exported exception evidence from Page 2 and reviewed workspace sharing rules.</span></label>
+        </div>
+      </section>
+
+      <!-- PART 5: TROUBLESHOOTING -->
+      <section id="part5" class="section-block">
+        <div class="section-header">
+          <span class="section-num">PART 5</span>
+          <h2>Beginner Troubleshooting Guide</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Issue</th><th>Cause (Microsoft Learn)</th><th>Fix</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Open semantic model</strong> is disabled</td><td>Tenant setting for web modeling is off or lacks write access</td><td>Use <strong>My workspace</strong> or ask admin to enable <em>Users can edit semantic models in the Power BI service</em></td></tr>
+              <tr><td><strong>Decimal number</strong> shows <code>Error</code></td><td><code>$</code> or <code>,</code> conflicts with browser locale</td><td>Use <strong>Replace values</strong> to strip <code>$</code> and <code>,</code> before changing type</td></tr>
+              <tr><td><strong>Manage alerts</strong> missing on a tile</td><td>Alerts only support Card, Gauge, or KPI tiles</td><td>Pin the <code>Unapproved Spend</code> Card visual and configure the alert there</td></tr>
+              <tr><td><strong>Dataflow</strong> unavailable in My workspace</td><td>Standard Dataflows require Pro/PPU/Capacity in shared workspaces</td><td>Use <strong>New item &gt; Semantic model &gt; Get data</strong> in <code>My workspace</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PART 6: REFERENCES -->
+      <section id="part6" class="section-block">
+        <div class="section-header">
+          <span class="section-num">PART 6</span>
+          <h2>Official Microsoft Learn References</h2>
+        </div>
+        <div class="card">
+          <ul style="margin-bottom:0;">
+            <li><a href="https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview" target="_blank" rel="noopener">What is Power BI?</a></li>
+            <li><a href="https://learn.microsoft.com/en-us/power-bi/fundamentals/service-basic-concepts" target="_blank" rel="noopener">Power BI service basics: key concepts and terms</a></li>
+            <li><a href="https://learn.microsoft.com/en-us/learn/paths/dashboard-in-a-day/" target="_blank" rel="noopener">Dashboard in a Day — Online Workshop (Microsoft Learn)</a></li>
+            <li><a href="https://learn.microsoft.com/en-us/power-bi/create-reports/service-create-new-report" target="_blank" rel="noopener">Create a report from an Excel file in the Power BI service</a></li>
+            <li><a href="https://learn.microsoft.com/en-us/power-bi/create-reports/service-quick-create-report" target="_blank" rel="noopener">Create quick reports in the Power BI service</a></li>
+            <li><a href="https://learn.microsoft.com/en-us/power-bi/transform-model/service-edit-data-models" target="_blank" rel="noopener">Edit semantic models in the Power BI service</a></li>
+            <li><a href="https://learn.microsoft.com/en-us/power-bi/transform-model/dataflows/dataflows-create-use" target="_blank" rel="noopener">Creating a dataflow (Power Query Online)</a></li>
+            <li><a href="https://learn.microsoft.com/en-us/power-bi/create-reports/service-dashboard-create" target="_blank" rel="noopener">Create a Power BI dashboard from a report</a></li>
+            <li><a href="https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-set-data-alerts" target="_blank" rel="noopener">Set data alerts in the Power BI service</a></li>
+            <li><a href="https://learn.microsoft.com/en-us/power-bi/create-reports/service-insights" target="_blank" rel="noopener">Generate data insights on your semantic model automatically</a></li>
+            <li><a href="https://learn.microsoft.com/en-us/dax/divide-function-dax" target="_blank" rel="noopener">DIVIDE function (DAX)</a> &amp; <a href="https://learn.microsoft.com/en-us/dax/calculate-function-dax" target="_blank" rel="noopener">CALCULATE function (DAX)</a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- EMBEDDED CSV DATASETS (SELF-CONTAINED INSIDE THIS HTML) -->
+  <script type="text/plain" id="csv-raw">ERP Export - Accounts Payable Subledger | Period: Q1-Q2 2026 | Confidentiality: Internal Audit,,,,,,,,,,,
+,,,,,,,,,,,
+Transaction_ID,Invoice_Number,Invoice_Date,Vendor_ID,CostCenter_Code,Expense_Category,Invoice_Amount,Tax_Amount,Approval_Status,Approver_Name,Payment_Method,Internal_Temp_Note
+TXN-1001,INV-2026-001,2026-01-05,V-102,  CC305-technology ,Audit & Advisory,"$4,868.37",389.47,Approved,Priya Nair (CIO),ACH,ERP_TMP_CHECK
+TXN-1002,INV-2026-002,2026-01-06,V-104,CC501-LEGAL,Cloud & Software,"$5,736.83",458.95,Approved,Elena Rostova (General Counsel),Check,
+TXN-1003,INV-2026-003,2026-01-07,V-112,CC501-Legal,Facilities & Maintenance,"$2,735.09",218.81,Approved,Elena Rostova (General Counsel),Check,
+TXN-1004,INV-2026-004,2026-01-09,V-112, CC402-operations,Facilities & Maintenance,$957.81,76.62,Approved,David Thorne (COO),ACH,
+TXN-1005,INV-2026-005,2026-01-12,V-102,  CC305-technology ,Audit & Advisory,"$7,162.36",572.99,Approved,Priya Nair (CIO),Check,
+TXN-1005,INV-2026-005,2026-01-12,V-102,  CC305-technology ,Audit & Advisory,"$7,162.36",572.99,Approved,Priya Nair (CIO),Check,
+TXN-1006,INV-2026-006,2026-01-12,V-101,CC601-HUMAN RESOURCES,Cloud & Software,"$4,779.09",382.33,Approved,Kevin Patel (CHRO),Corporate Card,
+TXN-1007,INV-2026-007,2026-01-13,V-104,CC402-Operations,Cloud & Software,"$3,036.05",242.88,Approved,David Thorne (COO),Corporate Card,
+TXN-1008,INV-2026-008,2026-01-15,V-107, CC601-human resources,Equipment & Hardware,"$4,949.19",395.94,Approved,Kevin Patel (CHRO),ACH,ERP_TMP_CHECK
+TXN-1009,INV-2026-009,2026-01-16,V-115,  CC305-technology ,Cloud & Software,"$1,854.55",148.36,Approved,Priya Nair (CIO),Corporate Card,
+TXN-1010,INV-2026-010,2026-01-19,V-105,CC402-OPERATIONS,Office Supplies,$665.62,53.25,Approved,David Thorne (COO),Corporate Card,
+TXN-1011,INV-2026-011,2026-01-19,V-101,CC601-Human Resources,Cloud & Software,"$3,892.57",311.41,Approved,Kevin Patel (CHRO),Check,
+TXN-1012,INV-2026-012,2026-01-20,V-109, CC402-operations,Marketing & Events,$517.52,41.40,Approved,David Thorne (COO),Check,
+TXN-1013,INV-2026-013,2026-01-22,V-102,  CC402-operations ,Audit & Advisory,"$4,896.42",391.71,Approved,David Thorne (COO),Check,
+TXN-1014,INV-2026-014,2026-01-23,V-107,CC501-LEGAL,Equipment & Hardware,"$3,088.10",247.05,Approved,Elena Rostova (General Counsel),Check,
+TXN-1015,INV-2026-015,2026-01-26,V-112,CC402-Operations,Facilities & Maintenance,"$1,763.20",141.06,Approved,David Thorne (COO),ACH,ERP_TMP_CHECK
+TXN-1016,INV-2026-016,2026-01-26,V-112, CC204-procurement,Facilities & Maintenance,"$2,509.19",200.74,Approved,Marcus Vance (VP Supply Chain),ACH,
+TXN-1017,INV-2026-017,2026-01-28,V-115,  CC501-legal ,Cloud & Software,"$7,673.82",613.91,Approved,Elena Rostova (General Counsel),ACH,
+TXN-1018,INV-2026-018,2026-01-29,V-114,CC601-HUMAN RESOURCES,Marketing & Events,"$11,856.17",948.49,,,Wire,
+TXN-1019,INV-2026-019,2026-02-02,V-108,CC204-Procurement,Audit & Advisory,"$4,719.43",377.55,Approved,Marcus Vance (VP Supply Chain),Wire,
+TXN-1020,INV-2026-020,2026-02-02,V-102, CC601-human resources,Audit & Advisory,"$6,315.16",505.21,Approved,Kevin Patel (CHRO),Check,
+TXN-1021,INV-2026-021,2026-02-03,V-115,  CC501-legal ,Cloud & Software,"$3,032.35",242.59,Approved,Elena Rostova (General Counsel),Check,
+TXN-1022,INV-2026-022,2026-02-04,V-113,CC305-TECHNOLOGY,Office Supplies,"$1,867.04",149.36,Approved,Priya Nair (CIO),Check,ERP_TMP_CHECK
+TXN-1023,INV-2026-023,2026-02-05,V-107,CC402-Operations,Equipment & Hardware,"$2,678.48",214.28,Approved,David Thorne (COO),Corporate Card,
+TXN-1024,INV-2026-024,2026-02-09,V-101, CC101-finance,Cloud & Software,"$2,293.86",183.51,Approved,Sarah Jenkins (Controller),Check,
+TXN-1025,INV-2026-025,2026-02-09,V-111,  CC402-operations ,Professional Services,"$1,311.81",104.94,Approved,David Thorne (COO),Wire,
+TXN-1026,INV-2026-026,2026-02-10,V-105,CC601-HUMAN RESOURCES,Office Supplies,"$1,682.43",134.59,Approved,Kevin Patel (CHRO),Check,
+TXN-1027,INV-2026-027,2026-02-11,V-110,CC402-Operations,Audit & Advisory,"$7,456.54",596.52,,,Wire,
+TXN-1028,INV-2026-028,2026-02-13,V-101, CC305-technology,Cloud & Software,"$3,511.60",280.93,Approved,Priya Nair (CIO),ACH,
+TXN-1029,INV-2026-029,2026-02-16,V-108,  CC601-human resources ,Audit & Advisory,"$6,430.58",514.45,Approved,Kevin Patel (CHRO),Corporate Card,ERP_TMP_CHECK
+TXN-1030,INV-2026-030,2026-02-16,V-108,CC204-PROCUREMENT,Audit & Advisory,"$8,261.05",660.88,Approved,Marcus Vance (VP Supply Chain),Check,
+TXN-1031,INV-2026-031,2026-02-17,V-102,CC601-Human Resources,Audit & Advisory,"$3,145.20",251.62,Approved,Kevin Patel (CHRO),Check,
+TXN-1032,INV-2026-032,2026-02-18,V-106, CC101-finance,Facilities & Maintenance,$824.03,65.92,Approved,Sarah Jenkins (Controller),Check,
+TXN-1033,INV-2026-033,2026-02-20,V-103,  CC402-operations ,Travel & Lodging,"$2,953.62",236.29,Approved,David Thorne (COO),ACH,
+TXN-1034,INV-2026-034,2026-02-21,V-101,CC402-OPERATIONS,Cloud & Software,"$5,438.67",435.09,,,ACH,
+TXN-1035,INV-2026-035,2026-02-23,V-112,CC204-Procurement,Facilities & Maintenance,$981.12,78.49,Approved,Marcus Vance (VP Supply Chain),ACH,
+TXN-1036,INV-2026-036,2026-02-24,V-111, CC305-technology,Professional Services,"$2,222.01",177.76,Approved,Priya Nair (CIO),Corporate Card,ERP_TMP_CHECK
+TXN-1037,INV-2026-037,2026-02-26,V-103,  CC101-finance ,Travel & Lodging,"$1,174.66",93.97,Approved,Sarah Jenkins (Controller),Check,
+TXN-1038,INV-2026-038,2026-02-27,V-115,CC601-HUMAN RESOURCES,Cloud & Software,"$8,043.85",643.51,Approved,Kevin Patel (CHRO),Wire,
+TXN-1039,INV-2026-039,2026-03-02,V-108,CC501-Legal,Audit & Advisory,"$2,157.88",172.63,Approved,Elena Rostova (General Counsel),Corporate Card,
+TXN-1040,INV-2026-040,2026-03-02,V-102, CC402-operations,Audit & Advisory,"$6,080.45",486.44,Approved,David Thorne (COO),Wire,
+TXN-1041,INV-2026-041,2026-03-04,V-109,  CC501-legal ,Marketing & Events,"$1,152.71",92.22,Approved,Elena Rostova (General Counsel),Check,
+TXN-1042,INV-2026-042,2026-03-05,V-107,CC204-PROCUREMENT,Equipment & Hardware,"$4,996.23",399.70,Approved,Marcus Vance (VP Supply Chain),Wire,
+TXN-1042,INV-2026-042,2026-03-05,V-107,CC204-PROCUREMENT,Equipment & Hardware,"$4,996.23",399.70,Approved,Marcus Vance (VP Supply Chain),Wire,
+TXN-1043,INV-2026-043,2026-03-06,V-107,CC101-Finance,Equipment & Hardware,"$8,199.42",655.95,Approved,Sarah Jenkins (Controller),Check,ERP_TMP_CHECK
+TXN-1044,INV-2026-044,2026-03-09,V-102, CC101-finance,Audit & Advisory,"$7,286.74",582.94,Approved,Sarah Jenkins (Controller),Corporate Card,
+TXN-1045,INV-2026-045,2026-03-09,V-101,  CC101-finance ,Cloud & Software,"$4,925.83",394.07,Approved,Sarah Jenkins (Controller),Corporate Card,
+TXN-1046,INV-2026-046,2026-03-11,V-113,CC305-TECHNOLOGY,Office Supplies,"$1,577.91",126.23,Approved,Priya Nair (CIO),ACH,
+TXN-1047,INV-2026-047,2026-03-12,V-108,CC402-Operations,Audit & Advisory,"$5,372.81",429.82,Approved,David Thorne (COO),Wire,
+TXN-1048,INV-2026-048,2026-03-16,V-103, CC501-legal,Travel & Lodging,"$1,782.86",142.63,Approved,Elena Rostova (General Counsel),Check,
+TXN-1049,INV-2026-049,2026-03-16,V-112,  CC305-technology ,Facilities & Maintenance,"$1,603.51",128.28,Approved,Priya Nair (CIO),Wire,
+TXN-1050,INV-2026-050,2026-03-17,V-113,CC601-HUMAN RESOURCES,Office Supplies,$455.05,36.40,Approved,Kevin Patel (CHRO),Check,ERP_TMP_CHECK
+TXN-1051,INV-2026-051,2026-03-18,V-101,CC204-Procurement,Cloud & Software,"$5,924.78",473.98,Approved,Marcus Vance (VP Supply Chain),Wire,
+TXN-1052,INV-2026-052,2026-03-19,V-114, CC101-finance,Marketing & Events,"$12,037.62",963.01,,,Wire,
+TXN-1053,INV-2026-053,2026-03-23,V-101,  CC402-operations ,Cloud & Software,"$7,537.10",602.97,Approved,David Thorne (COO),Wire,
+TXN-1054,INV-2026-054,2026-03-23,V-108,CC601-HUMAN RESOURCES,Audit & Advisory,"$6,154.03",492.32,Approved,Kevin Patel (CHRO),ACH,
+TXN-1055,INV-2026-055,2026-03-24,V-103,CC601-Human Resources,Travel & Lodging,"$1,813.31",145.06,Approved,Kevin Patel (CHRO),Wire,
+TXN-1056,INV-2026-056,2026-03-25,V-103, CC601-human resources,Travel & Lodging,"$2,740.91",219.27,Approved,Kevin Patel (CHRO),Check,
+TXN-1057,INV-2026-057,2026-03-27,V-105,  CC402-operations ,Office Supplies,"$1,822.38",145.79,Approved,David Thorne (COO),ACH,ERP_TMP_CHECK
+TXN-1058,INV-2026-058,2026-03-30,V-107,CC305-TECHNOLOGY,Equipment & Hardware,"$2,566.55",205.32,Approved,Priya Nair (CIO),Wire,
+TXN-1059,INV-2026-059,2026-03-30,V-105,CC402-Operations,Office Supplies,"$1,717.93",137.43,Approved,David Thorne (COO),Check,
+TXN-1060,INV-2026-060,2026-03-31,V-105, CC402-operations,Office Supplies,$772.04,61.76,Approved,David Thorne (COO),Check,
+TXN-1061,INV-2026-061,2026-04-02,V-108,  CC101-finance ,Audit & Advisory,"$5,048.94",403.92,Approved,Sarah Jenkins (Controller),Corporate Card,
+TXN-1062,INV-2026-062,2026-04-03,V-102,CC204-PROCUREMENT,Audit & Advisory,"$2,888.74",231.10,Approved,Marcus Vance (VP Supply Chain),ACH,
+TXN-1063,INV-2026-063,2026-04-06,V-110,CC402-Operations,Audit & Advisory,"$7,922.10",633.77,,,Wire,
+TXN-1064,INV-2026-064,2026-04-06,V-107, CC501-legal,Equipment & Hardware,"$6,918.19",553.46,Approved,Elena Rostova (General Counsel),Wire,ERP_TMP_CHECK
+TXN-1065,INV-2026-065,2026-04-07,V-101,  CC305-technology ,Cloud & Software,"$7,379.74",590.38,Approved,Priya Nair (CIO),Corporate Card,
+TXN-1066,INV-2026-066,2026-04-09,V-111,CC601-HUMAN RESOURCES,Professional Services,"$1,938.38",155.07,Approved,Kevin Patel (CHRO),Wire,
+TXN-1067,INV-2026-067,2026-04-10,V-102,CC501-Legal,Audit & Advisory,"$6,426.89",514.15,Approved,Elena Rostova (General Counsel),Wire,
+TXN-1068,INV-2026-068,2026-04-13,V-112, CC305-technology,Facilities & Maintenance,"$1,910.35",152.83,Approved,Priya Nair (CIO),Wire,
+TXN-1069,INV-2026-069,2026-04-13,V-102,  CC305-technology ,Audit & Advisory,"$1,903.94",152.32,Approved,Priya Nair (CIO),Check,
+TXN-1070,INV-2026-070,2026-04-15,V-103,CC101-FINANCE,Travel & Lodging,"$2,269.41",181.55,Approved,Sarah Jenkins (Controller),Corporate Card,
+TXN-1071,INV-2026-071,2026-04-16,V-109,CC601-Human Resources,Marketing & Events,"$2,616.84",209.35,Approved,Kevin Patel (CHRO),ACH,ERP_TMP_CHECK
+TXN-1072,INV-2026-072,2026-04-17,V-111, CC305-technology,Professional Services,"$1,066.52",85.32,Approved,Priya Nair (CIO),ACH,
+TXN-1073,INV-2026-073,2026-04-20,V-105,  CC305-technology ,Office Supplies,$726.10,58.09,Approved,Priya Nair (CIO),Corporate Card,
+TXN-1074,INV-2026-074,2026-04-20,V-102,CC101-FINANCE,Audit & Advisory,"$4,204.99",336.40,Approved,Sarah Jenkins (Controller),Corporate Card,
+TXN-1075,INV-2026-075,2026-04-22,V-107,CC101-Finance,Equipment & Hardware,"$1,618.37",129.47,Approved,Sarah Jenkins (Controller),Wire,
+TXN-1076,INV-2026-076,2026-04-23,V-101, CC305-technology,Cloud & Software,"$2,098.05",167.84,Approved,Priya Nair (CIO),Corporate Card,
+TXN-1077,INV-2026-077,2026-04-27,V-106,  CC402-operations ,Facilities & Maintenance,"$2,041.40",163.31,Approved,David Thorne (COO),ACH,
+TXN-1078,INV-2026-078,2026-04-27,V-107,CC305-TECHNOLOGY,Equipment & Hardware,"$5,636.84",450.95,Approved,Priya Nair (CIO),Check,ERP_TMP_CHECK
+TXN-1079,INV-2026-079,2026-04-28,V-107,CC601-Human Resources,Equipment & Hardware,"$7,612.34",608.99,,,Corporate Card,
+TXN-1080,INV-2026-080,2026-04-29,V-111, CC601-human resources,Professional Services,"$3,124.15",249.93,Approved,Kevin Patel (CHRO),Corporate Card,
+TXN-1081,INV-2026-081,2026-05-01,V-107,  CC305-technology ,Equipment & Hardware,"$8,113.56",649.08,Approved,Priya Nair (CIO),Corporate Card,
+TXN-1082,INV-2026-082,2026-05-04,V-101,CC601-HUMAN RESOURCES,Cloud & Software,"$6,420.76",513.66,Approved,Kevin Patel (CHRO),ACH,
+TXN-1083,INV-2026-083,2026-05-04,V-105,CC601-Human Resources,Office Supplies,"$1,225.12",98.01,Approved,Kevin Patel (CHRO),ACH,
+TXN-1084,INV-2026-084,2026-05-05,V-105, CC402-operations,Office Supplies,"$1,190.70",95.26,Approved,David Thorne (COO),ACH,
+TXN-1085,INV-2026-085,2026-05-06,V-111,  CC305-technology ,Professional Services,$832.47,66.60,Approved,Priya Nair (CIO),ACH,ERP_TMP_CHECK
+TXN-1086,INV-2026-086,2026-05-08,V-115,CC101-FINANCE,Cloud & Software,"$2,383.51",190.68,Approved,Sarah Jenkins (Controller),ACH,
+TXN-1087,INV-2026-087,2026-05-11,V-102,CC101-Finance,Audit & Advisory,"$2,117.48",169.40,Approved,Sarah Jenkins (Controller),Corporate Card,
+TXN-1088,INV-2026-088,2026-05-11,V-109, CC501-legal,Marketing & Events,"$2,161.29",172.90,Approved,Elena Rostova (General Counsel),Corporate Card,
+TXN-1089,INV-2026-088,2026-05-12,V-109,  CC501-legal ,Marketing & Events,"$2,161.29",172.90,Approved,David Thorne (COO),Corporate Card,
+TXN-1090,INV-2026-090,2026-05-14,V-107,CC402-OPERATIONS,Equipment & Hardware,"$3,953.43",316.27,Approved,David Thorne (COO),Check,
+TXN-1091,INV-2026-091,2026-05-15,V-113,CC204-Procurement,Office Supplies,"$2,535.98",202.88,Approved,Marcus Vance (VP Supply Chain),Wire,
+TXN-1092,INV-2026-092,2026-05-18,V-111, CC101-finance,Professional Services,"$2,201.61",176.13,Approved,Sarah Jenkins (Controller),Check,ERP_TMP_CHECK
+TXN-1093,INV-2026-093,2026-05-18,V-105,  CC204-procurement ,Office Supplies,$923.35,73.87,Approved,Marcus Vance (VP Supply Chain),ACH,
+TXN-1094,INV-2026-094,2026-05-19,V-105,CC501-LEGAL,Office Supplies,"$1,662.59",133.01,Approved,Elena Rostova (General Counsel),Corporate Card,
+TXN-1095,INV-2026-095,2026-05-21,V-114,CC305-Technology,Marketing & Events,"$8,470.60",677.65,,,Wire,
+TXN-1096,INV-2026-096,2026-05-22,V-113, CC501-legal,Office Supplies,$513.87,41.11,Approved,Elena Rostova (General Counsel),Wire,
+TXN-1097,INV-2026-097,2026-05-25,V-111,  CC101-finance ,Professional Services,"$2,168.13",173.45,Approved,Sarah Jenkins (Controller),Corporate Card,
+TXN-1098,INV-2026-098,2026-05-25,V-106,CC601-HUMAN RESOURCES,Facilities & Maintenance,"$1,785.32",142.83,Approved,Kevin Patel (CHRO),Corporate Card,
+TXN-1099,INV-2026-099,2026-05-27,V-101,CC601-Human Resources,Cloud & Software,"$7,336.76",586.94,Approved,Kevin Patel (CHRO),Wire,ERP_TMP_CHECK
+TXN-1100,INV-2026-100,2026-05-28,V-108, CC101-finance,Audit & Advisory,"$8,282.41",662.59,Approved,Sarah Jenkins (Controller),Wire,
+TXN-1101,INV-2026-101,2026-06-01,V-115,  CC402-operations ,Cloud & Software,"$6,363.07",509.05,Approved,David Thorne (COO),Corporate Card,
+TXN-1102,INV-2026-102,2026-06-01,V-104,CC501-LEGAL,Cloud & Software,"$7,252.08",580.17,Approved,Elena Rostova (General Counsel),Corporate Card,
+TXN-1103,INV-2026-103,2026-06-01,V-104,CC305-Technology,Cloud & Software,"$3,821.49",305.72,Approved,Priya Nair (CIO),Check,
+TXN-1104,INV-2026-104,2026-06-03,V-110, CC501-legal,Audit & Advisory,"$8,800.62",704.05,Approved,Elena Rostova (General Counsel),Wire,
+TXN-1105,INV-2026-105,2026-06-04,V-113,  CC501-legal ,Office Supplies,"$1,170.97",93.68,Approved,Elena Rostova (General Counsel),Wire,
+TXN-1106,INV-2026-106,2026-06-08,V-113,CC402-OPERATIONS,Office Supplies,$703.65,56.29,Approved,David Thorne (COO),ACH,ERP_TMP_CHECK
+TXN-1107,INV-2026-107,2026-06-08,V-106,CC501-Legal,Facilities & Maintenance,"$2,321.93",185.75,Approved,Elena Rostova (General Counsel),ACH,
+TXN-1108,INV-2026-108,2026-06-09,V-113, CC204-procurement,Office Supplies,$498.41,39.87,Approved,Marcus Vance (VP Supply Chain),Corporate Card,
+TXN-1109,INV-2026-109,2026-06-10,V-109,  CC501-legal ,Marketing & Events,"$2,406.47",192.52,Approved,Elena Rostova (General Counsel),Wire,
+TXN-1110,INV-2026-110,2026-06-12,V-115,CC601-HUMAN RESOURCES,Cloud & Software,"$1,935.49",154.84,Approved,Kevin Patel (CHRO),ACH,
+TXN-1111,INV-2026-111,2026-06-15,V-111,CC204-Procurement,Professional Services,"$2,756.94",220.56,Approved,Marcus Vance (VP Supply Chain),Corporate Card,
+TXN-1112,INV-2026-112,2026-06-15,V-110, CC501-legal,Audit & Advisory,"$4,736.61",378.93,,,Wire,
+TXN-1113,INV-2026-113,2026-06-16,V-107,  CC402-operations ,Equipment & Hardware,"$5,134.56",410.76,Approved,David Thorne (COO),Wire,ERP_TMP_CHECK
+TXN-1114,INV-2026-114,2026-06-17,V-111,CC101-FINANCE,Professional Services,$502.33,40.19,Approved,Sarah Jenkins (Controller),Check,
+TXN-1115,INV-2026-115,2026-06-19,V-106,CC501-Legal,Facilities & Maintenance,"$1,021.26",81.70,Approved,Elena Rostova (General Counsel),ACH,
+TXN-1116,INV-2026-116,2026-06-22,V-115, CC501-legal,Cloud & Software,"$6,034.53",482.76,Approved,Elena Rostova (General Counsel),Wire,
+TXN-1117,INV-2026-117,2026-06-22,V-103,  CC305-technology ,Travel & Lodging,"$1,121.11",89.69,Approved,Priya Nair (CIO),Corporate Card,
+TXN-1118,INV-2026-118,2026-06-23,V-106,CC204-PROCUREMENT,Facilities & Maintenance,"$3,119.62",249.57,Approved,Marcus Vance (VP Supply Chain),Wire,
+TXN-1119,INV-2026-119,2026-06-25,V-115,CC601-Human Resources,Cloud & Software,"$1,268.98",101.52,Approved,Kevin Patel (CHRO),Check,
+TXN-1120,INV-2026-120,2026-06-26,V-107, CC305-technology,Equipment & Hardware,"$7,128.54",570.28,Approved,Priya Nair (CIO),Wire,ERP_TMP_CHECK</script>
+  <script type="text/plain" id="csv-vendor">Vendor_ID,Vendor_Name,Vendor_Category,Country,Risk_Tier,Payment_Terms_Days,Approved_Vendor_Flag
+V-101,Apex Cloud Solutions,Cloud & Software,USA,Low,30,Yes
+V-102,Northstar Advisory LLP,Audit & Advisory,USA,Low,45,Yes
+V-103,Meridian Travel Partners,Travel & Lodging,USA,Medium,15,Yes
+V-104,Vanguard Cyber Defense,Cloud & Software,UK,Medium,30,Yes
+V-105,Summit Office Depot,Office Supplies,USA,Low,30,Yes
+V-106,Zenith Global Logistics,Facilities & Maintenance,Germany,Medium,45,Yes
+V-107,Silverline Hardware Corp,Equipment & Hardware,USA,Low,30,Yes
+V-108,Keystone Legal Counsel,Audit & Advisory,USA,Low,60,Yes
+V-109,Cascade Event Studios,Marketing & Events,Canada,High,15,Yes
+V-110,Orion Offshore Consulting,Audit & Advisory,Singapore,High,30,No
+V-111,BrightPath Staffing,Professional Services,USA,Medium,30,Yes
+V-112,Atlas Facility Services,Facilities & Maintenance,USA,Low,30,Yes
+V-113,Delta QuickPrint LLC,Office Supplies,USA,Low,15,Yes
+V-114,ShadowPeak Holdings,Marketing & Events,Cayman Islands,High,7,No
+V-115,BlueRidge Telecom,Cloud & Software,USA,Low,30,Yes</script>
+  <script type="text/plain" id="csv-clean">Transaction_ID,Invoice_Number,Invoice_Date,Vendor_ID,Cost_Center_ID,Department,Expense_Category,Invoice_Amount,Tax_Amount,Approval_Status,Approver_Name,Payment_Method
+TXN-1001,INV-2026-001,2026-01-05,V-102,CC305,Technology,Audit & Advisory,4868.37,389.47,Approved,Priya Nair (CIO),ACH
+TXN-1002,INV-2026-002,2026-01-06,V-104,CC501,Legal,Cloud & Software,5736.83,458.95,Approved,Elena Rostova (General Counsel),Check
+TXN-1003,INV-2026-003,2026-01-07,V-112,CC501,Legal,Facilities & Maintenance,2735.09,218.81,Approved,Elena Rostova (General Counsel),Check
+TXN-1004,INV-2026-004,2026-01-09,V-112,CC402,Operations,Facilities & Maintenance,957.81,76.62,Approved,David Thorne (COO),ACH
+TXN-1005,INV-2026-005,2026-01-12,V-102,CC305,Technology,Audit & Advisory,7162.36,572.99,Approved,Priya Nair (CIO),Check
+TXN-1006,INV-2026-006,2026-01-12,V-101,CC601,Human Resources,Cloud & Software,4779.09,382.33,Approved,Kevin Patel (CHRO),Corporate Card
+TXN-1007,INV-2026-007,2026-01-13,V-104,CC402,Operations,Cloud & Software,3036.05,242.88,Approved,David Thorne (COO),Corporate Card
+TXN-1008,INV-2026-008,2026-01-15,V-107,CC601,Human Resources,Equipment & Hardware,4949.19,395.94,Approved,Kevin Patel (CHRO),ACH
+TXN-1009,INV-2026-009,2026-01-16,V-115,CC305,Technology,Cloud & Software,1854.55,148.36,Approved,Priya Nair (CIO),Corporate Card
+TXN-1010,INV-2026-010,2026-01-19,V-105,CC402,Operations,Office Supplies,665.62,53.25,Approved,David Thorne (COO),Corporate Card
+TXN-1011,INV-2026-011,2026-01-19,V-101,CC601,Human Resources,Cloud & Software,3892.57,311.41,Approved,Kevin Patel (CHRO),Check
+TXN-1012,INV-2026-012,2026-01-20,V-109,CC402,Operations,Marketing & Events,517.52,41.4,Approved,David Thorne (COO),Check
+TXN-1013,INV-2026-013,2026-01-22,V-102,CC402,Operations,Audit & Advisory,4896.42,391.71,Approved,David Thorne (COO),Check
+TXN-1014,INV-2026-014,2026-01-23,V-107,CC501,Legal,Equipment & Hardware,3088.1,247.05,Approved,Elena Rostova (General Counsel),Check
+TXN-1015,INV-2026-015,2026-01-26,V-112,CC402,Operations,Facilities & Maintenance,1763.2,141.06,Approved,David Thorne (COO),ACH
+TXN-1016,INV-2026-016,2026-01-26,V-112,CC204,Procurement,Facilities & Maintenance,2509.19,200.74,Approved,Marcus Vance (VP Supply Chain),ACH
+TXN-1017,INV-2026-017,2026-01-28,V-115,CC501,Legal,Cloud & Software,7673.82,613.91,Approved,Elena Rostova (General Counsel),ACH
+TXN-1018,INV-2026-018,2026-01-29,V-114,CC601,Human Resources,Marketing & Events,11856.17,948.49,Pending / Missing,,Wire
+TXN-1019,INV-2026-019,2026-02-02,V-108,CC204,Procurement,Audit & Advisory,4719.43,377.55,Approved,Marcus Vance (VP Supply Chain),Wire
+TXN-1020,INV-2026-020,2026-02-02,V-102,CC601,Human Resources,Audit & Advisory,6315.16,505.21,Approved,Kevin Patel (CHRO),Check
+TXN-1021,INV-2026-021,2026-02-03,V-115,CC501,Legal,Cloud & Software,3032.35,242.59,Approved,Elena Rostova (General Counsel),Check
+TXN-1022,INV-2026-022,2026-02-04,V-113,CC305,Technology,Office Supplies,1867.04,149.36,Approved,Priya Nair (CIO),Check
+TXN-1023,INV-2026-023,2026-02-05,V-107,CC402,Operations,Equipment & Hardware,2678.48,214.28,Approved,David Thorne (COO),Corporate Card
+TXN-1024,INV-2026-024,2026-02-09,V-101,CC101,Finance,Cloud & Software,2293.86,183.51,Approved,Sarah Jenkins (Controller),Check
+TXN-1025,INV-2026-025,2026-02-09,V-111,CC402,Operations,Professional Services,1311.81,104.94,Approved,David Thorne (COO),Wire
+TXN-1026,INV-2026-026,2026-02-10,V-105,CC601,Human Resources,Office Supplies,1682.43,134.59,Approved,Kevin Patel (CHRO),Check
+TXN-1027,INV-2026-027,2026-02-11,V-110,CC402,Operations,Audit & Advisory,7456.54,596.52,Pending / Missing,,Wire
+TXN-1028,INV-2026-028,2026-02-13,V-101,CC305,Technology,Cloud & Software,3511.6,280.93,Approved,Priya Nair (CIO),ACH
+TXN-1029,INV-2026-029,2026-02-16,V-108,CC601,Human Resources,Audit & Advisory,6430.58,514.45,Approved,Kevin Patel (CHRO),Corporate Card
+TXN-1030,INV-2026-030,2026-02-16,V-108,CC204,Procurement,Audit & Advisory,8261.05,660.88,Approved,Marcus Vance (VP Supply Chain),Check
+TXN-1031,INV-2026-031,2026-02-17,V-102,CC601,Human Resources,Audit & Advisory,3145.2,251.62,Approved,Kevin Patel (CHRO),Check
+TXN-1032,INV-2026-032,2026-02-18,V-106,CC101,Finance,Facilities & Maintenance,824.03,65.92,Approved,Sarah Jenkins (Controller),Check
+TXN-1033,INV-2026-033,2026-02-20,V-103,CC402,Operations,Travel & Lodging,2953.62,236.29,Approved,David Thorne (COO),ACH
+TXN-1034,INV-2026-034,2026-02-21,V-101,CC402,Operations,Cloud & Software,5438.67,435.09,Pending / Missing,,ACH
+TXN-1035,INV-2026-035,2026-02-23,V-112,CC204,Procurement,Facilities & Maintenance,981.12,78.49,Approved,Marcus Vance (VP Supply Chain),ACH
+TXN-1036,INV-2026-036,2026-02-24,V-111,CC305,Technology,Professional Services,2222.01,177.76,Approved,Priya Nair (CIO),Corporate Card
+TXN-1037,INV-2026-037,2026-02-26,V-103,CC101,Finance,Travel & Lodging,1174.66,93.97,Approved,Sarah Jenkins (Controller),Check
+TXN-1038,INV-2026-038,2026-02-27,V-115,CC601,Human Resources,Cloud & Software,8043.85,643.51,Approved,Kevin Patel (CHRO),Wire
+TXN-1039,INV-2026-039,2026-03-02,V-108,CC501,Legal,Audit & Advisory,2157.88,172.63,Approved,Elena Rostova (General Counsel),Corporate Card
+TXN-1040,INV-2026-040,2026-03-02,V-102,CC402,Operations,Audit & Advisory,6080.45,486.44,Approved,David Thorne (COO),Wire
+TXN-1041,INV-2026-041,2026-03-04,V-109,CC501,Legal,Marketing & Events,1152.71,92.22,Approved,Elena Rostova (General Counsel),Check
+TXN-1042,INV-2026-042,2026-03-05,V-107,CC204,Procurement,Equipment & Hardware,4996.23,399.7,Approved,Marcus Vance (VP Supply Chain),Wire
+TXN-1043,INV-2026-043,2026-03-06,V-107,CC101,Finance,Equipment & Hardware,8199.42,655.95,Approved,Sarah Jenkins (Controller),Check
+TXN-1044,INV-2026-044,2026-03-09,V-102,CC101,Finance,Audit & Advisory,7286.74,582.94,Approved,Sarah Jenkins (Controller),Corporate Card
+TXN-1045,INV-2026-045,2026-03-09,V-101,CC101,Finance,Cloud & Software,4925.83,394.07,Approved,Sarah Jenkins (Controller),Corporate Card
+TXN-1046,INV-2026-046,2026-03-11,V-113,CC305,Technology,Office Supplies,1577.91,126.23,Approved,Priya Nair (CIO),ACH
+TXN-1047,INV-2026-047,2026-03-12,V-108,CC402,Operations,Audit & Advisory,5372.81,429.82,Approved,David Thorne (COO),Wire
+TXN-1048,INV-2026-048,2026-03-16,V-103,CC501,Legal,Travel & Lodging,1782.86,142.63,Approved,Elena Rostova (General Counsel),Check
+TXN-1049,INV-2026-049,2026-03-16,V-112,CC305,Technology,Facilities & Maintenance,1603.51,128.28,Approved,Priya Nair (CIO),Wire
+TXN-1050,INV-2026-050,2026-03-17,V-113,CC601,Human Resources,Office Supplies,455.05,36.4,Approved,Kevin Patel (CHRO),Check
+TXN-1051,INV-2026-051,2026-03-18,V-101,CC204,Procurement,Cloud & Software,5924.78,473.98,Approved,Marcus Vance (VP Supply Chain),Wire
+TXN-1052,INV-2026-052,2026-03-19,V-114,CC101,Finance,Marketing & Events,12037.62,963.01,Pending / Missing,,Wire
+TXN-1053,INV-2026-053,2026-03-23,V-101,CC402,Operations,Cloud & Software,7537.1,602.97,Approved,David Thorne (COO),Wire
+TXN-1054,INV-2026-054,2026-03-23,V-108,CC601,Human Resources,Audit & Advisory,6154.03,492.32,Approved,Kevin Patel (CHRO),ACH
+TXN-1055,INV-2026-055,2026-03-24,V-103,CC601,Human Resources,Travel & Lodging,1813.31,145.06,Approved,Kevin Patel (CHRO),Wire
+TXN-1056,INV-2026-056,2026-03-25,V-103,CC601,Human Resources,Travel & Lodging,2740.91,219.27,Approved,Kevin Patel (CHRO),Check
+TXN-1057,INV-2026-057,2026-03-27,V-105,CC402,Operations,Office Supplies,1822.38,145.79,Approved,David Thorne (COO),ACH
+TXN-1058,INV-2026-058,2026-03-30,V-107,CC305,Technology,Equipment & Hardware,2566.55,205.32,Approved,Priya Nair (CIO),Wire
+TXN-1059,INV-2026-059,2026-03-30,V-105,CC402,Operations,Office Supplies,1717.93,137.43,Approved,David Thorne (COO),Check
+TXN-1060,INV-2026-060,2026-03-31,V-105,CC402,Operations,Office Supplies,772.04,61.76,Approved,David Thorne (COO),Check
+TXN-1061,INV-2026-061,2026-04-02,V-108,CC101,Finance,Audit & Advisory,5048.94,403.92,Approved,Sarah Jenkins (Controller),Corporate Card
+TXN-1062,INV-2026-062,2026-04-03,V-102,CC204,Procurement,Audit & Advisory,2888.74,231.1,Approved,Marcus Vance (VP Supply Chain),ACH
+TXN-1063,INV-2026-063,2026-04-06,V-110,CC402,Operations,Audit & Advisory,7922.1,633.77,Pending / Missing,,Wire
+TXN-1064,INV-2026-064,2026-04-06,V-107,CC501,Legal,Equipment & Hardware,6918.19,553.46,Approved,Elena Rostova (General Counsel),Wire
+TXN-1065,INV-2026-065,2026-04-07,V-101,CC305,Technology,Cloud & Software,7379.74,590.38,Approved,Priya Nair (CIO),Corporate Card
+TXN-1066,INV-2026-066,2026-04-09,V-111,CC601,Human Resources,Professional Services,1938.38,155.07,Approved,Kevin Patel (CHRO),Wire
+TXN-1067,INV-2026-067,2026-04-10,V-102,CC501,Legal,Audit & Advisory,6426.89,514.15,Approved,Elena Rostova (General Counsel),Wire
+TXN-1068,INV-2026-068,2026-04-13,V-112,CC305,Technology,Facilities & Maintenance,1910.35,152.83,Approved,Priya Nair (CIO),Wire
+TXN-1069,INV-2026-069,2026-04-13,V-102,CC305,Technology,Audit & Advisory,1903.94,152.32,Approved,Priya Nair (CIO),Check
+TXN-1070,INV-2026-070,2026-04-15,V-103,CC101,Finance,Travel & Lodging,2269.41,181.55,Approved,Sarah Jenkins (Controller),Corporate Card
+TXN-1071,INV-2026-071,2026-04-16,V-109,CC601,Human Resources,Marketing & Events,2616.84,209.35,Approved,Kevin Patel (CHRO),ACH
+TXN-1072,INV-2026-072,2026-04-17,V-111,CC305,Technology,Professional Services,1066.52,85.32,Approved,Priya Nair (CIO),ACH
+TXN-1073,INV-2026-073,2026-04-20,V-105,CC305,Technology,Office Supplies,726.1,58.09,Approved,Priya Nair (CIO),Corporate Card
+TXN-1074,INV-2026-074,2026-04-20,V-102,CC101,Finance,Audit & Advisory,4204.99,336.4,Approved,Sarah Jenkins (Controller),Corporate Card
+TXN-1075,INV-2026-075,2026-04-22,V-107,CC101,Finance,Equipment & Hardware,1618.37,129.47,Approved,Sarah Jenkins (Controller),Wire
+TXN-1076,INV-2026-076,2026-04-23,V-101,CC305,Technology,Cloud & Software,2098.05,167.84,Approved,Priya Nair (CIO),Corporate Card
+TXN-1077,INV-2026-077,2026-04-27,V-106,CC402,Operations,Facilities & Maintenance,2041.4,163.31,Approved,David Thorne (COO),ACH
+TXN-1078,INV-2026-078,2026-04-27,V-107,CC305,Technology,Equipment & Hardware,5636.84,450.95,Approved,Priya Nair (CIO),Check
+TXN-1079,INV-2026-079,2026-04-28,V-107,CC601,Human Resources,Equipment & Hardware,7612.34,608.99,Pending / Missing,,Corporate Card
+TXN-1080,INV-2026-080,2026-04-29,V-111,CC601,Human Resources,Professional Services,3124.15,249.93,Approved,Kevin Patel (CHRO),Corporate Card
+TXN-1081,INV-2026-081,2026-05-01,V-107,CC305,Technology,Equipment & Hardware,8113.56,649.08,Approved,Priya Nair (CIO),Corporate Card
+TXN-1082,INV-2026-082,2026-05-04,V-101,CC601,Human Resources,Cloud & Software,6420.76,513.66,Approved,Kevin Patel (CHRO),ACH
+TXN-1083,INV-2026-083,2026-05-04,V-105,CC601,Human Resources,Office Supplies,1225.12,98.01,Approved,Kevin Patel (CHRO),ACH
+TXN-1084,INV-2026-084,2026-05-05,V-105,CC402,Operations,Office Supplies,1190.7,95.26,Approved,David Thorne (COO),ACH
+TXN-1085,INV-2026-085,2026-05-06,V-111,CC305,Technology,Professional Services,832.47,66.6,Approved,Priya Nair (CIO),ACH
+TXN-1086,INV-2026-086,2026-05-08,V-115,CC101,Finance,Cloud & Software,2383.51,190.68,Approved,Sarah Jenkins (Controller),ACH
+TXN-1087,INV-2026-087,2026-05-11,V-102,CC101,Finance,Audit & Advisory,2117.48,169.4,Approved,Sarah Jenkins (Controller),Corporate Card
+TXN-1088,INV-2026-088,2026-05-11,V-109,CC501,Legal,Marketing & Events,2161.29,172.9,Approved,Elena Rostova (General Counsel),Corporate Card
+TXN-1089,INV-2026-088,2026-05-12,V-109,CC501,Legal,Marketing & Events,2161.29,172.9,Approved,David Thorne (COO),Corporate Card
+TXN-1090,INV-2026-090,2026-05-14,V-107,CC402,Operations,Equipment & Hardware,3953.43,316.27,Approved,David Thorne (COO),Check
+TXN-1091,INV-2026-091,2026-05-15,V-113,CC204,Procurement,Office Supplies,2535.98,202.88,Approved,Marcus Vance (VP Supply Chain),Wire
+TXN-1092,INV-2026-092,2026-05-18,V-111,CC101,Finance,Professional Services,2201.61,176.13,Approved,Sarah Jenkins (Controller),Check
+TXN-1093,INV-2026-093,2026-05-18,V-105,CC204,Procurement,Office Supplies,923.35,73.87,Approved,Marcus Vance (VP Supply Chain),ACH
+TXN-1094,INV-2026-094,2026-05-19,V-105,CC501,Legal,Office Supplies,1662.59,133.01,Approved,Elena Rostova (General Counsel),Corporate Card
+TXN-1095,INV-2026-095,2026-05-21,V-114,CC305,Technology,Marketing & Events,8470.6,677.65,Pending / Missing,,Wire
+TXN-1096,INV-2026-096,2026-05-22,V-113,CC501,Legal,Office Supplies,513.87,41.11,Approved,Elena Rostova (General Counsel),Wire
+TXN-1097,INV-2026-097,2026-05-25,V-111,CC101,Finance,Professional Services,2168.13,173.45,Approved,Sarah Jenkins (Controller),Corporate Card
+TXN-1098,INV-2026-098,2026-05-25,V-106,CC601,Human Resources,Facilities & Maintenance,1785.32,142.83,Approved,Kevin Patel (CHRO),Corporate Card
+TXN-1099,INV-2026-099,2026-05-27,V-101,CC601,Human Resources,Cloud & Software,7336.76,586.94,Approved,Kevin Patel (CHRO),Wire
+TXN-1100,INV-2026-100,2026-05-28,V-108,CC101,Finance,Audit & Advisory,8282.41,662.59,Approved,Sarah Jenkins (Controller),Wire
+TXN-1101,INV-2026-101,2026-06-01,V-115,CC402,Operations,Cloud & Software,6363.07,509.05,Approved,David Thorne (COO),Corporate Card
+TXN-1102,INV-2026-102,2026-06-01,V-104,CC501,Legal,Cloud & Software,7252.08,580.17,Approved,Elena Rostova (General Counsel),Corporate Card
+TXN-1103,INV-2026-103,2026-06-01,V-104,CC305,Technology,Cloud & Software,3821.49,305.72,Approved,Priya Nair (CIO),Check
+TXN-1104,INV-2026-104,2026-06-03,V-110,CC501,Legal,Audit & Advisory,8800.62,704.05,Approved,Elena Rostova (General Counsel),Wire
+TXN-1105,INV-2026-105,2026-06-04,V-113,CC501,Legal,Office Supplies,1170.97,93.68,Approved,Elena Rostova (General Counsel),Wire
+TXN-1106,INV-2026-106,2026-06-08,V-113,CC402,Operations,Office Supplies,703.65,56.29,Approved,David Thorne (COO),ACH
+TXN-1107,INV-2026-107,2026-06-08,V-106,CC501,Legal,Facilities & Maintenance,2321.93,185.75,Approved,Elena Rostova (General Counsel),ACH
+TXN-1108,INV-2026-108,2026-06-09,V-113,CC204,Procurement,Office Supplies,498.41,39.87,Approved,Marcus Vance (VP Supply Chain),Corporate Card
+TXN-1109,INV-2026-109,2026-06-10,V-109,CC501,Legal,Marketing & Events,2406.47,192.52,Approved,Elena Rostova (General Counsel),Wire
+TXN-1110,INV-2026-110,2026-06-12,V-115,CC601,Human Resources,Cloud & Software,1935.49,154.84,Approved,Kevin Patel (CHRO),ACH
+TXN-1111,INV-2026-111,2026-06-15,V-111,CC204,Procurement,Professional Services,2756.94,220.56,Approved,Marcus Vance (VP Supply Chain),Corporate Card
+TXN-1112,INV-2026-112,2026-06-15,V-110,CC501,Legal,Audit & Advisory,4736.61,378.93,Pending / Missing,,Wire
+TXN-1113,INV-2026-113,2026-06-16,V-107,CC402,Operations,Equipment & Hardware,5134.56,410.76,Approved,David Thorne (COO),Wire
+TXN-1114,INV-2026-114,2026-06-17,V-111,CC101,Finance,Professional Services,502.33,40.19,Approved,Sarah Jenkins (Controller),Check
+TXN-1115,INV-2026-115,2026-06-19,V-106,CC501,Legal,Facilities & Maintenance,1021.26,81.7,Approved,Elena Rostova (General Counsel),ACH
+TXN-1116,INV-2026-116,2026-06-22,V-115,CC501,Legal,Cloud & Software,6034.53,482.76,Approved,Elena Rostova (General Counsel),Wire
+TXN-1117,INV-2026-117,2026-06-22,V-103,CC305,Technology,Travel & Lodging,1121.11,89.69,Approved,Priya Nair (CIO),Corporate Card
+TXN-1118,INV-2026-118,2026-06-23,V-106,CC204,Procurement,Facilities & Maintenance,3119.62,249.57,Approved,Marcus Vance (VP Supply Chain),Wire
+TXN-1119,INV-2026-119,2026-06-25,V-115,CC601,Human Resources,Cloud & Software,1268.98,101.52,Approved,Kevin Patel (CHRO),Check
+TXN-1120,INV-2026-120,2026-06-26,V-107,CC305,Technology,Equipment & Hardware,7128.54,570.28,Approved,Priya Nair (CIO),Wire</script>
+
+  <script>
+    // Download embedded CSV directly from HTML Blob (works offline and online)
+    function downloadCsv(elementId, filename) {
+      const text = document.getElementById(elementId).textContent;
+      const blob = new Blob([text], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    // Copy embedded CSV text for Paste or Manually Enter Data
+    function copyCsv(elementId, btn) {
+      const text = document.getElementById(elementId).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = '✓ Copied!';
+        setTimeout(() => { btn.textContent = orig; }, 1800);
+      });
+    }
+
+    // Simple RFC-4180 CSV line parser for preview table
+    function parseCsvLine(line) {
+      const res = [];
+      let cur = '', inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+          else { inQuotes = !inQuotes; }
+        } else if (ch === ',' && !inQuotes) {
+          res.push(cur); cur = '';
+        } else {
+          cur += ch;
+        }
+      }
+      res.push(cur);
+      return res;
+    }
+
+    function togglePreview(elementId, title) {
+      const box = document.getElementById('csvPreviewBox');
+      const titleEl = document.getElementById('csvPreviewTitle');
+      const wrap = document.getElementById('csvPreviewTableWrap');
+      if (box.style.display === 'block' && box.dataset.active === elementId) {
+        box.style.display = 'none';
+        return;
+      }
+      const raw = document.getElementById(elementId).textContent.split(/\r?\n/);
+      const previewLines = raw.slice(0, 16);
+      let html = '<table><thead><tr><th>#</th>';
+      const cols = parseCsvLine(previewLines[0] || '');
+      cols.forEach((_, idx) => { html += `<th>Col ${idx + 1}</th>`; });
+      html += '</tr></thead><tbody>';
+      previewLines.forEach((line, rIdx) => {
+        const cells = parseCsvLine(line);
+        html += `<tr><td><strong>${rIdx + 1}</strong></td>`;
+        cells.forEach(c => {
+          const safe = c.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          html += `<td>${safe || '<span style="color:#94a3b8;font-style:italic;">(blank)</span>'}</td>`;
+        });
+        html += '</tr>';
+      });
+      html += '</tbody></table>';
+      titleEl.textContent = `${title} — Showing first ${previewLines.length} of ${raw.length} lines`;
+      wrap.innerHTML = html;
+      box.dataset.active = elementId;
+      box.style.display = 'block';
+    }
+
+    // Scroll Progress Bar & Active Sidebar Link
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      document.getElementById('scroll-progress').style.width = pct + '%';
+
+      const sections = document.querySelectorAll('.section-block');
+      let currentId = '';
+      sections.forEach(sec => {
+        if (scrollTop >= sec.offsetTop - 130) currentId = sec.getAttribute('id');
+      });
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+      });
+    });
+
+    // Sidebar Filter
+    function filterNav() {
+      const q = document.getElementById('navSearch').value.toLowerCase();
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.style.display = link.textContent.toLowerCase().includes(q) ? 'flex' : 'none';
+      });
+    }
+
+    // Copy DAX Button
+    function copyCode(btn) {
+      const pre = btn.closest('.code-wrapper').querySelector('pre');
+      navigator.clipboard.writeText(pre.innerText).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    }
+
+    // Persistent Completion Checklist
+    const checks = document.querySelectorAll('.lab-check');
+    function updateChecklistProgress() {
+      const total = checks.length;
+      const done = Array.from(checks).filter(c => c.checked).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progressBar').style.width = pct + '%';
+      document.getElementById('progressText').textContent = pct + '%';
+    }
+    checks.forEach(chk => {
+      const key = 'pbi_browser_lab_' + chk.dataset.id;
+      chk.checked = localStorage.getItem(key) === 'true';
+      chk.addEventListener('change', () => {
+        localStorage.setItem(key, chk.checked);
+        updateChecklistProgress();
+      });
+    });
+    updateChecklistProgress();
+  </script>
+</body>
+</html>
