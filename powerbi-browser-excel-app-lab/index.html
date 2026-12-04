@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Power BI in Your Browser – Step-by-Step Beginner Guide (Excel, Cleaning, Modeling, Reports &amp; App Sharing)</title>
-  <meta name="description" content="Absolute-beginner friendly guide to using Power BI completely in your web browser for Finance and Audit: import Excel, click Transform Data to clean data, connect tables, build charts, and share as an App.">
+  <title>Power BI in Your Browser – First-Time Beginner Guide (Excel, Cleaning, Modeling, Reports &amp; App Sharing)</title>
+  <meta name="description" content="First-time beginner guide to Power BI in the browser for Finance and Audit teams: download Excel data, click Transform data to clean it, connect two tables (no formulas needed), build charts, and share as a Power BI App.">
   <style>
     :root {
       --primary: #0078d4;
@@ -20,17 +20,12 @@
       --text-main: #0f172a;
       --text-body: #334155;
       --text-muted: #64748b;
-      --code-bg: #1e293b;
-      --code-text: #f8fafc;
       --emerald-bg: #ecfdf5;
       --emerald-border: #6ee7b7;
       --emerald-fg: #065f46;
       --amber-bg: #fffbeb;
       --amber-border: #fcd34d;
       --amber-fg: #92400e;
-      --rose-bg: #fef2f2;
-      --rose-border: #fca5a5;
-      --rose-fg: #991b1b;
       --font-sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
       --font-mono: 'Cascadia Code', Consolas, Monaco, 'Courier New', monospace;
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
@@ -132,7 +127,7 @@
     }
 
     .main-content {
-      flex: 1; max-width: 980px; margin: 0 auto;
+      flex: 1; max-width: 960px; margin: 0 auto;
       padding: 34px 34px 80px; overflow-x: hidden;
     }
 
@@ -182,7 +177,6 @@
       box-shadow: var(--shadow-sm); margin-bottom: 18px;
     }
 
-    /* Plain English Dictionary Grid */
     .glossary-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 12px; margin: 14px 0 22px;
@@ -285,31 +279,10 @@
       margin-bottom: 12px; border-radius: 0 6px 6px 0;
     }
 
-    .code-wrapper {
-      position: relative; margin: 10px 0 14px;
-      border-radius: var(--radius-md); overflow: hidden;
-      border: 1px solid #334155; background: var(--code-bg);
-    }
-    .code-topbar {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 6px 14px; background: #0f172a; color: #94a3b8;
-      font-size: 12px; font-weight: 600; border-bottom: 1px solid #334155;
-    }
-    .copy-btn {
-      background: #334155; color: #f8fafc; border: none;
-      padding: 3px 10px; border-radius: 4px; font-size: 11.5px; font-weight: 600; cursor: pointer;
-    }
-    .copy-btn:hover { background: var(--primary); }
-    pre {
-      padding: 13px 16px; overflow-x: auto; font-family: var(--font-mono);
-      font-size: 13px; line-height: 1.55; color: var(--code-text); margin: 0;
-      white-space: pre-wrap; word-break: break-word;
-    }
     code {
       font-family: var(--font-mono); font-size: 0.9em;
       background: #f1f5f9; color: #0f172a; padding: 2px 6px; border-radius: 4px;
     }
-    pre code { background: none; color: inherit; padding: 0; }
 
     .table-wrap { overflow-x: auto; margin: 12px 0 18px; }
     table {
@@ -331,13 +304,18 @@
     .check-row:last-child { border-bottom: none; }
     .check-row input { margin-top: 4px; width: 16px; height: 16px; cursor: pointer; }
 
+    .close-btn {
+      background: #334155; color: #f8fafc; border: none;
+      padding: 3px 10px; border-radius: 4px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+
     @media (max-width: 960px) {
       .sidebar { display: none; }
       .main-content { padding: 22px 16px 60px; }
       .brand-badge { display: none; }
     }
     @media print {
-      .top-navbar, .sidebar, #scroll-progress, .copy-btn, .btn-row { display: none !important; }
+      .top-navbar, .sidebar, #scroll-progress, .btn-row { display: none !important; }
       .main-content { max-width: 100%; padding: 0; }
       .card, .step-card { break-inside: avoid; box-shadow: none; }
     }
@@ -350,13 +328,12 @@
     <div class="brand-wrapper">
       <div class="brand-logo">PBI</div>
       <div style="min-width:0;">
-        <span class="brand-title">Power BI in Your Browser – Beginner Excel &amp; App Guide</span>
-        <span class="brand-badge">Zero Prior Knowledge Needed</span>
+        <span class="brand-title">Power BI in Your Browser – First-Time Beginner Guide</span>
+        <span class="brand-badge">No Formulas / No DAX Needed</span>
       </div>
     </div>
     <div class="nav-actions">
       <a href="#downloads" class="btn-nav">📥 Download Excel</a>
-      <a href="../powerbi-browser-lab/index.html" class="btn-nav">📘 Lab 1 (CSV)</a>
       <a href="../index.html" class="btn-nav">🏠 Hub</a>
       <button class="btn-nav btn-nav-primary" onclick="window.print()">🖨️ Print / PDF</button>
     </div>
@@ -380,18 +357,18 @@
 
       <nav class="sidebar-nav" id="sidebarNav">
         <div class="nav-group-title">Start Here</div>
-        <a href="#words" class="nav-link">6 Power BI Words Explained Simply</a>
+        <a href="#words" class="nav-link">6 Power BI Words Explained</a>
         <a href="#downloads" class="nav-link">📥 Download Your Excel File</a>
-        <a href="#scenario" class="nav-link">What Are We Auditing Today?</a>
+        <a href="#scenario" class="nav-link">What Are We Checking Today?</a>
 
         <div class="nav-group-title">Step-by-Step in Your Browser</div>
-        <a href="#step1" class="nav-link">Step 1: Upload Excel to Power BI</a>
+        <a href="#step1" class="nav-link">Step 1: Import Excel in Browser</a>
         <a href="#step2" class="nav-link">Step 2: Click "Transform data" &amp; Clean</a>
-        <a href="#step3" class="nav-link">Step 3: Connect Tables &amp; Formulas</a>
+        <a href="#step3" class="nav-link">Step 3: Connect Your 2 Tables</a>
         <a href="#step4" class="nav-link">Step 4: Build Charts &amp; Tables</a>
         <a href="#step5" class="nav-link">Step 5: Share as a Power BI App</a>
 
-        <div class="nav-group-title">Check &amp; Learn More</div>
+        <div class="nav-group-title">Verify &amp; References</div>
         <a href="#answers" class="nav-link">Check Your Final Numbers</a>
         <a href="#references" class="nav-link">Official Microsoft Docs</a>
       </nav>
@@ -399,10 +376,10 @@
 
     <main class="main-content">
       <section class="hero-banner">
-        <div class="hero-kicker">100% Browser-Based • Finance &amp; Audit • Absolute Beginner Friendly</div>
-        <h1>Power BI in Your Browser: From Excel File to Shareable App</h1>
+        <div class="hero-kicker">100% Browser-Based • Finance &amp; Audit • Zero Formulas Needed</div>
+        <h1>Power BI in Your Browser: Step-by-Step for First-Time Users</h1>
         <p>
-          Never used Power BI before? You are in the right place. This guide assumes <strong>zero prior experience</strong> and uses plain, everyday English. You will download one Excel file right from this page, bring it into <strong>Power BI in your web browser</strong> (<code>app.powerbi.com</code>), click <strong>Transform data</strong> to clean it up, connect your two sheets, build clear budget-vs-spend charts, and see how to share your finished work as a <strong>Power BI App</strong>.
+          Never opened Power BI before? You are in the right place. This guide uses <strong>plain, simple English</strong> and requires <strong>zero coding and zero formulas</strong>. You will download one Excel file right from this page, bring it into <strong>Power BI in your web browser</strong> (<code>app.powerbi.com</code>), click <strong>Transform data</strong> to clean it up, connect your two sheets, drag and drop to build easy charts, and learn how to share it later as a <strong>Power BI App</strong>.
         </p>
         <div class="hero-meta-grid">
           <div class="hero-meta-item">
@@ -410,12 +387,12 @@
             <div class="hero-meta-val">Only Your Web Browser (No Install)</div>
           </div>
           <div class="hero-meta-item">
-            <div class="hero-meta-label">Who This Is For</div>
-            <div class="hero-meta-val">First-Time Finance &amp; Audit Users</div>
+            <div class="hero-meta-label">Experience Needed</div>
+            <div class="hero-meta-val">None — First-Time Users</div>
           </div>
           <div class="hero-meta-item">
-            <div class="hero-meta-label">Time Needed</div>
-            <div class="hero-meta-val">45 – 60 Minutes (5 Easy Steps)</div>
+            <div class="hero-meta-label">Formulas Required?</div>
+            <div class="hero-meta-val">No! Point-and-Click Only</div>
           </div>
           <div class="hero-meta-item">
             <div class="hero-meta-label">Sample Data</div>
@@ -430,7 +407,7 @@
           <span class="section-num section-num-emerald">START HERE</span>
           <h2>6 Power BI Words Explained in Plain English</h2>
         </div>
-        <p>Before you click anything, here are the only 6 Power BI words you will see on your screen—explained without technical jargon:</p>
+        <p>Before you click anything, here are the only 6 words you will see on your screen—explained simply:</p>
 
         <div class="glossary-grid">
           <div class="glossary-card">
@@ -439,15 +416,15 @@
           </div>
           <div class="glossary-card">
             <strong>2. Semantic Model</strong>
-            <span>This is Power BI's <strong>behind-the-scenes data storage</strong> (formerly called a Dataset). When you upload an Excel file, Power BI creates a Semantic Model from it.</span>
+            <span>This is Power BI's <strong>behind-the-scenes data container</strong> (previously called a Dataset). When you upload an Excel file, Power BI stores its tables inside a Semantic Model.</span>
           </div>
           <div class="glossary-card">
             <strong>3. Power Query ("Transform data")</strong>
-            <span>This is Power BI's <strong>data-cleaning screen</strong>. Just like tidying up a messy Excel sheet, except Power BI remembers your cleanup steps and never damages your original Excel file.</span>
+            <span>This is Power BI's <strong>data-cleaning screen</strong>. Just like tidying up a messy Excel sheet, except Power BI remembers your cleanup steps and never changes your original Excel file.</span>
           </div>
           <div class="glossary-card">
-            <strong>4. Data Model / Relationship</strong>
-            <span>Connecting two tables using a matching column (like <code>Dept_ID</code>)—very similar to doing a <strong>VLOOKUP</strong> in Excel, without writing VLOOKUP formulas!</span>
+            <strong>4. Relationship (Data Modeling)</strong>
+            <span>Connecting two tables using a matching column (like <code>Dept_ID</code>)—similar to matching two sheets with <strong>VLOOKUP</strong> in Excel, just by linking the two columns!</span>
           </div>
           <div class="glossary-card">
             <strong>5. Report</strong>
@@ -467,7 +444,7 @@
           <h2>Download Your Excel File (Stored Right Inside This Page)</h2>
         </div>
         <p>
-          You do not need to look anywhere else for the practice data—the Excel files are built right inside this webpage. Click the green button below to save the practice workbook to your <strong>Downloads</strong> folder.
+          The Excel practice files are built right inside this webpage. Click the green button below to save the practice Excel workbook to your computer's <strong>Downloads</strong> folder.
         </p>
 
         <div class="download-grid">
@@ -487,7 +464,7 @@
             <div>
               <span class="download-meta meta-blue">Backup File (Only If Your Company Blocks Transform Data)</span>
               <h4>FinAudit_Expense_Review_Clean.xlsx</h4>
-              <p>Exact same 60 expenses and 4 budgets, already cleaned and formatted as Excel Tables. Use this only if your IT team has turned off Power Query / model editing in the browser.</p>
+              <p>Exact same 60 expenses and 4 budgets, already cleaned and formatted as official Excel Tables. Use this only if your IT team has disabled Power Query / model editing in the browser.</p>
             </div>
             <div class="btn-row">
               <button class="btn-download btn-blue" onclick="downloadXlsx('xlsx-clean', 'FinAudit_Expense_Review_Clean.xlsx')">⬇ Download Clean Backup (.xlsx)</button>
@@ -499,7 +476,7 @@
         <div id="excelPreviewBox" class="excel-preview-box">
           <div class="excel-preview-bar">
             <span>Quick Look Inside the Excel Workbook</span>
-            <button class="copy-btn" onclick="document.getElementById('excelPreviewBox').style.display='none'">✕ Close</button>
+            <button class="close-btn" onclick="document.getElementById('excelPreviewBox').style.display='none'">✕ Close</button>
           </div>
           <div class="sheet-tabs">
             <button class="sheet-tab active" onclick="renderSheet('raw_sheet1', this)">Sheet 1: Expenses_Raw (Messy)</button>
@@ -513,19 +490,17 @@
       <section id="scenario" class="section-block">
         <div class="section-header">
           <span class="section-num">THE SCENARIO</span>
-          <h2>What Are We Auditing Today?</h2>
+          <h2>What Are We Checking Today?</h2>
         </div>
         <div class="card">
           <p>
             Imagine your Finance / Audit team received an Excel export of <strong>Q2 2026 departmental expenses</strong> (April–June 2026) along with each department's <strong>approved Q2 budget</strong>.
           </p>
-          <p style="margin-bottom:0;">
-            Your manager wants to know three simple things:
-          </p>
+          <p>Your manager wants quick answers to three questions—all without writing a single formula:</p>
           <ul style="margin-bottom:0;">
-            <li><strong>Which department went over its Q2 budget?</strong></li>
+            <li><strong>Which department spent more than its Q2 budget?</strong></li>
             <li><strong>How much was posted as a "Manual" entry</strong> (higher audit risk than automated "System" entries)?</li>
-            <li><strong>Which expenses are missing an approver's name</strong> (`Needs Approval`)?</li>
+            <li><strong>Which expenses are missing an approver's name?</strong></li>
           </ul>
         </div>
       </section>
@@ -534,53 +509,49 @@
       <section id="step1" class="section-block">
         <div class="section-header">
           <span class="section-num">STEP 1</span>
-          <h2>Sign In &amp; Bring Your Excel File into Power BI (Browser)</h2>
+          <h2>Sign In &amp; Import Your Excel File in the Browser</h2>
         </div>
 
         <div class="callout callout-info">
-          <div class="callout-title">📌 Important Microsoft Excel Rule (Good to Know!)</div>
-          According to Microsoft Learn, when you import an Excel file directly into Power BI, Power BI works best when your data is formatted as an official <strong>Excel Table</strong> (<code>Insert &gt; Table</code> or <code>Ctrl + T</code> in Excel), with no extra title rows or bottom "Total" rows. Our raw file has a messy sheet on purpose so you can practice cleaning it in Step 2!
+          <div class="callout-title">📌 Good to Know: Microsoft's Excel Table Rule</div>
+          According to Microsoft Learn, Power BI reads Excel files best when your data is formatted as an official <strong>Excel Table</strong> (<code>Insert &gt; Table</code> or <code>Ctrl + T</code> in Excel), with no title rows at the top and no "Total" row at the bottom. Sheet 2 in our file is already an Excel Table; Sheet 1 is intentionally messy so you can practice cleaning it in Step 2!
         </div>
 
         <div class="step-card">
           <div class="step-header">
-            <span class="step-title">1.1 Open Power BI in Your Browser and Upload the Excel File</span>
-            <span class="step-badge">Guided Clicks</span>
+            <span class="step-title">1.1 Open Power BI in Your Browser &amp; Upload the Excel File</span>
+            <span class="step-badge">Exact Clicks</span>
           </div>
           <ol>
             <li>Open Chrome or Microsoft Edge and go to <strong><code>https://app.powerbi.com</code></strong>. Sign in with your work or school Microsoft 365 account.</li>
-            <li>On the <strong>left side menu</strong>, look for <strong>Workspaces</strong> (or <strong>My workspace</strong>) and click <strong>My workspace</strong>. <em>(Everyone—even Free users—has My workspace!)</em></li>
-            <li>At the top of My workspace, click <strong>+ New item</strong> &rarr; select <strong>Semantic model</strong>.
+            <li>On the <strong>left side menu</strong>, click <strong>My workspace</strong>. <em>(Everyone—including Free license users—has My workspace.)</em></li>
+            <li>At the top of My workspace, click <strong>+ New item</strong> &rarr; <strong>Semantic model</strong> &rarr; <strong>Get data</strong> (or click <strong>Create</strong> on the left menu &rarr; <strong>Get data</strong>).</li>
+            <li>Choose <strong>Excel workbook</strong> (or <strong>Upload file</strong>) and select <strong><code>FinAudit_Expense_Review_Raw.xlsx</code></strong> from your Downloads folder.
               <ul>
-                <li>Look for <strong>Get data</strong> (or on the left menu click <strong>Create</strong> &rarr; <strong>Get data</strong>) so we can clean the file before loading it.</li>
+                <li><em>What happens behind the scenes (Microsoft Learn):</em> Uploading a local file inside Power Query Online saves a copy in your <strong>OneDrive for work or school</strong> so the browser can read it.</li>
               </ul>
             </li>
-            <li>Click <strong>Excel workbook</strong> (or <strong>Upload file</strong>) and pick <strong><code>FinAudit_Expense_Review_Raw.xlsx</code></strong> from your Downloads folder.
+            <li>If asked for sign-in credentials, pick <strong>Organizational account</strong>, sign in, and click <strong>Next</strong>.</li>
+            <li>In the preview window (called <strong>Navigator</strong>), check BOTH boxes:
               <ul>
-                <li><em>What happens behind the scenes (Microsoft Learn):</em> When you upload a local file through Power Query Online, Power BI saves a copy in your <strong>OneDrive for work or school</strong> so the browser can read it.</li>
+                <li><strong><code>Expenses_Raw</code></strong> <em>(Sheet 1 — messy data we will clean)</em></li>
+                <li><strong><code>tblBudgets</code></strong> <em>(Sheet 2 — clean Excel Table)</em></li>
               </ul>
             </li>
-            <li>If it asks for credentials, set <strong>Authentication kind</strong> to <strong>Organizational account</strong>, click <strong>Sign in</strong>, and click <strong>Next</strong>.</li>
-            <li>In the preview box (called <strong>Navigator</strong>), check BOTH items:
-              <ul>
-                <li><strong><code>Expenses_Raw</code></strong> <em>(the messy worksheet)</em></li>
-                <li><strong><code>tblBudgets</code></strong> <em>(the clean Excel Table on Sheet 2)</em></li>
-              </ul>
-            </li>
-            <li>Now click the <strong>Transform data</strong> button at the bottom right!</li>
+            <li>Click <strong>Transform data</strong> at the bottom right!</li>
           </ol>
         </div>
 
         <div class="callout callout-warn">
-          <div class="callout-title">🔄 Already Uploaded an Excel File Directly? Here Is How to Still Reach "Transform data"!</div>
-          If you clicked <strong>New item &gt; Semantic model &gt; Excel</strong> and uploaded the file directly without seeing a <em>Transform data</em> button first, don't worry! According to Microsoft Learn (<em>Edit semantic models in the Power BI service</em>):
+          <div class="callout-title">🔄 Already Uploaded an Excel File Directly? How to Reach "Transform data"</div>
+          If you clicked <strong>+ New item &gt; Semantic model &gt; Excel</strong> and uploaded the file directly without seeing a <em>Transform data</em> button first, Microsoft Learn (<em>Edit semantic models in the Power BI service</em>) shows how to open it:
           <ol style="margin-bottom:0; margin-top:6px;">
-            <li>Go back to <strong>My workspace</strong> and find your new Semantic Model in the list.</li>
-            <li>Hover over it, click the <strong>three dots (<code>...</code>)</strong> &rarr; click <strong>Open semantic model</strong>.</li>
-            <li>At the top-right of the screen, switch from <strong>Viewing</strong> to <strong>Editing</strong>.</li>
-            <li>Look at the top toolbar (ribbon) and click <strong>Transform data</strong>! That opens the exact same data-cleaning screen.</li>
+            <li>In <strong>My workspace</strong>, find your Semantic Model in the list.</li>
+            <li>Click the <strong>three dots (<code>...</code>)</strong> next to it &rarr; click <strong>Open semantic model</strong>.</li>
+            <li>At the top-right corner, switch from <strong>Viewing</strong> to <strong>Editing</strong>.</li>
+            <li>Click <strong>Transform data</strong> on the top toolbar (ribbon) to open the cleaning screen!</li>
           </ol>
-          <p style="margin-top:8px; margin-bottom:0;"><em>(Note: If <strong>Open semantic model</strong> is grayed out, your IT admin has turned off web model editing—in that case, download and upload <code>FinAudit_Expense_Review_Clean.xlsx</code> above and skip straight to Step 4!)</em></p>
+          <p style="margin-top:8px; margin-bottom:0;"><em>(Note: If <strong>Open semantic model</strong> is grayed out or unavailable, your IT admin hasn't turned on web model editing yet—just upload <code>FinAudit_Expense_Review_Clean.xlsx</code> instead and jump to Step 4!)</em></p>
         </div>
       </section>
 
@@ -588,23 +559,23 @@
       <section id="step2" class="section-block">
         <div class="section-header">
           <span class="section-num">STEP 2</span>
-          <h2>Clean the Messy Sheet Using "Transform data" (6 Easy Clicks)</h2>
+          <h2>Click "Transform data" &amp; Clean the Messy Sheet (6 Easy Clicks)</h2>
         </div>
 
         <p>
-          You are now inside <strong>Power Query Online</strong>—Power BI's cleaning screen. On the right side, you will see a small box called <strong>Applied steps</strong>. Every click you make is recorded there like an automatic undo/replay list!
+          You are now in <strong>Power Query Online</strong>—Power BI's cleaning screen. On the right side is a list called <strong>Applied steps</strong>. Every cleanup click is saved there automatically so Power BI can repeat it next month without touching your original Excel file.
         </p>
 
         <div class="step-card">
           <div class="step-header">
-            <span class="step-title">Click 1 &amp; 2: Fix the Top Rows and Make Headers</span>
+            <span class="step-title">Click 1 &amp; 2: Remove Top Title Rows &amp; Make Headers</span>
             <span class="step-badge">Cleanup 1–2</span>
           </div>
-          <div class="why-line"><strong>Why?</strong> Row 1 has the report title (<code>Quarterly Expense Export...</code>) and Row 2 is blank. Power BI needs the column names (<code>Expense_ID</code>, <code>Date</code>, etc.) to sit in Row 1.</div>
-          <ol>
-            <li>In the <strong>Queries</strong> panel on the left, make sure <strong><code>Expenses_Raw</code></strong> is clicked.</li>
-            <li>On the top toolbar (<strong>Home</strong> tab), click <strong>Remove rows</strong> &rarr; <strong>Remove top rows</strong> &rarr; type <strong><code>2</code></strong> &rarr; click <strong>OK</strong>.</li>
-            <li>Now on the <strong>Home</strong> tab, click <strong>Use first row as headers</strong>. Your real column titles jump into the header bar!</li>
+          <div class="why-line"><strong>Why?</strong> Row 1 has the report title and Row 2 is blank. Power BI needs column names (<code>Expense_ID</code>, <code>Date</code>, etc.) to sit in Row 1.</div>
+          <ol style="margin-bottom:0;">
+            <li>In the <strong>Queries</strong> list on the left, click <strong><code>Expenses_Raw</code></strong>.</li>
+            <li>On the top <strong>Home</strong> tab, click <strong>Remove rows</strong> &rarr; <strong>Remove top rows</strong> &rarr; type <strong><code>2</code></strong> &rarr; click <strong>OK</strong>.</li>
+            <li>On the <strong>Home</strong> tab, click <strong>Use first row as headers</strong>. Your column titles move up to the top!</li>
           </ol>
         </div>
 
@@ -613,10 +584,10 @@
             <span class="step-title">Click 3: Remove the Bottom "TOTAL" Row</span>
             <span class="step-badge">Cleanup 3</span>
           </div>
-          <div class="why-line"><strong>Why?</strong> Our raw sheet has a <code>TOTAL</code> row at the bottom. If we leave it in, Power BI will add the TOTAL row on top of all expenses and double our numbers!</div>
+          <div class="why-line"><strong>Why?</strong> Sheet 1 has a <code>TOTAL</code> row at the bottom. If we keep it, Power BI will count every expense twice!</div>
           <ol style="margin-bottom:0;">
             <li>Click the small downward arrow (<code>▼</code>) on the right side of the <strong><code>Expense_ID</code></strong> column header.</li>
-            <li>Scroll down the list, <strong>uncheck <code>TOTAL</code></strong> (or choose <em>Text filters &gt; Does not equal &gt; TOTAL</em>), and click <strong>OK</strong>.</li>
+            <li>Uncheck <strong><code>TOTAL</code></strong> (or choose <em>Text filters &gt; Does not equal &gt; TOTAL</em>) and click <strong>OK</strong>.</li>
           </ol>
         </div>
 
@@ -628,7 +599,7 @@
           <div class="why-line"><strong>Why?</strong> <code>Temp_Column</code> has no audit value, and two rows (<code>EXP-104</code> and <code>EXP-125</code>) were exported twice by mistake.</div>
           <ol style="margin-bottom:0;">
             <li>Scroll right, right-click the <strong><code>Temp_Column</code></strong> header &rarr; click <strong>Remove</strong>.</li>
-            <li>Scroll left, right-click the <strong><code>Expense_ID</code></strong> header &rarr; click <strong>Remove duplicates</strong>. (You now have exactly <strong>60</strong> clean expenses!)</li>
+            <li>Scroll left, right-click the <strong><code>Expense_ID</code></strong> header &rarr; click <strong>Remove duplicates</strong>. You now have exactly <strong>60</strong> clean expenses!</li>
           </ol>
         </div>
 
@@ -637,147 +608,115 @@
             <span class="step-title">Click 5: Turn "Amount" into Real Numbers</span>
             <span class="step-badge">Cleanup 5</span>
           </div>
-          <div class="why-line"><strong>Why?</strong> Notice the little <code>ABC</code> icon next to <code>Amount</code>. Because it has a <code>$</code> sign and commas, Power BI thinks it is text and cannot add it up!</div>
+          <div class="why-line"><strong>Why?</strong> Notice the little <code>ABC</code> icon on <code>Amount</code>. Because of the <code>$</code> sign and commas, Power BI thinks it is text and cannot add it up.</div>
           <ol style="margin-bottom:0;">
             <li>Right-click the <strong><code>Amount</code></strong> header &rarr; click <strong>Replace values</strong>.</li>
             <li>In <em>Value to find</em>, type <strong><code>$</code></strong>. Leave <em>Replace with</em> completely blank &rarr; click <strong>OK</strong>.</li>
             <li>Right-click <strong><code>Amount</code></strong> again &rarr; <strong>Replace values</strong> &rarr; find <strong><code>,</code></strong> &rarr; leave <em>Replace with</em> blank &rarr; click <strong>OK</strong>.</li>
-            <li>Now click the little <strong><code>ABC</code></strong> icon on the left side of the <code>Amount</code> header and change it to <strong>Decimal number</strong>.</li>
-            <li>Check the <strong><code>Date</code></strong> column too—click its header icon and make sure it is set to <strong>Date</strong>.</li>
+            <li>Click the <strong><code>ABC</code></strong> icon on the left side of the <code>Amount</code> header and change it to <strong>Decimal number</strong>.</li>
+            <li>Check the <strong><code>Date</code></strong> column—click its header icon and make sure it is set to <strong>Date</strong>.</li>
           </ol>
         </div>
 
         <div class="step-card">
           <div class="step-header">
-            <span class="step-title">Click 6: Label Blank Approvers &amp; Save Your Cleaned Data</span>
+            <span class="step-title">Click 6: Label Blank Approvers &amp; Save</span>
             <span class="step-badge">Cleanup 6</span>
           </div>
-          <div class="why-line"><strong>Why?</strong> 6 expenses are missing an approver. Replacing blanks with <code>Needs Approval</code> makes them easy to spot on charts!</div>
+          <div class="why-line"><strong>Why?</strong> 6 expenses are missing an approver. Replacing blanks with <code>Needs Approval</code> makes them easy to filter later.</div>
           <ol style="margin-bottom:0;">
             <li>Right-click the <strong><code>Approver</code></strong> header &rarr; click <strong>Replace values</strong>.</li>
-            <li>In <em>Value to find</em>, type <strong><code>null</code></strong> (or leave blank if the cells look empty instead of saying <em>null</em>). In <em>Replace with</em>, type <strong><code>Needs Approval</code></strong> &rarr; click <strong>OK</strong>.</li>
+            <li>In <em>Value to find</em>, type <strong><code>null</code></strong> (or leave blank if the cells look empty). In <em>Replace with</em>, type <strong><code>Needs Approval</code></strong> &rarr; click <strong>OK</strong>.</li>
             <li>Right-click <code>Expenses_Raw</code> in the left Queries panel &rarr; <strong>Rename</strong> it to <strong><code>Expenses</code></strong>. Rename <code>tblBudgets</code> to <strong><code>Department_Budgets</code></strong>.</li>
-            <li>At the bottom right, choose <strong>Create a semantic model only</strong> (or click <strong>Save</strong> / <strong>Close &amp; apply</strong> if you came from <em>Open semantic model</em>), and name it <strong><code>FinAudit_Expense_Model</code></strong>.</li>
+            <li>At the bottom right, choose <strong>Create a semantic model only</strong> (or click <strong>Save</strong> if you entered via <em>Open semantic model</em>) and name it <strong><code>FinAudit_Expense_Model</code></strong>.</li>
           </ol>
         </div>
       </section>
 
-      <!-- STEP 3: DATA MODELING -->
+      <!-- STEP 3: SIMPLE DATA MODELING (NO DAX!) -->
       <section id="step3" class="section-block">
         <div class="section-header">
           <span class="section-num">STEP 3</span>
-          <h2>Connect Your Tables &amp; Write Simple Formulas (Browser Modeling)</h2>
+          <h2>Connect Your Two Tables in the Browser (No Formulas Needed!)</h2>
         </div>
 
         <div class="callout callout-success">
-          <div class="callout-title">✅ Can You Do Data Modeling in the Browser?</div>
-          <strong>Yes!</strong> According to Microsoft Learn (<em>Edit semantic models in the Power BI service</em>), you can connect tables and create DAX formulas directly in your browser—as long as your IT admin has enabled <em>"Users can edit semantic models in the Power BI service"</em> (it works in <strong>My workspace</strong> once enabled).
+          <div class="callout-title">✅ Is Data Modeling Available in the Browser?</div>
+          <strong>Yes!</strong> Microsoft Learn confirms you can connect tables directly in your browser (using <strong>Open semantic model</strong>) when your IT admin has enabled <em>"Users can edit semantic models in the Power BI service"</em>. And good news: <strong>you do not need any DAX formulas</strong>—because <code>Amount</code> and <code>Budget_Amount</code> are numbers, Power BI adds them up automatically!
         </div>
 
         <div class="step-card">
           <div class="step-header">
-            <span class="step-title">3.1 Connect "Expenses" to "Department_Budgets" (Like VLOOKUP!)</span>
-            <span class="step-badge">Relationship</span>
+            <span class="step-title">3.1 Connect "Department_Budgets" to "Expenses" (Like VLOOKUP)</span>
+            <span class="step-badge">1 Simple Link</span>
           </div>
-          <div class="why-line"><strong>Why?</strong> Right now, <code>Expenses</code> knows <code>Dept_ID</code> (like <code>D-40</code>), and <code>Department_Budgets</code> knows the department name (<code>Marketing</code>) and budget (<code>$65,000</code>). Connecting them lets Power BI match them automatically!</div>
+          <div class="why-line"><strong>Why?</strong> <code>Expenses</code> has <code>Dept_ID</code> (like <code>D-40</code>), while <code>Department_Budgets</code> has the department name (<code>Marketing</code>) and its budget (<code>$65,000</code>). Connecting them lets your charts show Department Name + Spend + Budget together!</div>
           <ol style="margin-bottom:0;">
-            <li>If you aren't already in the model screen, go to <strong>My workspace</strong> &rarr; click <strong><code>...</code></strong> next to <code>FinAudit_Expense_Model</code> &rarr; <strong>Open semantic model</strong> &rarr; switch to <strong>Editing</strong> at the top right.</li>
-            <li>On the top toolbar, click <strong>Manage relationships</strong> (or look at the diagram in the middle of the screen).</li>
-            <li>Check if Power BI already drew a line between <code>Department_Budgets[Dept_ID]</code> and <code>Expenses[Dept_ID]</code>.
+            <li>In <strong>My workspace</strong>, click <strong><code>...</code></strong> next to <code>FinAudit_Expense_Model</code> &rarr; <strong>Open semantic model</strong> &rarr; switch to <strong>Editing</strong> at the top right.</li>
+            <li>Click <strong>Manage relationships</strong> on the top ribbon.</li>
+            <li>Check if Power BI already connected <code>Department_Budgets[Dept_ID]</code> to <code>Expenses[Dept_ID]</code>.
               <ul>
-                <li><strong>If NOT:</strong> click <strong>+ New relationship</strong> &rarr; From table: <strong><code>Department_Budgets</code></strong> (pick <code>Dept_ID</code>) &rarr; To table: <strong><code>Expenses</code></strong> (pick <code>Dept_ID</code>) &rarr; Cardinality: <strong>One to many (<code>1:*</code>)</strong> &rarr; click <strong>Save</strong>.</li>
+                <li><strong>If NOT:</strong> click <strong>+ New relationship</strong> &rarr; From table: <strong><code>Department_Budgets</code></strong> (select <code>Dept_ID</code>) &rarr; To table: <strong><code>Expenses</code></strong> (select <code>Dept_ID</code>) &rarr; Cardinality: <strong>One to many (<code>1:*</code>)</strong> &rarr; click <strong>Save</strong>.</li>
               </ul>
             </li>
+            <li><strong>Optional Dollar Formatting:</strong> In the <strong>Data</strong> panel on the right, click <code>Amount</code> (under <code>Expenses</code>) and set Format to <strong>Currency (<code>$</code>)</strong> in the Properties panel. Do the same for <code>Budget_Amount</code> (under <code>Department_Budgets</code>).</li>
           </ol>
-        </div>
-
-        <div class="step-card">
-          <div class="step-header">
-            <span class="step-title">3.2 Create 4 Simple Calculation Formulas (Called "Measures")</span>
-            <span class="step-badge">Simple DAX</span>
-          </div>
-          <div class="why-line"><strong>Why?</strong> A <strong>Measure</strong> is just a reusable Excel-style formula. You write it once, and you can drop it into any chart or card.</div>
-          <p>In the <strong>Data</strong> panel on the right, click the word <strong><code>Expenses</code></strong>, then click <strong>New measure</strong> on the top ribbon. Copy and paste one formula at a time into the formula box and press <strong>Enter</strong>:</p>
-
-          <div class="code-wrapper">
-            <div class="code-topbar"><span>Formula 1 — Adds up all expense amounts (Format as Currency $)</span><button class="copy-btn" onclick="copyCode(this)">Copy Formula</button></div>
-            <pre><code>Total Spend = SUM(Expenses[Amount])</code></pre>
-          </div>
-
-          <div class="code-wrapper">
-            <div class="code-topbar"><span>Formula 2 — Adds up all department budgets (Format as Currency $)</span><button class="copy-btn" onclick="copyCode(this)">Copy Formula</button></div>
-            <pre><code>Total Budget = SUM(Department_Budgets[Budget_Amount])</code></pre>
-          </div>
-
-          <div class="code-wrapper">
-            <div class="code-topbar"><span>Formula 3 — Budget minus Spend (Negative means over budget! Format as $)</span><button class="copy-btn" onclick="copyCode(this)">Copy Formula</button></div>
-            <pre><code>Remaining Budget = [Total Budget] - [Total Spend]</code></pre>
-          </div>
-
-          <div class="code-wrapper">
-            <div class="code-topbar"><span>Formula 4 — Adds up only expenses missing an approver (Format as $)</span><button class="copy-btn" onclick="copyCode(this)">Copy Formula</button></div>
-            <pre><code>Needs Approval Spend = CALCULATE([Total Spend], Expenses[Approver] = "Needs Approval")</code></pre>
-          </div>
-          <p style="margin-bottom:0; font-size:13.5px; color:var(--text-muted);"><em>Tip: After pressing Enter on each formula, click the <strong>$</strong> icon in the top <strong>Measure tools</strong> ribbon so it displays neatly as dollars!</em></p>
         </div>
       </section>
 
-      <!-- STEP 4: REPORTING -->
+      <!-- STEP 4: REPORTING (NO DAX!) -->
       <section id="step4" class="section-block">
         <div class="section-header">
           <span class="section-num">STEP 4</span>
-          <h2>Build Your Report Charts &amp; Tables in the Browser</h2>
+          <h2>Build Your Report Charts &amp; Tables (Point-and-Click)</h2>
         </div>
 
         <p>
-          Now for the fun part! On the top ribbon of the model editor, click <strong>New report</strong> (or from My workspace, click <strong><code>...</code> &gt; Create report &gt; Start from scratch</strong>).
+          Now click <strong>New report</strong> on the top ribbon (or from My workspace, click <strong><code>...</code> &gt; Create report &gt; Start from scratch</strong>).
         </p>
 
         <div class="callout callout-info">
           <div class="callout-title">🧭 Quick Tour of the Report Screen</div>
           <ul style="margin-bottom:0;">
-            <li><strong>Left / Middle White Area:</strong> Your blank report page (the <em>Canvas</em>) where your charts go.</li>
-            <li><strong>Visualizations Panel (Right):</strong> Small icons for charts (Card <code>123</code>, Bar Chart, Pie/Donut Chart, Table, Slicer).</li>
-            <li><strong>Data Panel (Far Right):</strong> Your two tables (<code>Expenses</code> and <code>Department_Budgets</code>) and your 4 formulas.</li>
+            <li><strong>White Page (Middle):</strong> Where you place your charts.</li>
+            <li><strong>Visualizations Panel (Right):</strong> Icons for Cards (<code>123</code>), Bar/Column Charts, Donut Charts, Tables, and Slicers (filter buttons).</li>
+            <li><strong>Data Panel (Far Right):</strong> Your two tables (<code>Expenses</code> and <code>Department_Budgets</code>). Just check the boxes next to the fields you want!</li>
           </ul>
         </div>
 
         <div class="step-card">
           <div class="step-header">
-            <span class="step-title">4.1 Build 4 Easy Visuals on Your Report Page</span>
-            <span class="step-badge">Visuals</span>
+            <span class="step-title">4.1 Build 4 Simple Visuals — Zero Formulas Required</span>
+            <span class="step-badge">Drag &amp; Drop</span>
           </div>
           <ol>
-            <li><strong>Top Row — 4 Big Number Cards:</strong>
+            <li><strong>2 Big Number Cards (Top Row):</strong>
               <ul>
-                <li>Click an empty spot on the white page &rarr; click the <strong>Card</strong> icon (<code>123</code>) &rarr; check the box next to <strong><code>Total Spend</code></strong>.</li>
-                <li>Click an empty spot again and repeat to create 3 more cards side-by-side for <strong><code>Total Budget</code></strong>, <strong><code>Remaining Budget</code></strong>, and <strong><code>Needs Approval Spend</code></strong>.</li>
+                <li>Click an empty spot on the white page &rarr; click the <strong>Card</strong> icon (<code>123</code>) &rarr; check <strong><code>Expenses &gt; Amount</code></strong>. Power BI automatically displays <strong>$282.57K</strong> (<code>$282,567.97</code>).</li>
+                <li>Click another empty spot &rarr; click <strong>Card</strong> &rarr; check <strong><code>Department_Budgets &gt; Budget_Amount</code></strong>. It shows <strong>$355.00K</strong> (<code>$355,000.00</code>).</li>
               </ul>
             </li>
-            <li><strong>Budget vs. Spend Bar Chart (Middle Left):</strong>
+            <li><strong>Budget vs. Spend Column Chart (Middle Left):</strong>
               <ul>
                 <li>Click an empty spot &rarr; click <strong>Clustered column chart</strong>.</li>
-                <li>Check <strong><code>Department_Budgets &gt; Department</code></strong>, <strong><code>Total Spend</code></strong>, and <strong><code>Total Budget</code></strong>.</li>
-                <li><em>Instant Audit Finding:</em> Look at <strong>Marketing</strong>—the Spend bar shoots way past the Budget bar!</li>
+                <li>Check <strong><code>Department_Budgets &gt; Department</code></strong>, <strong><code>Expenses &gt; Amount</code></strong>, and <strong><code>Department_Budgets &gt; Budget_Amount</code></strong>.</li>
+                <li><em>Instant Audit Finding:</em> Look at <strong>Marketing</strong>—the Spend bar is much taller than its Budget bar (<code>$105,950.86</code> spent vs. <code>$65,000.00</code> budget)!</li>
               </ul>
             </li>
             <li><strong>Manual vs. System Donut Chart (Middle Right):</strong>
               <ul>
-                <li>Click an empty spot &rarr; click <strong>Donut chart</strong> &rarr; check <strong><code>Expenses &gt; Entry_Type</code></strong> and <strong><code>Total Spend</code></strong>.</li>
+                <li>Click an empty spot &rarr; click <strong>Donut chart</strong> &rarr; check <strong><code>Expenses &gt; Entry_Type</code></strong> and <strong><code>Expenses &gt; Amount</code></strong>.</li>
+                <li>You immediately see <strong>Manual</strong> entries account for <strong>$94,811.62 (33.55%)</strong> of total spend.</li>
               </ul>
             </li>
-            <li><strong>Department Summary Table + Red Warning Color (Bottom Left):</strong>
+            <li><strong>Detailed Expense Table + 1 Filter Button ("Slicer") (Bottom):</strong>
               <ul>
-                <li>Click an empty spot &rarr; click <strong>Table</strong> &rarr; check <strong><code>Department</code></strong>, <strong><code>Total Budget</code></strong>, <strong><code>Total Spend</code></strong>, and <strong><code>Remaining Budget</code></strong>.</li>
-                <li><em>Easy Color Highlight:</em> With the Table selected, click the <strong>Format visual</strong> icon (paintbrush) in the Visualizations panel &rarr; expand <strong>Cell elements</strong> &rarr; pick <strong><code>Remaining Budget</code></strong> &rarr; turn <strong>Background color</strong> <strong>On</strong> &rarr; click <strong><code>fx</code></strong> &rarr; choose <strong>Rules</strong>: <em>If value &lt; 0, pick light red</em>! Now Marketing's <code>-$40,950.86</code> stands out automatically!</li>
+                <li>Click an empty spot &rarr; click <strong>Table</strong> &rarr; check <code>Expense_ID</code>, <code>Date</code>, <code>Department</code>, <code>Category</code>, <code>Approver</code>, and <code>Amount</code>.</li>
+                <li>Click another empty spot &rarr; click <strong>Slicer</strong> &rarr; check <strong><code>Expenses &gt; Approver</code></strong>.</li>
+                <li>Click <strong><code>Needs Approval</code></strong> on your Slicer! Every number and table updates instantly to show only the <strong>6 unapproved expenses</strong> (<code>$27,855.90</code>). Uncheck it to return to all data.</li>
               </ul>
             </li>
-            <li><strong>Add 1 Filter Button ("Slicer") &amp; Save:</strong>
-              <ul>
-                <li>Click an empty spot &rarr; click <strong>Slicer</strong> &rarr; check <strong><code>Expenses &gt; Approver</code></strong>. Click <strong><code>Needs Approval</code></strong> on the slicer to see only the 6 unapproved expenses!</li>
-                <li>Click <strong>File &gt; Save</strong> at the top left and name it <strong><code>Q2 Expense Audit Report</code></strong>.</li>
-              </ul>
-            </li>
+            <li><strong>Save Your Report:</strong> Click <strong>File &gt; Save</strong> at the top left and name it <strong><code>Q2 Expense Audit Report</code></strong>.</li>
           </ol>
         </div>
       </section>
@@ -790,7 +729,7 @@
         </div>
 
         <p>
-          Right now your report lives inside <strong>My workspace</strong> (your private folder). When you are ready to share it cleanly with your CFO, Audit Committee, or clients as a <strong>Power BI App</strong>, Microsoft Learn documents this exact workflow:
+          Right now your report is inside <strong>My workspace</strong> (your private folder). When you are ready to share it cleanly with your CFO, Audit Committee, or clients as a <strong>Power BI App</strong>, Microsoft Learn documents this exact process:
         </p>
 
         <div class="step-card">
@@ -798,23 +737,23 @@
             <span class="step-title">5.1 Move to a Shared Workspace &amp; Click "Create app"</span>
             <span class="step-badge">App Publishing</span>
           </div>
-          <ol>
-            <li><strong>Create a Team Folder (Shared Workspace):</strong> Apps cannot be published from <em>My workspace</em>. Click <strong>Workspaces &gt; + New workspace</strong> and name it (e.g., <code>Finance &amp; Audit Portal</code>). Upload or save your report there. <em>(Creating a shared workspace requires a Power BI Pro or Premium Per User license.)</em></li>
-            <li><strong>Click "Create app":</strong> Inside that shared workspace, look at the upper-right corner and click <strong>Create app</strong>.</li>
-            <li><strong>Step 1 — Setup:</strong> Give your App a friendly name (e.g., <code>Q2 Expense Audit App</code>), write a short description, and pick a theme color.</li>
-            <li><strong>Step 2 — Content:</strong> Click <strong>Add content</strong> and check your <code>Q2 Expense Audit Report</code>.</li>
-            <li><strong>Step 3 — Audience:</strong> Under <strong>Manage Audience Access</strong>, type the email addresses (or Microsoft 365 group) of the people allowed to view this App. <em>(Bonus: Power BI lets you create multiple Audiences inside one App if you ever want executives and managers to see different reports!)</em></li>
-            <li><strong>Publish!</strong> Click <strong>Publish app</strong>. Power BI gives you a clean web link you can copy and email—or embed inside <strong>Microsoft Teams</strong>. Whenever you improve the report later, just click <strong>Update app</strong>.</li>
+          <ol style="margin-bottom:0;">
+            <li><strong>Create a Shared Team Folder:</strong> Apps cannot be published from <em>My workspace</em>. Click <strong>Workspaces &gt; + New workspace</strong> and name it (e.g., <code>Finance &amp; Audit Portal</code>). Upload or save your report there. <em>(Creating a shared workspace requires a Power BI Pro or Premium Per User license.)</em></li>
+            <li><strong>Click "Create app":</strong> Inside that shared workspace, click <strong>Create app</strong> in the upper-right corner.</li>
+            <li><strong>Setup:</strong> Type an App name (e.g., <code>Q2 Expense Audit App</code>), a short description, and pick a color.</li>
+            <li><strong>Content:</strong> Click <strong>Add content</strong> and check your <code>Q2 Expense Audit Report</code>.</li>
+            <li><strong>Audience:</strong> Under <strong>Manage Audience Access</strong>, enter the email addresses (or Microsoft 365 group) of the people who should view it. <em>(You can even create separate Audiences if different teams should see different pages.)</em></li>
+            <li><strong>Publish!</strong> Click <strong>Publish app</strong>. Power BI gives you a clean link to share (or embed in <strong>Microsoft Teams</strong>). Whenever you edit the report later, click <strong>Update app</strong> to publish your changes.</li>
           </ol>
         </div>
 
         <div class="callout callout-warn">
-          <div class="callout-title">💳 Quick Licensing Cheat Sheet (Who Can View Your App?)</div>
+          <div class="callout-title">💳 Simple License Guide (Who Can Open Your App?)</div>
           <ul style="margin-bottom:0;">
-            <li><strong>You (the Creator / Publisher):</strong> Always need a <strong>Power BI Pro</strong> (or Premium Per User) license to create a shared workspace and publish an App.</li>
-            <li><strong>Your Viewers (Standard Workspace):</strong> Everyone opening the App needs a <strong>Power BI Pro</strong> license.</li>
-            <li><strong>Your Viewers (Company has Fabric F64+ or Premium Capacity):</strong> If your IT admin assigns that shared workspace to an <strong>F64 (or higher) / Premium</strong> capacity, <strong>Free users can view and filter your App at no extra per-user cost!</strong></li>
-            <li><strong>No Shared Workspace? Quick Alternatives:</strong> You can also export any table or chart to Excel/CSV (hover over visual &rarr; <code>...</code> &rarr; <strong>Export data</strong>) or share a <strong>PDF / PowerPoint</strong> snapshot (<strong>File &gt; Export</strong>).</li>
+            <li><strong>You (the Creator):</strong> Need a <strong>Power BI Pro</strong> (or Premium Per User) license to create a shared workspace and publish an App.</li>
+            <li><strong>Your Viewers (Standard Workspace):</strong> Each viewer needs a <strong>Power BI Pro</strong> license.</li>
+            <li><strong>Your Viewers (Company has Fabric F64+ or Premium Capacity):</strong> If IT assigns the shared workspace to an <strong>F64 (or higher) / Premium</strong> capacity, <strong>Free users can view and filter your App at no extra per-user cost!</strong></li>
+            <li><strong>Quick Alternatives Without an App:</strong> Hover over any visual &rarr; click <strong><code>...</code> &gt; Export data</strong> (Excel/CSV), or use <strong>File &gt; Export</strong> to save a PDF or PowerPoint copy.</li>
           </ul>
         </div>
       </section>
@@ -829,25 +768,25 @@
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Department</th><th>Total Budget</th><th>Total Spend</th><th>Remaining Budget</th></tr>
+              <tr><th>Department</th><th>Total Budget</th><th>Total Spend (Sum of Amount)</th><th>Status</th></tr>
             </thead>
             <tbody>
-              <tr><td>Finance (<code>D-10</code>)</td><td>$85,000.00</td><td>$59,002.95</td><td style="color:#065f46;font-weight:700;">+$25,997.05</td></tr>
-              <tr><td>Operations (<code>D-20</code>)</td><td>$110,000.00</td><td>$55,820.36</td><td style="color:#065f46;font-weight:700;">+$54,179.64</td></tr>
-              <tr><td>Technology (<code>D-30</code>)</td><td>$95,000.00</td><td>$61,793.80</td><td style="color:#065f46;font-weight:700;">+$33,206.20</td></tr>
-              <tr><td>Marketing (<code>D-40</code>)</td><td>$65,000.00</td><td>$105,950.86</td><td style="color:#991b1b;font-weight:700;">-$40,950.86 (Over Budget!)</td></tr>
-              <tr><td><strong>Grand Total (60 Clean Rows)</strong></td><td><strong>$355,000.00</strong></td><td><strong>$282,567.97</strong></td><td><strong>+$72,432.03</strong></td></tr>
+              <tr><td>Finance (<code>D-10</code>)</td><td>$85,000.00</td><td>$59,002.95</td><td style="color:#065f46;font-weight:700;">Under budget by $25,997.05</td></tr>
+              <tr><td>Operations (<code>D-20</code>)</td><td>$110,000.00</td><td>$55,820.36</td><td style="color:#065f46;font-weight:700;">Under budget by $54,179.64</td></tr>
+              <tr><td>Technology (<code>D-30</code>)</td><td>$95,000.00</td><td>$61,793.80</td><td style="color:#065f46;font-weight:700;">Under budget by $33,206.20</td></tr>
+              <tr><td>Marketing (<code>D-40</code>)</td><td>$65,000.00</td><td>$105,950.86</td><td style="color:#991b1b;font-weight:700;">Over budget by $40,950.86!</td></tr>
+              <tr><td><strong>Grand Total (60 Clean Rows)</strong></td><td><strong>$355,000.00</strong></td><td><strong>$282,567.97</strong></td><td><strong>Overall under budget by $72,432.03</strong></td></tr>
             </tbody>
           </table>
         </div>
-        <p style="font-size:14px;"><strong>Other Check Numbers:</strong> <code>Needs Approval Spend</code> = <strong>$27,855.90</strong> (6 expenses) • <code>Manual</code> Entries = <strong>$94,811.62</strong> (21 expenses).</p>
+        <p style="font-size:14px;"><strong>Other Check Numbers:</strong> <code>Needs Approval</code> = <strong>$27,855.90</strong> (6 expenses) • <code>Manual</code> Entries = <strong>$94,811.62</strong> (21 expenses).</p>
 
         <div class="card" style="padding:8px 16px;">
-          <label class="check-row"><input type="checkbox" class="lab-check" data-id="s_p1"><span><strong>Step 1:</strong> Signed in to <code>app.powerbi.com</code> and brought the Excel file into <code>My workspace</code>.</span></label>
-          <label class="check-row"><input type="checkbox" class="lab-check" data-id="s_p2"><span><strong>Step 2:</strong> Clicked <code>Transform data</code> and completed all 6 simple cleanups (60 clean expenses).</span></label>
-          <label class="check-row"><input type="checkbox" class="lab-check" data-id="s_p3"><span><strong>Step 3:</strong> Connected <code>Department_Budgets</code> to <code>Expenses</code> on <code>Dept_ID</code> and created the 4 simple formulas.</span></label>
-          <label class="check-row"><input type="checkbox" class="lab-check" data-id="s_p4"><span><strong>Step 4:</strong> Built the 4 Cards, Column Chart, Donut Chart, Table (with red rule for over-budget), and Slicer.</span></label>
-          <label class="check-row"><input type="checkbox" class="lab-check" data-id="s_p5"><span><strong>Step 5:</strong> Understood how to publish from a Shared Workspace as a Power BI App and who needs a Pro license.</span></label>
+          <label class="check-row"><input type="checkbox" class="lab-check" data-id="s_p1"><span><strong>Step 1:</strong> Signed in to <code>app.powerbi.com</code> and imported the Excel file into <code>My workspace</code>.</span></label>
+          <label class="check-row"><input type="checkbox" class="lab-check" data-id="s_p2"><span><strong>Step 2:</strong> Clicked <code>Transform data</code> and completed the 6 simple cleanups (60 clean expenses).</span></label>
+          <label class="check-row"><input type="checkbox" class="lab-check" data-id="s_p3"><span><strong>Step 3:</strong> Connected <code>Department_Budgets</code> to <code>Expenses</code> on <code>Dept_ID</code> (no formulas needed).</span></label>
+          <label class="check-row"><input type="checkbox" class="lab-check" data-id="s_p4"><span><strong>Step 4:</strong> Built the 2 Cards, Budget-vs-Spend Column Chart, Donut Chart, Table, and Approver Slicer.</span></label>
+          <label class="check-row"><input type="checkbox" class="lab-check" data-id="s_p5"><span><strong>Step 5:</strong> Reviewed how to publish from a Shared Workspace as a Power BI App and who needs a Pro license.</span></label>
         </div>
       </section>
 
@@ -862,7 +801,7 @@
             <li><a href="https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview" target="_blank" rel="noopener">What is Power BI?</a></li>
             <li><a href="https://learn.microsoft.com/en-us/power-bi/fundamentals/service-basic-concepts" target="_blank" rel="noopener">Power BI service basics: key concepts and terms</a></li>
             <li><a href="https://learn.microsoft.com/en-us/power-bi/create-reports/service-create-new-report" target="_blank" rel="noopener">Create a report from an Excel file in the Power BI service</a></li>
-            <li><a href="https://learn.microsoft.com/en-us/power-bi/transform-model/service-edit-data-models" target="_blank" rel="noopener">Edit semantic models in the Power BI service (Transform data, Relationships &amp; DAX)</a></li>
+            <li><a href="https://learn.microsoft.com/en-us/power-bi/transform-model/service-edit-data-models" target="_blank" rel="noopener">Edit semantic models in the Power BI service (Transform data &amp; Relationships)</a></li>
             <li><a href="https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-create-distribute-apps" target="_blank" rel="noopener">Publish an app in Power BI</a></li>
           </ul>
         </div>
@@ -950,15 +889,6 @@
       });
     }
 
-    function copyCode(btn) {
-      const pre = btn.closest('.code-wrapper').querySelector('pre');
-      navigator.clipboard.writeText(pre.innerText).then(() => {
-        const orig = btn.textContent;
-        btn.textContent = 'Copied!';
-        setTimeout(() => { btn.textContent = orig; }, 1600);
-      });
-    }
-
     const checks = document.querySelectorAll('.lab-check');
     function updateChecklistProgress() {
       const total = checks.length;
@@ -968,7 +898,7 @@
       document.getElementById('progressText').textContent = pct + '%';
     }
     checks.forEach(chk => {
-      const key = 'pbi_lab2_simple_' + chk.dataset.id;
+      const key = 'pbi_lab2_nodax_' + chk.dataset.id;
       chk.checked = localStorage.getItem(key) === 'true';
       chk.addEventListener('change', () => {
         localStorage.setItem(key, chk.checked);
