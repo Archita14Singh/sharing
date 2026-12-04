@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Power BI Browser Lab 2 – Excel Import, Modeling, Reports &amp; App Sharing (Finance &amp; Audit)</title>
+  <meta name="description" content="Basic-to-intermediate 100% browser-based Power BI lab for Finance and Internal Audit: Excel workbook import, Power Query Online cleaning, browser Star Schema modeling &amp; DAX, intermediate Matrix/Combo/Drillthrough reporting, and Power BI App publishing, with embedded downloadable .xlsx workbooks.">
+  <style>
+    :root {
+      --primary: #0078d4;
+      --primary-hover: #106ebe;
+      --primary-light: #eff6fc;
+      --primary-dark: #004578;
+      --emerald: #059669;
+      --navy: #0f172a;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --border-color: #e2e8f0;
+      --border-subtle: #cbd5e1;
+      --text-main: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --code-bg: #1e293b;
+      --code-text: #f8fafc;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #6ee7b7;
+      --emerald-fg: #065f46;
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+      --amber-fg: #92400e;
+      --rose-bg: #fef2f2;
+      --rose-border: #fca5a5;
+      --rose-fg: #991b1b;
+      --indigo-bg: #eef2ff;
+      --indigo-border: #a5b4fc;
+      --indigo-fg: #3730a3;
+      --font-sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
+      --font-mono: 'Cascadia Code', Consolas, Monaco, 'Courier New', monospace;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-body);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #scroll-progress {
+      position: fixed; top: 0; left: 0; height: 4px; width: 0%;
+      background: linear-gradient(90deg, #059669, #0078d4);
+      z-index: 1000; transition: width 0.1s ease;
+    }
+
+    .top-navbar {
+      position: sticky; top: 0; height: 62px; z-index: 900;
+      background-color: var(--navy); color: #ffffff;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.2); gap: 12px;
+    }
+    .brand-wrapper { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, #059669, #0078d4);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; color: #fff; font-size: 13px; flex-shrink: 0;
+    }
+    .brand-title { font-size: 15px; font-weight: 700; color: #f8fafc; }
+    .brand-badge {
+      font-size: 11px; padding: 2px 8px; border-radius: 12px;
+      background: rgba(16, 185, 129, 0.22); color: #6ee7b7;
+      font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; margin-left: 6px;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .btn-nav {
+      background: rgba(255,255,255,0.1); color: #fff;
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 6px 12px; border-radius: var(--radius-sm);
+      font-size: 13px; font-weight: 600; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.15s;
+    }
+    .btn-nav:hover { background: rgba(255,255,255,0.2); }
+    .btn-nav-primary { background: var(--primary); border-color: var(--primary); }
+    .btn-nav-primary:hover { background: var(--primary-hover); }
+
+    .app-container { display: flex; min-height: calc(100vh - 62px); }
+    .sidebar {
+      width: 305px; min-width: 305px;
+      background: #ffffff; border-right: 1px solid var(--border-color);
+      position: sticky; top: 62px; height: calc(100vh - 62px);
+      overflow-y: auto; padding: 18px 14px;
+      display: flex; flex-direction: column; gap: 12px; z-index: 800;
+    }
+    .sidebar-search input {
+      width: 100%; padding: 8px 12px; border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm); font-size: 13px; font-family: inherit;
+    }
+    .sidebar-search input:focus {
+      outline: none; border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(0,120,212,0.18);
+    }
+    .sidebar-progress-card {
+      background: var(--emerald-bg); border: 1px solid var(--emerald-border);
+      border-radius: var(--radius-md); padding: 12px;
+    }
+    .progress-header {
+      display: flex; justify-content: space-between;
+      font-size: 12px; font-weight: 700; color: var(--emerald-fg); margin-bottom: 6px;
+    }
+    .progress-bar-bg { height: 8px; background: #d1fae5; border-radius: 4px; overflow: hidden; }
+    .progress-bar-fill { height: 100%; background: var(--emerald); width: 0%; transition: width 0.25s ease; }
+    .nav-group-title {
+      font-size: 11px; font-weight: 800; text-transform: uppercase;
+      color: var(--text-muted); letter-spacing: 0.6px; padding: 10px 8px 4px;
+    }
+    .nav-link {
+      display: flex; align-items: flex-start; gap: 8px;
+      padding: 6px 10px; border-radius: var(--radius-sm);
+      color: var(--text-body); text-decoration: none;
+      font-size: 13px; font-weight: 500; border-left: 3px solid transparent;
+      transition: all 0.15s;
+    }
+    .nav-link:hover { background: #f1f5f9; color: var(--primary-dark); }
+    .nav-link.active {
+      background: var(--primary-light); color: var(--primary);
+      border-left-color: var(--primary); font-weight: 600;
+    }
+
+    .main-content {
+      flex: 1; max-width: 1040px; margin: 0 auto;
+      padding: 34px 34px 80px; overflow-x: hidden;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #064e3b 0%, #0f172a 55%, #004578 100%);
+      color: #fff; border-radius: var(--radius-lg); padding: 38px 36px;
+      margin-bottom: 30px; box-shadow: var(--shadow-lg);
+    }
+    .hero-kicker {
+      display: inline-block; font-size: 12px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.8px;
+      background: rgba(110, 231, 183, 0.2); color: #a7f3d0;
+      padding: 4px 12px; border-radius: 20px; margin-bottom: 14px;
+    }
+    .hero-banner h1 { font-size: 29px; font-weight: 800; line-height: 1.25; margin-bottom: 12px; }
+    .hero-banner p { font-size: 15.5px; color: #e2e8f0; max-width: 850px; margin-bottom: 20px; }
+    .hero-meta-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px; margin-top: 16px;
+    }
+    .hero-meta-item {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: var(--radius-sm); padding: 10px 14px;
+    }
+    .hero-meta-label { font-size: 11px; text-transform: uppercase; color: #6ee7b7; font-weight: 700; }
+    .hero-meta-val { font-size: 13.5px; font-weight: 600; color: #fff; margin-top: 2px; }
+
+    .section-block { margin-bottom: 46px; scroll-margin-top: 82px; }
+    .section-header {
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      border-bottom: 2px solid var(--border-color); padding-bottom: 10px; margin-bottom: 20px;
+    }
+    .section-num {
+      background: var(--primary); color: #fff; font-weight: 800;
+      font-size: 12.5px; padding: 4px 11px; border-radius: 20px;
+    }
+    .section-num-emerald { background: #059669; }
+    .section-num-indigo { background: #4f46e5; }
+    .section-header h2 { font-size: 22.5px; font-weight: 800; color: var(--text-main); }
+    h3 { font-size: 18px; font-weight: 700; color: var(--text-main); margin: 22px 0 10px; }
+    h4 { font-size: 15.5px; font-weight: 700; color: var(--primary-dark); margin: 14px 0 8px; }
+    p { margin-bottom: 12px; }
+    ul, ol { margin: 8px 0 14px 22px; }
+    li { margin-bottom: 6px; }
+
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border-color);
+      border-radius: var(--radius-md); padding: 20px 22px;
+      box-shadow: var(--shadow-sm); margin-bottom: 18px;
+    }
+
+    .download-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px; margin: 16px 0 20px;
+    }
+    .download-card {
+      background: #ffffff; border: 1px solid var(--border-color);
+      border-top: 4px solid #059669;
+      border-radius: var(--radius-md); padding: 18px;
+      box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+      justify-content: space-between; gap: 12px;
+    }
+    .download-card.card-blue { border-top-color: var(--primary); }
+    .download-card h4 { margin: 0 0 6px; font-size: 15.5px; color: var(--text-main); }
+    .download-card p { font-size: 13.5px; color: var(--text-muted); margin: 0; }
+    .download-meta {
+      font-size: 11.5px; font-weight: 700; color: var(--emerald-fg);
+      background: var(--emerald-bg); display: inline-block;
+      padding: 3px 8px; border-radius: 4px; margin-bottom: 8px;
+    }
+    .download-meta.meta-blue { background: var(--primary-light); color: var(--primary-dark); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-download {
+      flex: 1; min-width: 170px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: #059669; color: #fff; border: none; cursor: pointer;
+      padding: 10px 14px; border-radius: var(--radius-sm);
+      font-size: 13.5px; font-weight: 700; transition: background 0.15s;
+    }
+    .btn-download:hover { background: #047857; }
+    .btn-download.btn-blue { background: var(--primary); }
+    .btn-download.btn-blue:hover { background: var(--primary-hover); }
+    .btn-secondary-act {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      background: #f1f5f9; color: var(--text-main); border: 1px solid var(--border-subtle);
+      padding: 9px 12px; border-radius: var(--radius-sm);
+      font-size: 12.5px; font-weight: 600; cursor: pointer; transition: background 0.15s;
+    }
+    .btn-secondary-act:hover { background: #e2e8f0; }
+
+    .excel-preview-box {
+      display: none; margin-top: 12px; border: 1px solid var(--border-color);
+      border-radius: var(--radius-md); background: #fff; overflow: hidden; box-shadow: var(--shadow-sm);
+    }
+    .excel-preview-bar {
+      background: #0f172a; color: #f8fafc; padding: 8px 14px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12.5px; font-weight: 700; flex-wrap: wrap; gap: 8px;
+    }
+    .sheet-tabs { display: flex; gap: 6px; padding: 8px 12px; background: #f1f5f9; border-bottom: 1px solid var(--border-color); flex-wrap: wrap; }
+    .sheet-tab {
+      background: #fff; border: 1px solid var(--border-subtle); color: var(--text-body);
+      padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .sheet-tab.active { background: #059669; color: #fff; border-color: #059669; }
+    .excel-preview-scroll { max-height: 290px; overflow: auto; }
+    .excel-preview-scroll table { font-size: 12px; border: none; }
+    .excel-preview-scroll th { position: sticky; top: 0; background: #e2e8f0; z-index: 2; padding: 7px 10px; }
+    .excel-preview-scroll td { padding: 6px 10px; white-space: nowrap; }
+
+    .callout {
+      border-radius: var(--radius-md); padding: 14px 18px;
+      margin: 14px 0 18px; border: 1px solid; font-size: 14.5px;
+    }
+    .callout-title { font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+    .callout-info { background: var(--primary-light); border-color: #bae6fd; color: var(--primary-dark); }
+    .callout-success { background: var(--emerald-bg); border-color: var(--emerald-border); color: var(--emerald-fg); }
+    .callout-warn { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-fg); }
+    .callout-danger { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose-fg); }
+
+    .step-card {
+      background: #fff; border: 1px solid var(--border-color);
+      border-radius: var(--radius-md); padding: 18px 20px; margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .step-header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 12px; padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-color); flex-wrap: wrap;
+    }
+    .step-title { font-size: 16px; font-weight: 700; color: var(--text-main); }
+    .step-badge {
+      font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 12px;
+      background: var(--primary-light); color: var(--primary-dark);
+    }
+
+    .code-wrapper {
+      position: relative; margin: 10px 0 14px;
+      border-radius: var(--radius-md); overflow: hidden;
+      border: 1px solid #334155; background: var(--code-bg);
+    }
+    .code-topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 14px; background: #0f172a; color: #94a3b8;
+      font-size: 12px; font-weight: 600; border-bottom: 1px solid #334155;
+    }
+    .copy-btn {
+      background: #334155; color: #f8fafc; border: none;
+      padding: 3px 10px; border-radius: 4px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--primary); }
+    pre {
+      padding: 13px 16px; overflow-x: auto; font-family: var(--font-mono);
+      font-size: 13px; line-height: 1.55; color: var(--code-text); margin: 0;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    code {
+      font-family: var(--font-mono); font-size: 0.9em;
+      background: #f1f5f9; color: #0f172a; padding: 2px 6px; border-radius: 4px;
+    }
+    pre code { background: none; color: inherit; padding: 0; }
+
+    .table-wrap { overflow-x: auto; margin: 12px 0 18px; }
+    table {
+      width: 100%; border-collapse: collapse; font-size: 14px;
+      background: #fff; border: 1px solid var(--border-color);
+    }
+    th {
+      background: #f1f5f9; color: var(--text-main); font-weight: 700;
+      text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--border-subtle);
+    }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--border-color); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px; margin: 14px 0 20px;
+    }
+    .kpi-tile {
+      background: #fff; border: 1px solid var(--border-color);
+      border-left: 4px solid var(--primary); border-radius: var(--radius-md);
+      padding: 14px 16px; box-shadow: var(--shadow-sm);
+    }
+    .kpi-tile.kpi-emerald { border-left-color: #059669; }
+    .kpi-tile.kpi-warn { border-left-color: #d97706; }
+    .kpi-tile.kpi-danger { border-left-color: #dc2626; }
+    .kpi-label { font-size: 11px; text-transform: uppercase; font-weight: 700; color: var(--text-muted); }
+    .kpi-val { font-size: 21px; font-weight: 800; color: var(--text-main); margin: 4px 0 2px; }
+    .kpi-sub { font-size: 12px; color: var(--text-muted); }
+
+    .diagram-card {
+      background: #ffffff; border: 1px solid var(--border-color);
+      border-radius: var(--radius-md); padding: 18px; margin: 16px 0 22px;
+      box-shadow: var(--shadow-sm); overflow-x: auto;
+    }
+    .diagram-caption {
+      font-size: 12.5px; font-weight: 700; color: var(--text-muted);
+      text-align: center; margin-top: 8px;
+    }
+
+    .check-row {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 10px 12px; border-bottom: 1px solid var(--border-color);
+      font-size: 14px; cursor: pointer;
+    }
+    .check-row:last-child { border-bottom: none; }
+    .check-row input { margin-top: 4px; width: 16px; height: 16px; cursor: pointer; }
+
+    @media (max-width: 960px) {
+      .sidebar { display: none; }
+      .main-content { padding: 22px 16px 60px; }
+      .brand-badge { display: none; }
+    }
+    @media print {
+      .top-navbar, .sidebar, #scroll-progress, .copy-btn, .btn-row { display: none !important; }
+      .main-content { max-width: 100%; padding: 0; }
+      .card, .step-card { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scroll-progress"></div>
+
+  <header class="top-navbar">
+    <div class="brand-wrapper">
+      <div class="brand-logo">XLS</div>
+      <div style="min-width:0;">
+        <span class="brand-title">Power BI Browser Lab 2 – Excel, Modeling, Reports &amp; App Sharing</span>
+        <span class="brand-badge">Basic → Intermediate</span>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <a href="#downloads" class="btn-nav">📥 Excel Datasets</a>
+      <a href="../powerbi-browser-lab/index.html" class="btn-nav">📘 Lab 1 (CSV)</a>
+      <a href="../index.html" class="btn-nav">🏠 Hub</a>
+      <button class="btn-nav btn-nav-primary" onclick="window.print()">🖨️ Print / PDF</button>
+    </div>
+  </header>
+
+  <div class="app-container">
+    <aside class="sidebar">
+      <div class="sidebar-search">
+        <input type="text" id="navSearch" placeholder="Filter sections..." onkeyup="filterNav()">
+      </div>
+
+      <div class="sidebar-progress-card">
+        <div class="progress-header">
+          <span>Lab 2 Completion Tracker</span>
+          <span id="progressText">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <div class="nav-group-title">Embedded Excel Data</div>
+        <a href="#downloads" class="nav-link">📥 Download Excel Workbooks (.xlsx)</a>
+
+        <div class="nav-group-title">Scenario &amp; Excel Readiness</div>
+        <a href="#scenario" class="nav-link">1. GL Close Audit Scenario</a>
+        <a href="#excel-prep" class="nav-link">2. Excel Rules in Power BI Browser</a>
+
+        <div class="nav-group-title">Hands-On Browser Phases</div>
+        <a href="#phase1" class="nav-link">Phase 1: Import from Excel</a>
+        <a href="#phase2" class="nav-link">Phase 2: Clean GL Data Online</a>
+        <a href="#phase3" class="nav-link">Phase 3: Browser Data Modeling</a>
+        <a href="#phase4" class="nav-link">Phase 4: Intermediate Reports</a>
+        <a href="#phase5" class="nav-link">Phase 5: Share as a Power BI App</a>
+
+        <div class="nav-group-title">Verify &amp; Reference</div>
+        <a href="#answer-key" class="nav-link">Answer Key &amp; Checklist</a>
+        <a href="#references" class="nav-link">Microsoft Learn References</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <section class="hero-banner">
+        <div class="hero-kicker">Lab 2 • Basic to Intermediate • 100% Browser (`app.powerbi.com`) • Finance &amp; Internal Audit</div>
+        <h1>Excel to Power BI App in the Browser: GL Close &amp; Budget Audit</h1>
+        <p>
+          Take your next step beyond basic CSV uploads. In this intermediate browser-only lab, you will download an embedded multi-sheet <strong>Excel workbook (<code>.xlsx</code>)</strong>, clean a messy General Ledger export in <strong>Power Query Online</strong>, build a 3-table <strong>Star Schema</strong> with calculated columns, column sorting, hidden keys, and DAX measures in the web model editor, design an interactive <strong>Combo Chart, Matrix with Conditional Formatting, and Drillthrough page</strong>, and learn how to package and distribute everything as a <strong>Power BI App</strong>.
+        </p>
+        <div class="hero-meta-grid">
+          <div class="hero-meta-item">
+            <div class="hero-meta-label">Scenario</div>
+            <div class="hero-meta-val">Q2 2026 GL Journal &amp; Budget Audit</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="hero-meta-label">Data Format</div>
+            <div class="hero-meta-val">Embedded Excel (.xlsx) — 3 Sheets</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="hero-meta-label">Modeling in Browser</div>
+            <div class="hero-meta-val">3-Table Model, Calc Columns, DAX</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="hero-meta-label">Distribution</div>
+            <div class="hero-meta-val">Power BI App, Audiences &amp; Licensing</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EMBEDDED EXCEL WORKBOOKS -->
+      <section id="downloads" class="section-block">
+        <div class="section-header">
+          <span class="section-num section-num-emerald">EXCEL DATA</span>
+          <h2>Download Embedded Excel Workbooks (.xlsx)</h2>
+        </div>
+        <p>
+          Both Excel workbooks below are <strong>embedded directly inside this single HTML page</strong>. Click to download the genuine <code>.xlsx</code> file straight to your computer—no external links required.
+        </p>
+
+        <div class="download-grid">
+          <div class="download-card">
+            <div>
+              <span class="download-meta">Primary Lab File (Phases 1 &amp; 2)</span>
+              <h4>1. FinAudit_GL_Close_Lab_Raw.xlsx</h4>
+              <p>Contains 3 tabs: <strong><code>GL_Journal_Raw</code></strong> (messy ERP worksheet with top banner, blank row, duplicates, USD text, and bottom TOTAL row), plus 2 formatted Excel Tables (<strong><code>tblChartOfAccounts</code></strong> &amp; <strong><code>tblDepartmentBudgets</code></strong>).</p>
+            </div>
+            <div class="btn-row">
+              <button class="btn-download" onclick="downloadXlsx('xlsx-raw', 'FinAudit_GL_Close_Lab_Raw.xlsx')">⬇ Download Raw Excel (.xlsx)</button>
+              <button class="btn-secondary-act" onclick="togglePreview('raw_sheet1')">👁 Preview Sheets</button>
+            </div>
+          </div>
+
+          <div class="download-card card-blue">
+            <div>
+              <span class="download-meta meta-blue">Clean Fallback File (Direct Excel Upload)</span>
+              <h4>2. FinAudit_GL_Close_Lab_Clean.xlsx</h4>
+              <p>All 3 tabs pre-cleaned and formatted as official Excel Tables (<strong><code>tblGLJournalEntries</code></strong>, <strong><code>tblChartOfAccounts</code></strong>, <strong><code>tblDepartmentBudgets</code></strong>). Use if your tenant blocks Power Query Online and you upload Excel directly into <em>My workspace</em>.</p>
+            </div>
+            <div class="btn-row">
+              <button class="btn-download btn-blue" onclick="downloadXlsx('xlsx-clean', 'FinAudit_GL_Close_Lab_Clean.xlsx')">⬇ Download Clean Excel (.xlsx)</button>
+              <button class="btn-secondary-act" onclick="togglePreview('coa')">👁 Inspect Tables</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="excelPreviewBox" class="excel-preview-box">
+          <div class="excel-preview-bar">
+            <span>Workbook Preview (Inside FinAudit_GL_Close_Lab_Raw.xlsx)</span>
+            <button class="copy-btn" onclick="document.getElementById('excelPreviewBox').style.display='none'">✕ Close</button>
+          </div>
+          <div class="sheet-tabs">
+            <button class="sheet-tab active" onclick="renderSheet('raw_sheet1', this)">Sheet 1: GL_Journal_Raw (Messy)</button>
+            <button class="sheet-tab" onclick="renderSheet('coa', this)">Table: tblChartOfAccounts</button>
+            <button class="sheet-tab" onclick="renderSheet('budgets', this)">Table: tblDepartmentBudgets</button>
+          </div>
+          <div class="excel-preview-scroll" id="excelPreviewTable"></div>
+        </div>
+      </section>
+
+      <!-- SCENARIO & EXCEL READINESS -->
+      <section id="scenario" class="section-block">
+        <div class="section-header">
+          <span class="section-num">OVERVIEW</span>
+          <h2>1. Q2 Close Audit Scenario &amp; Excel Rules</h2>
+        </div>
+
+        <p>
+          As part of Q2 2026 Month-End Close Assurance (April 1 – June 30, 2026), Internal Audit received a 3-tab Excel workbook containing <strong>General Ledger journal entries</strong>, the <strong>Chart of Accounts (with SOX Key Account flags)</strong>, and <strong>Department Q2 Budgets</strong>. Your goals are to test <strong>Budget vs. Actual variances</strong>, isolate <strong>Manual vs. System entries</strong>, and uncover <strong>Segregation of Duties (SoD) conflicts</strong> and <strong>Weekend postings</strong>.
+        </p>
+
+        <div class="kpi-strip">
+          <div class="kpi-tile">
+            <div class="kpi-label">Total Posted (90 JEs)</div>
+            <div class="kpi-val">$631,838.14</div>
+            <div class="kpi-sub">Q2 2026 clean entries</div>
+          </div>
+          <div class="kpi-tile kpi-emerald">
+            <div class="kpi-label">Total Q2 Budget</div>
+            <div class="kpi-val">$690,000.00</div>
+            <div class="kpi-sub">Across 5 departments</div>
+          </div>
+          <div class="kpi-tile kpi-warn">
+            <div class="kpi-label">Manual JE Share</div>
+            <div class="kpi-val">36.35%</div>
+            <div class="kpi-sub">$229,667.23 (30 JEs)</div>
+          </div>
+          <div class="kpi-tile kpi-danger">
+            <div class="kpi-label">SoD &amp; Weekend Flags</div>
+            <div class="kpi-val">4 + 4</div>
+            <div class="kpi-sub">4 Self-approved / 4 Saturday</div>
+          </div>
+        </div>
+
+        <h3 id="excel-prep">2. Two Ways Excel Works in the Power BI Browser (Microsoft Learn)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Method in Power BI Service</th><th>Requirement (MS Learn)</th><th>When to Use Which</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Path A: Power Query Online</strong><br><code>New item &gt; Semantic model &gt; Get data &gt; Upload file / Excel workbook</code></td>
+                <td>Reads both raw worksheets and Excel Tables; uploaded local files are saved to your <strong>OneDrive for work or school</strong>.</td>
+                <td><strong>Use for <code>FinAudit_GL_Close_Lab_Raw.xlsx</code>!</strong> Allows you to clean messy rows, split columns, and remove bottom totals before loading.</td>
+              </tr>
+              <tr>
+                <td><strong>Path B: Direct Excel Semantic Model Import</strong><br><code>New item &gt; Semantic model &gt; Excel</code> (or <strong>OneDrive / SharePoint</strong>)</td>
+                <td>Data in Excel <strong>must be formatted as official Excel Tables (<code>Ctrl + T</code>)</strong> with no blank rows or bottom total rows.</td>
+                <td><strong>Use for <code>FinAudit_GL_Close_Lab_Clean.xlsx</code></strong> (or when stored in OneDrive for work/school for ~hourly automatic sync!).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PHASE 1: IMPORT FROM EXCEL -->
+      <section id="phase1" class="section-block">
+        <div class="section-header">
+          <span class="section-num">PHASE 1</span>
+          <h2>Import the Multi-Sheet Excel Workbook in the Browser</h2>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 1.1 – 1.3: Upload <code>FinAudit_GL_Close_Lab_Raw.xlsx</code> via Get Data</span>
+            <span class="step-badge">Excel Connector</span>
+          </div>
+          <ol>
+            <li>Download <strong><code>FinAudit_GL_Close_Lab_Raw.xlsx</code></strong> from the section above.</li>
+            <li>Sign in at <code>https://app.powerbi.com</code> and open <strong>My workspace</strong> (or a Pro/Fabric training workspace).</li>
+            <li>Click <strong>+ New item</strong> &gt; <strong>Semantic model</strong> &gt; <strong>Get data</strong> to open Power Query Online.</li>
+            <li>Select <strong>Excel workbook</strong> (or <strong>Upload file</strong>) and upload <code>FinAudit_GL_Close_Lab_Raw.xlsx</code>.</li>
+            <li>Set <strong>Authentication kind</strong> = <strong>Organizational account</strong>, sign in if prompted, and click <strong>Next</strong>.</li>
+            <li>In the <strong>Navigator</strong> screen, you will see both Worksheet icons and blue-header Table icons. Check these <strong>3 items</strong>:
+              <ul>
+                <li><code>GL_Journal_Raw</code> <em>(the raw messy worksheet we will clean in Phase 2)</em></li>
+                <li><code>tblChartOfAccounts</code> <em>(clean Excel Table)</em></li>
+                <li><code>tblDepartmentBudgets</code> <em>(clean Excel Table)</em></li>
+              </ul>
+            </li>
+            <li>Click <strong>Transform data</strong> (or <strong>Create</strong>) to open the Power Query Online editor with all 3 queries.</li>
+          </ol>
+        </div>
+
+        <div class="callout callout-info">
+          <div class="callout-title">💡 Fallback Option (Direct Clean Excel Upload / OneDrive Sync)</div>
+          If your tenant restricts Power Query Online <em>Get data</em>, upload <strong><code>FinAudit_GL_Close_Lab_Clean.xlsx</code></strong> directly via <strong>New item &gt; Semantic model &gt; Excel</strong> (or upload it to <strong>OneDrive for work or school</strong> and connect from there so Power BI automatically checks for Excel updates roughly once an hour per Microsoft Learn). All 3 sheets in the clean workbook are already formatted as Excel Tables!
+        </div>
+      </section>
+
+      <!-- PHASE 2: CLEAN DATA -->
+      <section id="phase2" class="section-block">
+        <div class="section-header">
+          <span class="section-num">PHASE 2</span>
+          <h2>Clean the Messy GL Worksheet in Power Query Online</h2>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Steps 2.1 – 2.5: Remove Top Banner, Blank Row, Bottom TOTAL &amp; Export Duplicates</span>
+            <span class="step-badge">Excel Sheet Cleanup</span>
+          </div>
+          <ol>
+            <li>Select <strong><code>GL_Journal_Raw</code></strong> in the left <strong>Queries</strong> pane and enable <strong>View &gt; Data view &gt; Column quality, Column distribution, Column profile</strong>.</li>
+            <li><strong>Remove Top 3 Rows:</strong> Click <strong>Home &gt; Remove rows &gt; Remove top rows</strong> &gt; enter <code>3</code> &gt; <strong>OK</strong>.</li>
+            <li><strong>Promote Headers:</strong> Click <strong>Home &gt; Use first row as headers</strong>.</li>
+            <li><strong>Remove Internal Blank Row:</strong> Click <strong>Home &gt; Remove rows &gt; Remove blank rows</strong> (cleans the empty row inside the ERP export).</li>
+            <li><strong>Remove Bottom Summary Row (<code>TOTAL</code>):</strong> Click the filter dropdown arrow on <code>Journal_ID</code> &gt; uncheck <strong><code>TOTAL</code></strong> (or <em>Text filters &gt; Does not equal <code>TOTAL</code></em>) &gt; <strong>OK</strong>.</li>
+            <li><strong>Drop Clutter Column:</strong> Right-click <code>Temp_Audit_Flag</code> &gt; <strong>Remove columns</strong>.</li>
+            <li><strong>Deduplicate Posting Key:</strong> Select <code>Journal_ID</code> (Column distribution shows <code>90 distinct, 88 unique</code> due to duplicate <code>JE-2026-205</code> and <code>JE-2026-240</code>). Right-click <code>Journal_ID</code> &gt; <strong>Remove duplicates</strong> &rarr; confirm <code>90 distinct, 90 unique</code>.</li>
+          </ol>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Steps 2.6 – 2.10: Fix Currency Text, Split Department, Standardize &amp; Save Model</span>
+            <span class="step-badge">Types &amp; Split</span>
+          </div>
+          <ol>
+            <li><strong>Clean <code>Net_Amount</code>:</strong> Right-click <code>Net_Amount</code> &gt; <strong>Replace values</strong>: find <code>USD </code> (with trailing space) &rarr; leave replacement blank &gt; <strong>OK</strong>. Repeat to replace <code>,</code> &rarr; blank. Then change data type to <strong>Decimal number</strong>.</li>
+            <li><strong>Verify Types:</strong> Ensure <code>Posting_Date</code> = <strong>Date</strong> and <code>Account_Code</code> = <strong>Text</strong>.</li>
+            <li><strong>Split <code>Dept_Code_Name</code>:</strong> Right-click <code>Dept_Code_Name</code> &gt; <strong>Split column &gt; By delimiter</strong> &gt; Custom delimiter: <code>|</code> &gt; <strong>OK</strong>.
+              <ul>
+                <li>Rename <code>Dept_Code_Name.1</code> to <strong><code>Dept_ID</code></strong> and apply <strong>Transform &gt; Trim</strong>.</li>
+                <li>Rename <code>Dept_Code_Name.2</code> to <strong><code>Department</code></strong> and apply <strong>Transform &gt; Trim</strong>, then <strong>Transform &gt; Capitalize each word</strong>.</li>
+              </ul>
+            </li>
+            <li><strong>Standardize Source &amp; Memo:</strong> On <code>Journal_Source</code> apply <strong>Transform &gt; Trim</strong> then <strong>Capitalize each word</strong> (gives clean <code>Manual</code> &amp; <code>System</code>). On <code>Journal_Memo</code> apply <strong>Transform &gt; Trim</strong>.</li>
+            <li><strong>Fill Blank Approvers on System Entries:</strong> Right-click <code>Approver_Name</code> &gt; <strong>Replace values</strong> &gt; find <code>null</code> (or blank) &rarr; replace with <code>ERP Auto-Post</code>.</li>
+            <li><strong>Rename &amp; Save:</strong> Rename the 3 queries to <strong><code>GL_Journal_Entries</code></strong>, <strong><code>Chart_of_Accounts</code></strong>, and <strong><code>Department_Budgets</code></strong>. Verify <code>Q2_Budget_Amount</code> is Decimal number. Choose <strong>Create a semantic model only</strong> and name it <strong><code>FinAudit_GL_Close_Model</code></strong>.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- PHASE 3: BROWSER DATA MODELING -->
+      <section id="phase3" class="section-block">
+        <div class="section-header">
+          <span class="section-num section-num-indigo">PHASE 3</span>
+          <h2>Browser Data Modeling: Star Schema, Calc Columns, Properties &amp; DAX</h2>
+        </div>
+
+        <div class="callout callout-success">
+          <div class="callout-title">✅ Is Data Modeling Available in the Browser?</div>
+          <strong>Yes!</strong> Microsoft Learn (<em>Edit semantic models in the Power BI service</em>) confirms that when web modeling is enabled, you can open a semantic model via <strong><code>...</code> &gt; Open semantic model</strong> and perform Star Schema relationship modeling, write <strong>calculated columns</strong>, <strong>calculated tables</strong>, and <strong>DAX measures</strong>, set <strong>Sort by column</strong>, and <strong>Hide fields</strong> right in your browser.
+        </div>
+
+        <div class="diagram-card">
+          <svg viewBox="0 0 860 220" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3-Table Star Schema Diagram">
+            <defs>
+              <marker id="starArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+              </marker>
+            </defs>
+            <!-- Dim 1 -->
+            <rect x="18" y="30" width="225" height="150" rx="10" fill="#eff6fc" stroke="#0078d4" stroke-width="2"/>
+            <rect x="18" y="30" width="225" height="32" rx="8" fill="#0078d4"/>
+            <text x="130" y="51" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="800" fill="#fff">Chart_of_Accounts (Dim)</text>
+            <text x="32" y="84" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#0f172a">🔑 Account_Code (1)</text>
+            <text x="32" y="106" font-family="Segoe UI, sans-serif" font-size="12" fill="#334155">• Account_Name</text>
+            <text x="32" y="128" font-family="Segoe UI, sans-serif" font-size="12" fill="#334155">• Account_Type</text>
+            <text x="32" y="150" font-family="Segoe UI, sans-serif" font-size="12" fill="#334155">• SOX_Key_Account</text>
+
+            <line x1="245" y1="105" x2="305" y2="105" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#starArrow)"/>
+            <text x="275" y="95" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="800" fill="#4f46e5">1 : *</text>
+
+            <!-- Fact -->
+            <rect x="308" y="15" width="244" height="190" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.5"/>
+            <rect x="308" y="15" width="244" height="34" rx="8" fill="#4f46e5"/>
+            <text x="430" y="37" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="800" fill="#fff">GL_Journal_Entries (Fact)</text>
+            <text x="322" y="68" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#1e293b">• Journal_ID, Posting_Date</text>
+            <text x="322" y="88" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#3730a3">• Account_Code (*), Dept_ID (*)</text>
+            <text x="322" y="108" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#1e293b">• Journal_Source, Net_Amount</text>
+            <text x="322" y="128" font-family="Segoe UI, sans-serif" font-size="11.5" fill="#1e293b">• Preparer_Name, Approver_Name</text>
+            <text x="322" y="152" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#059669">+ Calc: SoD_Conflict_Flag</text>
+            <text x="322" y="172" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#059669">+ Calc: Weekend_Posting_Flag</text>
+            <text x="322" y="192" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#004578">+ 7 Audit &amp; Budget DAX Measures</text>
+
+            <line x1="615" y1="105" x2="555" y2="105" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#starArrow)"/>
+            <text x="585" y="95" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" font-weight="800" fill="#4f46e5">1 : *</text>
+
+            <!-- Dim 2 -->
+            <rect x="617" y="30" width="225" height="150" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+            <rect x="617" y="30" width="225" height="32" rx="8" fill="#059669"/>
+            <text x="729" y="51" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="800" fill="#fff">Department_Budgets (Dim)</text>
+            <text x="631" y="84" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#0f172a">🔑 Dept_ID (1)</text>
+            <text x="631" y="106" font-family="Segoe UI, sans-serif" font-size="12" fill="#334155">• Department</text>
+            <text x="631" y="128" font-family="Segoe UI, sans-serif" font-size="12" fill="#334155">• Q2_Budget_Amount</text>
+            <text x="631" y="150" font-family="Segoe UI, sans-serif" font-size="12" fill="#334155">• Budget_Owner</text>
+          </svg>
+          <div class="diagram-caption">Figure 1 — 3-Table Star Schema Modeled Directly in the Power BI Service</div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 3.1: Create Both 1:* Relationships in Manage Relationships</span>
+            <span class="step-badge">Star Schema</span>
+          </div>
+          <ol>
+            <li>Open <code>FinAudit_GL_Close_Model</code> via <strong><code>...</code> &gt; Open semantic model</strong> and switch to <strong>Editing</strong> mode.</li>
+            <li>Click <strong>Manage relationships</strong> on the ribbon and confirm/create two active <strong>One-to-many (<code>1:*</code>)</strong> relationships with <strong>Single</strong> cross-filter direction:
+              <ul>
+                <li><code>Chart_of_Accounts[Account_Code]</code> &rarr; <code>GL_Journal_Entries[Account_Code]</code></li>
+                <li><code>Department_Budgets[Dept_ID]</code> &rarr; <code>GL_Journal_Entries[Dept_ID]</code></li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 3.2: Add Calculated Columns for Audit Testing &amp; Month Sorting</span>
+            <span class="step-badge">Web Calculated Columns</span>
+          </div>
+          <p>Select <strong><code>GL_Journal_Entries</code></strong> in the Data pane and click <strong>New column</strong> on the ribbon (or skip <code>Month_Num</code>/<code>Month_Label</code> if you used the clean Excel file where they already exist):</p>
+
+          <div class="code-wrapper">
+            <div class="code-topbar"><span>Calculated Column 1 — Segregation of Duties (SoD) Check</span><button class="copy-btn" onclick="copyCode(this)">Copy DAX</button></div>
+            <pre><code>SoD_Conflict_Flag =
+IF(
+    AND(
+        GL_Journal_Entries[Journal_Source] = "Manual",
+        GL_Journal_Entries[Preparer_Name] = GL_Journal_Entries[Approver_Name]
+    ),
+    "Conflict",
+    "OK"
+)</code></pre>
+          </div>
+
+          <div class="code-wrapper">
+            <div class="code-topbar"><span>Calculated Column 2 — Weekend Posting Audit Flag (Monday=1 ... Sunday=7)</span><button class="copy-btn" onclick="copyCode(this)">Copy DAX</button></div>
+            <pre><code>Weekend_Posting_Flag = IF(WEEKDAY(GL_Journal_Entries[Posting_Date], 2) >= 6, "Weekend", "Weekday")</code></pre>
+          </div>
+
+          <div class="code-wrapper">
+            <div class="code-topbar"><span>Calculated Columns 3 &amp; 4 — Month Number &amp; Label (for Chronological Sorting)</span><button class="copy-btn" onclick="copyCode(this)">Copy DAX</button></div>
+            <pre><code>Month_Num = MONTH(GL_Journal_Entries[Posting_Date])
+Month_Label = FORMAT(GL_Journal_Entries[Posting_Date], "mmm yyyy")</code></pre>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 3.3: Configure Sort By Column &amp; Hide Clutter Keys (Properties Pane)</span>
+            <span class="step-badge">Model Hygiene</span>
+          </div>
+          <ol>
+            <li><strong>Sort By Column:</strong> Click <code>Month_Label</code> in <code>GL_Journal_Entries</code> &rarr; in the <strong>Properties</strong> pane, expand <strong>Advanced</strong> &gt; set <strong>Sort by column</strong> = <code>Month_Num</code> (ensures charts display <em>Apr 2026 &rarr; May 2026 &rarr; Jun 2026</em> instead of alphabetical order).</li>
+            <li><strong>Hide Helper &amp; Foreign Key Columns:</strong> Select <code>GL_Journal_Entries[Dept_ID]</code>, <code>GL_Journal_Entries[Account_Code]</code>, and <code>GL_Journal_Entries[Month_Num]</code> and toggle <strong>Is hidden = On</strong> in the Properties pane so report authors pick clean fields from the Dimension tables instead!</li>
+          </ol>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 3.4: Create 7 Budget &amp; Audit DAX Measures</span>
+            <span class="step-badge">Intermediate DAX</span>
+          </div>
+          <p>With <code>GL_Journal_Entries</code> selected, click <strong>New measure</strong> for each calculation below and format as Currency (<code>$</code>), Percentage (<code>%</code>), or Whole Number:</p>
+          <div class="code-wrapper">
+            <div class="code-topbar"><span>7 Finance &amp; Audit Measures (Create One at a Time)</span><button class="copy-btn" onclick="copyCode(this)">Copy All</button></div>
+            <pre><code>Total Posted Amount = SUM(GL_Journal_Entries[Net_Amount])
+
+Total Q2 Budget = SUM(Department_Budgets[Q2_Budget_Amount])
+
+Budget Variance = [Total Q2 Budget] - [Total Posted Amount]
+
+Budget Variance % = DIVIDE([Budget Variance], [Total Q2 Budget], 0)
+
+Manual JE Amount = CALCULATE([Total Posted Amount], GL_Journal_Entries[Journal_Source] = "Manual")
+
+Manual JE % = DIVIDE([Manual JE Amount], [Total Posted Amount], 0)
+
+SoD Conflict Count = CALCULATE(COUNTROWS(GL_Journal_Entries), GL_Journal_Entries[SoD_Conflict_Flag] = "Conflict")</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- PHASE 4: INTERMEDIATE REPORTING -->
+      <section id="phase4" class="section-block">
+        <div class="section-header">
+          <span class="section-num">PHASE 4</span>
+          <h2>Build Intermediate Audit Reports in the Browser</h2>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 4.1: Page 1 — Executive Close, Combo Chart &amp; Conditional Formatting</span>
+            <span class="step-badge">Intermediate Visuals</span>
+          </div>
+          <ol>
+            <li>Click <strong>New report</strong> from the semantic model editor ribbon and rename <code>Page 1</code> to <strong><code>Executive Close &amp; Budget Audit</code></strong>.</li>
+            <li><strong>Top KPI Cards:</strong> Add 5 <strong>Card</strong> visuals for <code>Total Posted Amount</code> (<code>$631,838.14</code>), <code>Total Q2 Budget</code> (<code>$690,000.00</code>), <code>Budget Variance</code> (<code>$58,161.86</code>), <code>Manual JE %</code> (<code>36.35%</code>), and <code>SoD Conflict Count</code> (<code>4</code>).</li>
+            <li><strong>Combo Chart (Budget vs. Actual):</strong> Select <strong>Line and clustered column chart</strong>. Set <strong>X-axis</strong> = <code>Department_Budgets[Department]</code>, <strong>Column y-axis</strong> = <code>[Total Posted Amount]</code>, <strong>Line y-axis</strong> = <code>[Total Q2 Budget]</code>. Notice how <em>Legal &amp; Compliance</em> and <em>Marketing &amp; Growth</em> columns rise above the Budget line!</li>
+            <li><strong>Matrix Visual + Conditional Formatting:</strong> Select <strong>Matrix</strong>. Drag <code>Chart_of_Accounts[SOX_Key_Account]</code> and <code>Account_Name</code> to <strong>Rows</strong>, <code>Journal_Source</code> to <strong>Columns</strong>, and <code>[Total Posted Amount]</code> to <strong>Values</strong>.
+              <ul>
+                <li>In the <strong>Visualizations</strong> pane, click <strong>Format visual</strong> (paintbrush) &gt; expand <strong>Cell elements</strong>.</li>
+                <li>Select <code>Total Posted Amount</code> &gt; toggle <strong>Data bars</strong> (or <strong>Background color</strong>) <strong>On</strong> and click <strong><code>fx</code></strong> to style high-spend rows (note how Account <code>6800 - Miscellaneous &amp; Unallocated</code> stands out at <code>$129,188.16</code>!).</li>
+              </ul>
+            </li>
+            <li><strong>Department Variance Table with Rules Formatting:</strong> Add a <strong>Table</strong> visual with <code>Department_Budgets[Department]</code>, <code>[Total Q2 Budget]</code>, <code>[Total Posted Amount]</code>, and <code>[Budget Variance]</code>. Under <strong>Format visual &gt; Cell elements</strong>, pick <code>Budget Variance</code> &gt; turn on <strong>Background color</strong> &gt; click <strong><code>fx</code></strong> &gt; choose <strong>Rules</strong>: <code>if value &lt; 0</code> highlight soft red, <code>if value &gt;= 0</code> highlight soft green!</li>
+          </ol>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 4.2: Page 2 — Journal Drillthrough Investigation Page</span>
+            <span class="step-badge">Drillthrough</span>
+          </div>
+          <ol>
+            <li>Click <strong><code>+</code></strong> to create Page 2 and rename it <strong><code>Journal Drillthrough Detail</code></strong>.</li>
+            <li>With no visual selected, scroll down in the <strong>Visualizations</strong> pane to the <strong>Drillthrough</strong> section and drag <strong><code>Department_Budgets[Department]</code></strong> into <strong>Add drillthrough fields here</strong>.</li>
+            <li>Notice Power BI automatically places a <strong>Back button</strong> (left arrow) in the top-left corner of the page!</li>
+            <li>Add a <strong>Table</strong> visual containing: <code>Journal_ID</code>, <code>Posting_Date</code>, <code>Account_Name</code>, <code>Journal_Source</code>, <code>Preparer_Name</code>, <code>Approver_Name</code>, <code>SoD_Conflict_Flag</code>, <code>Weekend_Posting_Flag</code>, <code>Net_Amount</code>, and <code>Journal_Memo</code>.</li>
+            <li><strong>Test Drillthrough:</strong> Return to Page 1, right-click the <strong><code>Marketing &amp; Growth</code></strong> bar on the Combo Chart &gt; <strong>Drillthrough &gt; Journal Drillthrough Detail</strong>. You immediately see Marketing's exact journal entries including its 2 SoD conflicts (<code>JE-2026-248</code> and <code>JE-2026-267</code>)! Click <code>Ctrl + Click</code> on the Back button to return.</li>
+            <li>Save the report as <strong><code>FinAudit GL Close Report</code></strong>.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- PHASE 5: SHARE AS A POWER BI APP -->
+      <section id="phase5" class="section-block">
+        <div class="section-header">
+          <span class="section-num section-num-emerald">PHASE 5</span>
+          <h2>How to Share as a Power BI App &amp; Governance (MS Learn)</h2>
+        </div>
+
+        <p>
+          Once your report and optional executive dashboard are ready, you asked: <em>"Later, if I want to share it as an app or something, what can be done?"</em> Here is the exact workflow documented on Microsoft Learn:
+        </p>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 5.1: Move from My Workspace to a Collaborative Workspace</span>
+            <span class="step-badge">App Prerequisite</span>
+          </div>
+          <p style="margin-bottom:0;">
+            You <strong>cannot</strong> publish a Power BI App from personal <strong>My workspace</strong>. Create a shared workspace (e.g., <strong><code>Finance &amp; Internal Audit Portal</code></strong>) from <strong>Workspaces &gt; + New workspace</strong> (requires a <strong>Power BI Pro</strong> or <strong>PPU</strong> license) and upload/save your Excel semantic model and report there.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 5.2: Create &amp; Publish Your Power BI App with Multiple Audiences</span>
+            <span class="step-badge">Publish App</span>
+          </div>
+          <ol>
+            <li>Inside your shared workspace, click <strong>Create app</strong> (or <strong>Publish app</strong>) in the upper-right corner.</li>
+            <li><strong>Setup Tab:</strong> Enter App name (e.g., <code>FinAudit Q2 Close Control App</code>), description, theme color, and optional logo.</li>
+            <li><strong>Content Tab:</strong> Click <strong>Add content</strong> and select <code>FinAudit GL Close Report</code> (plus any pinned executive dashboard). Organize sections cleanly in the navigation pane.</li>
+            <li><strong>Audience Tab (Key Enterprise Feature!):</strong> Power BI lets you define <strong>multiple audiences</strong> inside a single app so different groups only see relevant content:
+              <ul>
+                <li>Create Audience 1: <strong><code>Audit Committee &amp; Internal Audit</code></strong> &rarr; grant access to all pages/reports (including SoD &amp; Weekend exceptions).</li>
+                <li>Create Audience 2: <strong><code>Department Controllers</code></strong> &rarr; show Budget vs. Actual views while hiding sensitive internal audit workpapers if separated into another report.</li>
+                <li>Under <strong>Manage Audience Access</strong>, enter specific user emails or Microsoft 365 Security Groups.</li>
+              </ul>
+            </li>
+            <li>Click <strong>Publish app</strong>. Power BI generates a clean <strong>App URL</strong> you can send to stakeholders (or embed directly in <strong>Microsoft Teams</strong>). Whenever you update the report later, click <strong>Update app</strong> to push changes live!</li>
+          </ol>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-title">Step 5.3: Licensing &amp; Other Sharing Options Summary</span>
+            <span class="step-badge">Pro vs. Free vs. F64</span>
+          </div>
+          <div class="table-wrap" style="margin-bottom:0;">
+            <table>
+              <thead>
+                <tr><th>Role / Sharing Scenario</th><th>Required License / Capacity (MS Learn)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>App Creator / Publisher</strong></td><td>Always requires <strong>Power BI Pro</strong> or <strong>Premium Per User (PPU)</strong>.</td></tr>
+                <tr><td><strong>App Consumer in Standard Workspace</strong></td><td>Every viewer needs a <strong>Power BI Pro</strong> (or PPU) license.</td></tr>
+                <tr><td><strong>App Consumer on Fabric F64+ / Premium Capacity</strong></td><td><strong>Free license users can view, filter, slice, and drill through</strong> inside the App or workspace Viewer role without paying for Pro!</td></tr>
+                <tr><td><strong>Quick Alternative: Direct Report Share</strong></td><td>Open the report &rarr; click <strong>Share</strong> &rarr; generate a direct link for <em>People in your organization</em> or <em>Specific people</em> (same Pro/F64 rules apply).</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ANSWER KEY & CHECKLIST -->
+      <section id="answer-key" class="section-block">
+        <div class="section-header">
+          <span class="section-num">VERIFY</span>
+          <h2>Answer Key &amp; Interactive Completion Checklist</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Department</th><th>Actual Posted</th><th>Q2 Budget</th><th>Variance (Budget − Actual)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Finance &amp; Accounting (<code>D-10</code>)</td><td>$106,109.01</td><td>$145,000.00</td><td style="color:#065f46;font-weight:700;">+$38,890.99 (Under)</td></tr>
+              <tr><td>Technology &amp; Cyber (<code>D-20</code>)</td><td>$115,218.30</td><td>$180,000.00</td><td style="color:#065f46;font-weight:700;">+$64,781.70 (Under)</td></tr>
+              <tr><td>Operations &amp; Supply (<code>D-30</code>)</td><td>$145,694.00</td><td>$160,000.00</td><td style="color:#065f46;font-weight:700;">+$14,306.00 (Under)</td></tr>
+              <tr><td>Legal &amp; Compliance (<code>D-40</code>)</td><td>$137,695.40</td><td>$110,000.00</td><td style="color:#991b1b;font-weight:700;">-$27,695.40 (Over)</td></tr>
+              <tr><td>Marketing &amp; Growth (<code>D-50</code>)</td><td>$127,121.43</td><td>$95,000.00</td><td style="color:#991b1b;font-weight:700;">-$32,121.43 (Over)</td></tr>
+              <tr><td><strong>Total (90 Clean JEs)</strong></td><td><strong>$631,838.14</strong></td><td><strong>$690,000.00</strong></td><td><strong>+$58,161.86 (8.43%)</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-danger">
+          <div class="callout-title">🚨 Exact Control Exceptions to Spot via Drillthrough</div>
+          <ul style="margin-bottom:0;">
+            <li><strong>4 Segregation of Duties Conflicts (Preparer = Approver):</strong> <code>JE-2026-219</code> ($1,887.87, Tech), <code>JE-2026-248</code> ($4,014.62, Marketing), <code>JE-2026-267</code> ($7,726.60, Marketing), and <code>JE-2026-289</code> (<strong>$18,000.00</strong>, Operations, Account <code>6800</code>).</li>
+            <li><strong>4 Saturday Manual Postings:</strong> <code>JE-2026-212</code> (<code>2026-04-18</code>, $6,533.74), <code>JE-2026-233</code> (<code>2026-05-09</code>, $10,227.40), <code>JE-2026-261</code> (<code>2026-06-06</code>, $3,654.70), and <code>JE-2026-288</code> (<code>2026-06-27</code>, $1,075.09).</li>
+          </ul>
+        </div>
+
+        <div class="card" style="padding:8px 16px;">
+          <label class="check-row"><input type="checkbox" class="lab-check" data-id="l2_p1"><span><strong>Phase 1:</strong> Uploaded <code>FinAudit_GL_Close_Lab_Raw.xlsx</code> (or Clean fallback) and loaded 3 queries in the browser.</span></label>
+          <label class="check-row"><input type="checkbox" class="lab-check" data-id="l2_p2"><span><strong>Phase 2:</strong> Cleaned top 3 rows, internal blank row, bottom <code>TOTAL</code> row, duplicates (90 rows), <code>USD </code> prefix, and split <code>Dept_Code_Name</code>.</span></label>
+          <label class="check-row"><input type="checkbox" class="lab-check" data-id="l2_p3"><span><strong>Phase 3:</strong> Built 3-table Star Schema, SoD &amp; Weekend calculated columns, Month sort order, hidden foreign keys, and 7 DAX measures.</span></label>
+          <label class="check-row"><input type="checkbox" class="lab-check" data-id="l2_p4"><span><strong>Phase 4:</strong> Built Combo Chart, Matrix with Conditional Formatting, and Drillthrough Detail page (verified <code>$631,838.14</code> &amp; <code>4</code> SoD conflicts).</span></label>
+          <label class="check-row"><input type="checkbox" class="lab-check" data-id="l2_p5"><span><strong>Phase 5:</strong> Reviewed shared workspace setup, Multi-Audience App publishing, and Pro vs. F64 licensing rules.</span></label>
+        </div>
+      </section>
+
+      <!-- REFERENCES -->
+      <section id="references" class="section-block">
+        <div class="section-header">
+          <span class="section-num">DOCS</span>
+          <h2>Official Microsoft Learn References</h2>
+        </div>
+        <div class="card">
+          <ul style="margin-bottom:0;">
+            <li><a href="https://learn.microsoft.com/en-us/power-bi/create-reports/service-create-new-report" target="_blank" rel="noopener">Create a report from an Excel file in the Power BI service</a></li>
+            <li><a href="https://learn.microsoft.com/en-us/power-bi/transform-model/service-edit-data-models" target="_blank" rel="noopener">Edit semantic models in the Power BI service (Relationships, Calc Columns, Sort By, Hide)</a></li>
+            <li><a href="https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-conditional-table-formatting" target="_blank" rel="noopener">Apply conditional table formatting in Power BI</a></li>
+            <li><a href="https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-drillthrough" target="_blank" rel="noopener">Set up drillthrough in Power BI reports</a></li>
+            <li><a href="https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-create-distribute-apps" target="_blank" rel="noopener">Publish an app in Power BI (Setup, Content &amp; Audiences)</a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- EMBEDDED BASE64 EXCEL WORKBOOKS (.XLSX) -->
+  <script type="text/plain" id="xlsx-raw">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</script>
+  <script type="text/plain" id="xlsx-clean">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</script>
+
+  <script>
+    const PREVIEW_SHEETS = {"raw_sheet1": [["ERP General Ledger Export \u2014 Q2 2026 Close Review (CONFIDENTIAL)", "", "", "", "", "", "", "", "", ""], ["Exported by: Internal Audit | Do Not Distribute Uncleaned", "", "", "", "", "", "", "", "", ""], ["(blank row)", "", "", "", "", "", "", "", "", ""], ["Journal_ID", "Posting_Date", "Account_Code", "Dept_Code_Name", "Journal_Source", "Preparer_Name", "Approver_Name", "Net_Amount", "Journal_Memo", "Temp_Audit_Flag"], ["JE-2026-201", "2026-04-01", "6700", " D-20 | technology & cyber ", "manual", "K. Patel", "Priya Nair", "USD 4,381.47", "  Manual accrual - IT Hardware & Security Ops  ", "CHK_01"], ["JE-2026-205", "2026-04-06", "6100", "D-10 | FINANCE & ACCOUNTING", "Manual ", "A. Mehta", "Sarah Jenkins", "USD 12,340.18", "  Manual accrual - Salaries & Contractor Fees  ", ""], ["JE-2026-205 (DUP)", "2026-04-06", "6100", "D-10 | FINANCE & ACCOUNTING", "Manual ", "A. Mehta", "Sarah Jenkins", "USD 12,340.18", "  Manual accrual - Salaries & Contractor Fees  ", ""], ["...", "... 90 clean entries + 1 blank separator row + 2 export duplicates ...", "", "", "", "", "", "", "", ""], ["TOTAL", "", "", "", "", "", "", "USD 646,161.34", "", ""]], "coa": [["Account_Code", "Account_Name", "Account_Type", "SOX_Key_Account"], ["6100", "Salaries & Contractor Fees", "Expense", "Yes"], ["6200", "Cloud & Software Subscriptions", "Expense", "Yes"], ["6300", "External Audit & Legal Advisory", "Expense", "Yes"], ["6400", "Travel & Client Entertainment", "Expense", "No"], ["6500", "Marketing & Brand Campaigns", "Expense", "No"], ["6600", "Facilities & Lease Operations", "Expense", "Yes"], ["6700", "IT Hardware & Security Ops", "Expense", "Yes"], ["6800", "Miscellaneous & Unallocated", "Expense", "No"]], "budgets": [["Dept_ID", "Department", "Q2_Budget_Amount", "Budget_Owner"], ["D-10", "Finance & Accounting", "$145,000.00", "Sarah Jenkins"], ["D-20", "Technology & Cyber", "$180,000.00", "Priya Nair"], ["D-30", "Operations & Supply", "$160,000.00", "David Thorne"], ["D-40", "Legal & Compliance", "$110,000.00", "Elena Rostova"], ["D-50", "Marketing & Growth", "$95,000.00", "Marcus Vance"]]};
+
+    function downloadXlsx(elementId, filename) {
+      const b64 = document.getElementById(elementId).textContent.trim();
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const blob = new Blob([bytes], {
+        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function renderSheet(sheetKey, btnEl) {
+      if (btnEl) {
+        document.querySelectorAll('.sheet-tab').forEach(t => t.classList.remove('active'));
+        btnEl.classList.add('active');
+      }
+      const rows = PREVIEW_SHEETS[sheetKey] || [];
+      let html = '<table><tbody>';
+      rows.forEach((r, rIdx) => {
+        const isHdr = (sheetKey === 'raw_sheet1' && rIdx === 3) || (sheetKey !== 'raw_sheet1' && rIdx === 0);
+        html += '<tr>';
+        r.forEach(cell => {
+          const safe = String(cell).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          html += isHdr ? `<th>${safe}</th>` : `<td>${safe || '<span style="color:#94a3b8;">&nbsp;</span>'}</td>`;
+        });
+        html += '</tr>';
+      });
+      html += '</tbody></table>';
+      document.getElementById('excelPreviewTable').innerHTML = html;
+    }
+
+    function togglePreview(defaultKey) {
+      const box = document.getElementById('excelPreviewBox');
+      if (box.style.display === 'block') {
+        box.style.display = 'none';
+        return;
+      }
+      box.style.display = 'block';
+      const tabs = document.querySelectorAll('.sheet-tab');
+      const idx = defaultKey === 'coa' ? 1 : 0;
+      renderSheet(defaultKey, tabs[idx]);
+    }
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      document.getElementById('scroll-progress').style.width = pct + '%';
+
+      const sections = document.querySelectorAll('.section-block');
+      let currentId = '';
+      sections.forEach(sec => {
+        if (scrollTop >= sec.offsetTop - 130) currentId = sec.getAttribute('id');
+      });
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+      });
+    });
+
+    function filterNav() {
+      const q = document.getElementById('navSearch').value.toLowerCase();
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.style.display = link.textContent.toLowerCase().includes(q) ? 'flex' : 'none';
+      });
+    }
+
+    function copyCode(btn) {
+      const pre = btn.closest('.code-wrapper').querySelector('pre');
+      navigator.clipboard.writeText(pre.innerText).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    }
+
+    const checks = document.querySelectorAll('.lab-check');
+    function updateChecklistProgress() {
+      const total = checks.length;
+      const done = Array.from(checks).filter(c => c.checked).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progressBar').style.width = pct + '%';
+      document.getElementById('progressText').textContent = pct + '%';
+    }
+    checks.forEach(chk => {
+      const key = 'pbi_lab2_' + chk.dataset.id;
+      chk.checked = localStorage.getItem(key) === 'true';
+      chk.addEventListener('change', () => {
+        localStorage.setItem(key, chk.checked);
+        updateChecklistProgress();
+      });
+    });
+    updateChecklistProgress();
+  </script>
+</body>
+</html>
